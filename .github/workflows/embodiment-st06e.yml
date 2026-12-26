@@ -1,0 +1,26 @@
+name: Embodiment ST06E
+on:
+  push:
+    branches: [g-platonic-embodiment]
+    paths:
+      - '.github/workflows/embodiment-st06e.yml'
+permissions:
+  contents: read
+jobs:
+  route:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          test "$(git hash-object 1317-Hz.sh)" = 592fe64bd5be2d785df035249272f3e1dc52dad5
+          sudo apt-get update -qq
+          sudo apt-get install -y yosys nextpnr-ecp5
+          yosys -p 'read_verilog -sv Embodiment/g_serial.sv Embodiment/g_top.sv Embodiment/g_identity.sv Embodiment/g_codec.sv Embodiment/g_run.sv; synth_ecp5 -top g_serial -json g_ecp5.json; check -assert'
+          nextpnr-ecp5 --45k --package CABGA381 --speed 6 --json g_ecp5.json --textcfg g_ecp5.config --freq 10 --lpf-allow-unconstrained --seed 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: experimental-ecp5-unconstrained-route
+          path: |
+            g_ecp5.json
+            g_ecp5.config
