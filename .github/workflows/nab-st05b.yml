@@ -1,0 +1,37 @@
+name: NAB ST05B rejection audit
+on:
+  push:
+    branches: [g-nab-omega]
+    paths: ['.github/workflows/nab-st05b.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install numpy==2.3.5
+      - run: |
+          python3 - <<'PY'
+          import numpy as np
+          r=np.random.default_rng(7782)
+          f=np.array([950,1317,1750,2200])
+          t=np.arange(240)/13170
+          basis=np.exp(-2j*np.pi*f[:,None]*t)
+          y=r.integers(0,4,1024)
+          phase=r.uniform(0,2*np.pi,(len(y),1))
+          noise=r.normal(0,.3,(len(y),240))
+          def score(delta):
+              x=np.sin(2*np.pi*(f[y,None]+delta)*t+phase)+noise
+              a=abs(x@basis.T)/(np.linalg.norm(x,axis=1,keepdims=True)*np.sqrt(120)+1e-12)
+              return a.max(1),a.argmax(1)
+          known,pred=score(0)
+          assert np.mean(pred==y)>.95
+          for threshold in [.5,.7,.8,.9,.95,.99]:
+              print('threshold',threshold,'known accepted correct',int(((known>=threshold)&(pred==y)).sum()),'/1024')
+              for delta in [1,5,10,25,50]:
+                  s,_=score(delta)
+                  print('offset Hz',delta,'accepted',int((s>=threshold).sum()),'/1024')
+          print('Audit only: no universal rejection claim')
+          PY
