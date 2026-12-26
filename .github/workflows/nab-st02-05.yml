@@ -1,0 +1,53 @@
+name: NAB ST02-05 independent baseline
+on:
+  push:
+    branches: [g-nab-omega]
+    paths: ['.github/workflows/nab-st02-05.yml']
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install numpy==2.3.5
+      - name: Independent finite neural baseline
+        run: |
+          python3 - <<'PY'
+          import numpy as np, subprocess, json, hashlib
+          from pathlib import Path
+          assert hashlib.sha256(Path('1317-Hz.sh').read_bytes()).hexdigest()=='94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a'
+          rng=np.random.default_rng(1300)
+          f=np.array([950,1317,1750,2200])
+          t=np.arange(240)/13170
+          basis=np.exp(-2j*np.pi*f[:,None]*t)
+          def sample(y):
+              return np.sin(2*np.pi*f[y,None]*t+rng.uniform(0,2*np.pi,(len(y),1)))+rng.normal(0,.3,(len(y),240))
+          def feat(x):
+              return abs(x@basis.T)/(np.linalg.norm(x,axis=1,keepdims=True)*np.sqrt(120)+1e-12)
+          y=np.tile(np.arange(4),256)
+          x=feat(sample(y))
+          w=rng.normal(0,.1,(4,16)); v=rng.normal(0,.1,(16,4))
+          for _ in range(400):
+              h=np.tanh(x@w); z=h@v; p=np.exp(z-z.max(1,keepdims=True)); p/=p.sum(1,keepdims=True)
+              d=(p-np.eye(4)[y])/len(y)
+              dw=x.T@((d@v.T)*(1-h*h)); v-=.4*h.T@d; w-=.4*dw
+          y=rng.integers(0,4,1000); x=feat(sample(y))
+          pred=(np.tanh(x@w)@v).argmax(1)
+          acc=float(np.mean(pred==y))
+          assert acc>=.95
+          print('ST02 synthetic accuracy',acc,'fixed baseline',float(np.mean(x.argmax(1)==y)))
+          # Explicitly supplied semantics, not learned meaning.
+          for op in range(4):
+              for b in range(2):
+                  write=1-b if op==1 else b
+                  move=[0,0,-1,1][op]
+                  a=[0,0,[b],[[0,b,1,write,move]],1]
+                  got=json.loads(subprocess.check_output(['sh','1317-Hz.sh','run',json.dumps(a)]))
+                  assert got==[1,move,[[0,write]],True]
+          print('ST03-04 eight supplied semantic transitions verified')
+          for name,signal in [('silence',np.zeros((256,240))),('noise',rng.normal(size=(256,240))),('near',np.sin(2*np.pi*(f[rng.integers(0,4,256),None]+25)*t))]:
+              print('ST05',name,'accepted',int((feat(signal).max(1)>=.7).sum()),'/256')
+          print('Limit: identical waveforms with different meanings cannot be distinguished by waveform alone.')
+          PY
