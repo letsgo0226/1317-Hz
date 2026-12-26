@@ -1,0 +1,48 @@
+name: NAB Dot original Lean verification
+on:
+  push:
+    branches: [g-nab-omega]
+    paths: ['.github/workflows/nab-dot-lean.yml', 'NAB/Dot/NAB.lean']
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify original source
+        run: |
+          echo '451fdfe1c338adfdec674e62ba70e1c3d6cd1ba011b95267ec48c5be63e81cd7  NAB/Dot/NAB.lean' | sha256sum -c -
+          echo '94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a  1317-Hz.sh' | sha256sum -c -
+      - name: Install pinned Lean
+        run: |
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.19.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify nine theorems
+        run: |
+          set -o pipefail
+          lean --version
+          lean NAB/Dot/NAB.lean 2>&1 | tee nab-lean.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s=Path('nab-lean.log').read_text()
+          assert not re.search(r'warning:|error:|sorryAx',s)
+          names='decode_encode encode_injective left_inverse_injective run_append step_preserves_other flip_twice commuting_run ambiguity_no_decoder lossless_not_semantic'.split()
+          for n in names:
+              lines=[l for l in s.splitlines() if "'NAB."+n+"'" in l]
+              assert len(lines)==1,(n,lines)
+              if 'depends on axioms:' in lines[0]:
+                  a=lines[0].split('depends on axioms:',1)[1].strip().strip('[]')
+                  assert set(x.strip() for x in a.split(',')).issubset({'propext','Quot.sound','Classical.choice'}),lines
+              else:
+                  assert 'does not depend on any axioms' in lines[0],lines
+          print('All nine theorem axiom reports verified')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nab-dot-lean-log
+          path: nab-lean.log
+          retention-days: 7
