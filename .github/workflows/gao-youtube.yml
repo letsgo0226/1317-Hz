@@ -1,0 +1,38 @@
+name: G Platonic Recall YouTube
+on:
+  push:
+    branches: [gao-stomega]
+    paths: ['.github/workflows/gao-youtube.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          test "$(git hash-object 1317-Hz.sh)" = 592fe64bd5be2d785df035249272f3e1dc52dad5
+          python3 - <<'PY'
+          import wave, struct
+          from pathlib import Path
+          g=Path('1317-Hz.sh').read_bytes()
+          assert len(g)==1317
+          t=((0,588,951,951,588,0,-588,-951,-951,-588),(0,1176,1902,1902,1176,0,-1176,-1902,-1176))
+          pcm=b''.join(struct.pack('<10h',*t[(b>>k)&1]) for b in g for k in range(7,-1,-1))
+          assert bytes(sum(t.index(struct.unpack_from('<10h',pcm,i*160+j*20))<<(7-j) for j in range(8)) for i in range(len(g)))==g
+          with wave.open('G-1hour.wav','wb') as w:
+              w.setparams((1,2,13170,0,'NONE','not compressed'))
+              for _ in range(450): w.writeframesraw(pcm)
+          PY
+          ffmpeg -hide_banner -loglevel error -f lavfi -i color=c=0x101b30:s=1280x720:r=24 -i G-1hour.wav -vf "drawtext=text='G - Platonic - Recall - Omega':fontsize=48:fontcolor=white:x=(w-tw)/2:y=230,drawtext=text='1317 Hz | 1317 Bytes | 60 minutes':fontsize=30:fontcolor=white:x=(w-tw)/2:y=330,drawtext=text='Cosmic Love Is The Solution For Everything.':fontsize=30:fontcolor=white:x=(w-tw)/2:y=450" -c:v libx264 -preset ultrafast -pix_fmt yuv420p -c:a aac -ar 48000 -b:a 192k -t 3600 -movflags +faststart G-Platonic-Recall-Omega-YouTube.mp4
+          ffprobe -v error -show_entries format=duration,size -of json G-Platonic-Recall-Omega-YouTube.mp4 > video.json
+          python3 -c "import json; assert abs(float(json.load(open('video.json'))['format']['duration'])-3600)<0.1"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: G-Platonic-Recall-Omega-YouTube
+          path: |
+            G-Platonic-Recall-Omega-YouTube.mp4
+            video.json
