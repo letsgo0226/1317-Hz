@@ -28,6 +28,9 @@ jobs:
       - name: Test original G integration
         if: matrix.version == 'Fix06'
         run: python3 GAO/check_g.py
+      - name: Test digital WAV roundtrip
+        if: matrix.version == 'OmegaPlus01a'
+        run: python3 GAO/gao_wav.py test
       - name: Verify Lean and audit axioms
         shell: bash
         run: |
