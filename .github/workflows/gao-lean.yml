@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        version: [Fix01, Fix02]
+        version: [Fix01, Fix02, Fix03]
     steps:
       - uses: actions/checkout@v4
       - name: Install Lean
