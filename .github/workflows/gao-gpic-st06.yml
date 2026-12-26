@@ -1,0 +1,45 @@
+name: GPIC ST06 knowledge criterion
+on:
+  push:
+    branches: [gao-stomega]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          test "$(wc -c < 1317-Hz.sh)" -eq 1317
+          test "$(git hash-object 1317-Hz.sh)" = 592fe64bd5be2d785df035249272f3e1dc52dad5
+          sh GAO/GPIC-ST01.sh GPIC-ST06.wav
+          curl --retry 5 --retry-all-errors -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.38.0-rc2
+          set -o pipefail
+          "$HOME/.elan/bin/lean" -DwarningAsError=true --run GAO/GPIC-ST06.lean | tee lean.log
+          if grep -E 'sorryAx|warning:|error:' lean.log; then exit 1; fi
+          python3 - <<'PY'
+          import re,json,wave,struct
+          from pathlib import Path
+          src=Path('GAO/GPIC-ST06.lean').read_text()
+          assert json.loads(re.search(r'def generatorSource : String := (.+)',src).group(1))==Path('GAO/GPIC-ST01.sh').read_text()
+          embedded=bytes(map(int,re.search(r'def G : List Nat := \[([^\]]+)\]',src).group(1).split(',')))
+          assert embedded==Path('1317-Hz.sh').read_bytes()
+          lines=Path('lean.log').read_text().splitlines()
+          pcm=list(map(int,lines[-1].split(',')))
+          with wave.open('GPIC-ST06.wav','rb') as w:
+              assert w.getframerate()==13170 and w.getnchannels()==1 and w.getsampwidth()==2
+              assert len(pcm)==105360==w.getnframes()
+              assert struct.pack('<'+'h'*len(pcm),*pcm)==w.readframes(w.getnframes())
+          assert all(set(x.strip() for x in v.split(',')) <= {'propext','Classical.choice','Quot.sound'} for v in re.findall(r'depends on axioms: \[([^\]]*)\]', '\n'.join(lines[:-1])))
+          print('Lean full PCM equals WAV samples; generator and G exact')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GPIC-ST06
+          path: |
+            GPIC-ST06.wav
+            GAO/GPIC-ST06.lean
+            GAO/GPIC-ST01.sh
+            lean.log
