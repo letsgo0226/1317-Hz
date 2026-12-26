@@ -81,9 +81,8 @@ theorem recovery {n : ℕ} (hn : n < N) :
   have hprod : ContDiffAt ℂ n ((fun z : ℂ => z ^ N) * F a N) 0 := hx.mul hf
   rw [he.iteratedDeriv_eq n, iteratedDeriv_add hb hprod, ht,
     polynomial_deriv, add_zero]
-  split_ifs with h
-  · exact mul_div_cancel_right₀ _ (by exact_mod_cast Nat.factorial_ne_zero n)
-  · exact (h hn).elim
+  split_ifs
+  exact mul_div_cancel_right₀ _ (by exact_mod_cast Nat.factorial_ne_zero n)
 
 -- A chain keeps the arrival germ, not just a value at a point.
 inductive Chain (D : Set ℂ) (f : ℂ → ℂ) : ℂ → (ℂ → ℂ) → Prop where
