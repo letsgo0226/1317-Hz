@@ -32,7 +32,7 @@ jobs:
               assert w.getframerate()==13170 and w.getnchannels()==1 and w.getsampwidth()==2
               assert len(pcm)==105360==w.getnframes()
               assert struct.pack('<'+'h'*len(pcm),*pcm)==w.readframes(w.getnframes())
-          assert all(set(x.strip() for x in v.split(',')) <= {'propext','Classical.choice','Quot.sound'} for v in re.findall(r'depends on axioms: \[([^\]]*)\]', '\n'.join(lines[:-1]))
+          assert all(set(x.strip() for x in v.split(',')) <= {'propext','Classical.choice','Quot.sound'} for v in re.findall(r'depends on axioms: \[([^\]]*)\]', '\n'.join(lines[:-1])))
           print('Lean full PCM equals WAV samples; generator and G exact')
           PY
       - uses: actions/upload-artifact@v4
