@@ -15,5 +15,5 @@ jobs:
           curl --retry 5 --retry-all-errors -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
           sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.38.0-rc2
           set -o pipefail
-          "$HOME/.elan/bin/lean" -DwarningAsError=true GAO/GPIC-ST04.lean 2>&1 | tee lean.log
+          "$HOME/.elan/bin/lean" -DwarningAsError=true GAO/GPIC-ST04a.lean 2>&1 | tee lean.log
           if grep -E 'sorryAx|warning:|error:' lean.log; then exit 1; fi
