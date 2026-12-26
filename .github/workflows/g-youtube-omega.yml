@@ -52,9 +52,20 @@ jobs:
           from pathlib import Path
           def main():
               c=json.loads(os.environ['YOUTUBE_TOKEN_JSON'])
-              data=p.urlencode({k:c[k] for k in ('client_id','client_secret','refresh_token')} | {'grant_type':'refresh_token'}).encode()
+              required=('client_id','client_secret','refresh_token')
+              missing=[k for k in required if not isinstance(c.get(k),str) or not c[k]]
+              if missing:
+                  print('Missing credential fields: '+', '.join(missing))
+                  raise SystemExit(1)
+              data=p.urlencode({k:c[k] for k in required} | {'grant_type':'refresh_token'}).encode()
               with u.urlopen('https://oauth2.googleapis.com/token',data=data,timeout=30) as r:
-                  access=json.load(r)['access_token']
+                  response=json.load(r)
+                  access=response.get('access_token')
+                  if not access:
+                      print('Token endpoint did not return access_token')
+                      raise SystemExit(1)
+              print('OAuth refresh succeeded; diagnostic only, no upload attempted')
+              return
               f=Path('G-Platonic-Recall-Omega-YouTube.mp4')
               meta={'snippet':{'title':'G Platonic Recall Omega | 1317 Hz | 1 Hour','description':'Experimental digital encoding of the 1317-byte G program. No demonstrated human learning effect.'},'status':{'privacyStatus':'private','selfDeclaredMadeForKids':False}}
               headers={'Authorization':'Bearer '+access,'Content-Type':'application/json','X-Upload-Content-Length':str(f.stat().st_size),'X-Upload-Content-Type':'video/mp4'}
