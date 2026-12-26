@@ -1,0 +1,41 @@
+name: AI Anamnesis Bridge
+on:
+  push:
+    branches: [g-ai-anamnesis-omega]
+    paths: ['Anamnesis/formal/Bridge.lean', '.github/workflows/ai-anamnesis-bridge.yml']
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify G
+        run: echo '94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a  1317-Hz.sh' | sha256sum -c -
+      - name: Install Lean
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan.sh
+          sh /tmp/elan.sh -y --default-toolchain leanprover/lean4:v4.19.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify
+        run: |
+          set -euo pipefail
+          lean --version
+          lean Anamnesis/formal/Bridge.lean 2>&1 | tee bridge.log
+          python3 - <<'PY'
+          import re
+          s=open('bridge.log').read()
+          assert not any(x in s for x in ('error:', 'warning:', 'sorryAx'))
+          for n in ('guard_refines_subset','refinement_bit','hardware_denied','hardware_empty_pre','hardware_preserves_bit','hardware_rule_sound'):
+              rows=[l for l in s.splitlines() if "'AnamnesisBridge."+n+"'" in l]
+              assert len(rows)==1
+              l=rows[0]
+              assert 'does not depend on any axioms' in l or ('depends on axioms:' in l and set(re.findall(r'[A-Za-z][A-Za-z0-9_.]*',l.split('depends on axioms:')[1])) <= {'propext','Quot.sound','Classical.choice'})
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bridge-log
+          path: bridge.log
+          retention-days: 7
