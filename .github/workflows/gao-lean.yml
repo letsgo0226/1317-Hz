@@ -31,6 +31,9 @@ jobs:
       - name: Test digital WAV roundtrip
         if: matrix.version == 'OmegaPlus01a'
         run: python3 GAO/gao_wav.py test
+      - name: Test digital noise recovery
+        if: matrix.version == 'OmegaPlus01a'
+        run: python3 GAO/gao_noise.py
       - name: Verify Lean and audit axioms
         shell: bash
         run: |
