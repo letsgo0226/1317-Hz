@@ -1,0 +1,37 @@
+name: GAO Lean verification
+on:
+  push:
+    branches: [gao-stomega]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [Fix01, Fix02]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.38.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify original G
+        run: |
+          test "$(wc -c < 1317-Hz.sh)" -eq 1317
+          test "$(git hash-object 1317-Hz.sh)" = 592fe64bd5be2d785df035249272f3e1dc52dad5
+      - name: Verify Lean and audit axioms
+        shell: bash
+        run: |
+          set -o pipefail
+          lean --version
+          lean -DwarningAsError=true GAO/GAO-STOmega-${{ matrix.version }}.lean 2>&1 | tee lean.log
+          if grep -E 'sorryAx|warning:|error:' lean.log; then exit 1; fi
+          python3 -c 'import re; s=open("lean.log").read(); a=re.findall(r"depends on axioms: \[([^\]]*)\]",s); assert all(set(x.strip() for x in v.split(",")) <= {"propext","Classical.choice","Quot.sound"} for v in a)'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lean-${{ matrix.version }}
+          path: lean.log
