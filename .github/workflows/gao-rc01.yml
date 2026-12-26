@@ -1,0 +1,26 @@
+name: GAO RC01 digital candidate
+on:
+  push:
+    branches: [gao-stomega]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test and build
+        run: |
+          set -euo pipefail
+          python3 GAO/gao_rc01.py test
+          mkdir -p rc01
+          python3 GAO/gao_rc01.py build GAO/gao_rc01.py rc01/GAO-Omega-RC01.wav
+          python3 GAO/gao_rc01.py decode rc01/GAO-Omega-RC01.wav rc01/decoded.py
+          cmp GAO/gao_rc01.py rc01/decoded.py
+          cp GAO/gao_rc01.py GAO/gao_wav.py GAO/gao_noise.py GAO/gao_correspondence.py 1317-Hz.sh rc01/
+          (cd rc01 && sha256sum *.py *.sh *.wav > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GAO-Omega-RC01
+          path: rc01/
