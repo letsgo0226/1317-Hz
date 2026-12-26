@@ -1,0 +1,16 @@
+name: GAO UABC ST02 digital verification
+on:
+  push:
+    branches: [gao-stomega]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          test "$(wc -c < 1317-Hz.sh)" -eq 1317
+          test "$(git hash-object 1317-Hz.sh)" = 592fe64bd5be2d785df035249272f3e1dc52dad5
+          python3 GAO/gao_uabc_st02.py
