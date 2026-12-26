@@ -1,0 +1,42 @@
+name: GPIC ST01 carrier verification
+on:
+  push:
+    branches: [gao-stomega]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          test "$(wc -c < 1317-Hz.sh)" -eq 1317
+          test "$(git hash-object 1317-Hz.sh)" = 592fe64bd5be2d785df035249272f3e1dc52dad5
+          sh GAO/GPIC-ST01.sh GPIC-ST01.wav
+          python3 - <<'PY'
+          import wave,struct
+          from pathlib import Path
+          with wave.open('GPIC-ST01.wav','rb') as w:
+              assert w.getframerate()==13170 and w.getnchannels()==1 and w.getsampwidth()==2
+              samples=struct.unpack('<'+'h'*w.getnframes(),w.readframes(w.getnframes()))
+          assert len(samples)==1317*80
+          bits=[int(max(abs(x) for x in samples[i:i+10])>1400) for i in range(0,len(samples),10)]
+          data=bytes(sum(bits[i+j]<<(7-j) for j in range(8)) for i in range(0,len(bits),8))
+          assert data==Path('1317-Hz.sh').read_bytes()
+          print('Exact G PCM recovery passed')
+          PY
+      - run: |
+          curl --retry 5 --retry-all-errors -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.38.0-rc2
+          set -o pipefail
+          "$HOME/.elan/bin/lean" -DwarningAsError=true GAO/GPIC-ST01.lean | tee lean.log
+          if grep -E 'sorryAx|warning:|error:' lean.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GPIC-ST01
+          path: |
+            GPIC-ST01.wav
+            GAO/GPIC-ST01.sh
+            GAO/GPIC-ST01.lean
+            lean.log
