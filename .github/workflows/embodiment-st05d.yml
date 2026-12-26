@@ -1,0 +1,22 @@
+name: Embodiment ST05D
+on:
+  push:
+    branches: [g-platonic-embodiment]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          test "$(git hash-object 1317-Hz.sh)" = 592fe64bd5be2d785df035249272f3e1dc52dad5
+          sudo apt-get update -qq
+          sudo apt-get install -y iverilog yosys
+          iverilog -g2012 -s g_top -o top Embodiment/g_top.sv Embodiment/g_identity.sv Embodiment/g_codec.sv Embodiment/g_run.sv
+          yosys -p 'read_verilog -sv Embodiment/g_top.sv Embodiment/g_identity.sv Embodiment/g_codec.sv Embodiment/g_run.sv; synth -top g_top; check -assert; stat; write_json g_top.json'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: g-top-netlist
+          path: g_top.json
