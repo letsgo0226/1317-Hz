@@ -1,0 +1,73 @@
+name: AI Anamnesis ST07-B integrated verification
+on:
+  push:
+    branches: [g-ai-anamnesis-omega]
+    paths: ['Anamnesis/**', '.github/workflows/ai-anamnesis-st07b.yml']
+permissions:
+  contents: read
+jobs:
+  independent-lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Verify exact reviewed source set and G
+        run: |
+          test "$(wc -c < 1317-Hz.sh)" -eq 1317
+          cmp 1317-Hz.sh Anamnesis/G.sh
+          cmp 1317-Hz.sh Anamnesis/global_adapter/G-Omega.sh
+          echo "94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a  1317-Hz.sh" | sha256sum -c -
+          cd Anamnesis
+          sha256sum -c SHA256SUMS
+      - name: Fetch pinned Lean release
+        run: |
+          mkdir -p "$RUNNER_TEMP/lean"
+          curl -fL --max-time 300 --retry 1 https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst -o "$RUNNER_TEMP/lean/release.tar.zst"
+          echo "6fe3ce97a58f44e2b3567d455b994eacec5bfe9ae7774f2a573444480ba813fe  $RUNNER_TEMP/lean/release.tar.zst" | sha256sum -c -
+          tar --zstd -xf "$RUNNER_TEMP/lean/release.tar.zst" -C "$RUNNER_TEMP/lean"
+      - name: Compile 106 named theorem proofs and audit axioms
+        working-directory: Anamnesis
+        run: |
+          L="$RUNNER_TEMP/lean/lean-4.19.0-linux/bin/lean"
+          "$L" --version
+          mkdir -p "$RUNNER_TEMP/lean/logs"
+          for f in formal/Anamnesis.lean formal/Bridge.lean formal/historical/*.lean; do
+            "$L" "$f" > "$RUNNER_TEMP/lean/logs/$(basename "$f").log" 2>&1 || { cat "$RUNNER_TEMP/lean/logs/$(basename "$f").log"; exit 1; }
+            cat "$RUNNER_TEMP/lean/logs/$(basename "$f").log"
+          done
+          python3 audit_lean.py "$RUNNER_TEMP/lean/logs"
+  independent-software-rtl:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Verify G and software paths
+        working-directory: Anamnesis
+        run: |
+          sha256sum -c SHA256SUMS
+          cmp ../1317-Hz.sh G.sh
+          sh G-AI-Anamnesis-Omega.sh verify-core
+          python3 --version
+          node --version
+          python3 -m unittest -v test_anamnesis
+          python3 integration.py
+      - name: Install standard RTL simulator
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y iverilog
+          iverilog -V
+      - name: Simulate finite Horn core and actual G correspondence
+        working-directory: Anamnesis
+        run: |
+          python3 hardware/gen_tb.py "$RUNNER_TEMP/horn-tb.sv"
+          iverilog -g2012 -s tb -o "$RUNNER_TEMP/horn-test" hardware/horn4.sv "$RUNNER_TEMP/horn-tb.sv"
+          timeout 120 vvp "$RUNNER_TEMP/horn-test"
+          python3 hardware/refinement_tb.py "$RUNNER_TEMP/refinement-tb.sv"
+          iverilog -g2012 -s refinement_tb -o "$RUNNER_TEMP/refinement-test" hardware/horn4.sv "$RUNNER_TEMP/refinement-tb.sv"
+          timeout 120 vvp "$RUNNER_TEMP/refinement-test"

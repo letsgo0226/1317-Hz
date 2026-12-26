@@ -1,0 +1,1 @@
+{"schema":1,"facts":[{"atom":"A","source":"fixture.assumption1"},{"atom":"B","source":"fixture.assumption2"}],"rules":[{"id":"r1","if":["A","B"],"then":"C","source":"fixture.rule1"},{"id":"r2","if":["C"],"then":"D","source":"fixture.rule2"},{"id":"r3","if":["Z"],"then":"Y","source":"fixture.rule3"}]}
