@@ -1,0 +1,27 @@
+name: Embodiment ST05B
+on:
+  push:
+    branches: [g-platonic-embodiment]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          test "$(git hash-object 1317-Hz.sh)" = 592fe64bd5be2d785df035249272f3e1dc52dad5
+          sudo apt-get update -qq
+          sudo apt-get install -y iverilog yosys
+          iverilog -g2012 -s identity_tb -o sim Embodiment/g_identity.sv Embodiment/identity_tb.sv
+          vvp sim
+          python3 - <<'PY'
+          import pathlib, subprocess
+          g=pathlib.Path('1317-Hz.sh').read_bytes()
+          assert pathlib.Path('quine.bin').read_bytes()==g==subprocess.check_output(['sh','1317-Hz.sh','quine'])
+          assert int.from_bytes(pathlib.Path('self.bin').read_bytes(),'big')==int(subprocess.check_output(['sh','1317-Hz.sh','self']),16)
+          assert pathlib.Path('seed.bin').read_bytes()+b'\n'==subprocess.check_output(['sh','1317-Hz.sh','seed'])
+          print('All identity bytes match original G')
+          PY
+          yosys -p 'read_verilog -sv Embodiment/g_identity.sv; synth -top g_identity; check -assert; stat'
