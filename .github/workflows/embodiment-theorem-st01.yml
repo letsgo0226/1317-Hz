@@ -1,0 +1,46 @@
+name: G Embodiment Theorem ST01
+on:
+  push:
+    branches: [g-platonic-embodiment]
+    paths:
+      - 'Embodiment/GEmbodiment.lean'
+      - '.github/workflows/embodiment-theorem-st01.yml'
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify original G
+        run: |
+          echo '94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a  1317-Hz.sh' | sha256sum -c -
+          test "$(wc -c < 1317-Hz.sh)" = 1317
+          sha256sum Embodiment/GEmbodiment.lean
+      - name: Install Lean
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.38.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify four theorems
+        run: |
+          set -euo pipefail
+          lean --version
+          lean Embodiment/GEmbodiment.lean 2>&1 | tee embodiment-lean.log
+          python3 - <<'PY'
+          from pathlib import Path
+          log=Path('embodiment-lean.log').read_text()
+          assert not any(s in log for s in ('warning:', 'error:', 'sorryAx'))
+          for n in ('encoding_injective','computation_preserved','fixed_point_preserved','fixed_point_reflected'):
+              assert log.count("'GEmbodiment."+n+"' does not depend on any axioms")==1
+          print('Four theorems verified without axioms')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: embodiment-theorem-st01
+          path: embodiment-lean.log
+          retention-days: 7
