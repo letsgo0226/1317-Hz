@@ -1,0 +1,80 @@
+name: G-Omega ST04 Analytic continuation and recovery
+on:
+  push:
+    branches: [g-omega-lean-verification-st04]
+    paths:
+      - '1317-Hz.sh'
+      - 'formal/ST04/**'
+      - '.github/workflows/g-omega-lean-st04.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: ${{ github.event.repository.private == false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check canonical bytes
+        run: |
+          printf '%s  %s\n' 94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a 1317-Hz.sh | sha256sum -c -
+      - name: Install pinned public Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 2 --max-time 300 -o lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.38.0-rc2/lean-4.38.0-rc2-linux.tar.zst
+          printf '%s  %s\n' b812fbdacc61221f732a61f451e5a67a334e271a634272d4fca2f537a2e4f84a lean.tar.zst | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.38.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Fetch pinned Mathlib and binary cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          # No dependency updates, no GitHub Actions cache writes.
+          git clone --depth 1 --branch v4.38.0-rc2 https://github.com/leanprover-community/mathlib4.git "$RUNNER_TEMP/mathlib4"
+          cd "$RUNNER_TEMP/mathlib4"
+          test "$(git rev-parse HEAD)" = 3b556f815b813d7d43e156c4ffc2c07abb413ce0
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.38.0-rc2
+          lean --version
+          lake exe cache get
+      - name: Compile and audit ST04 including all source byte positions
+        shell: bash
+        run: |
+          set -euo pipefail
+          export SOURCE="$PWD/formal/ST04/Continuation.lean"
+          export GFILE="$PWD/1317-Hz.sh"
+          cd "$RUNNER_TEMP/mathlib4"
+          python3 - <<'PY'
+          import os, pathlib, re, subprocess
+          g=pathlib.Path(os.environ["GFILE"]).read_bytes()
+          assert len(g)==1317
+          s=pathlib.Path(os.environ["SOURCE"]).read_text()
+          assert not re.search(r'\b(sorry|admit|axiom)\b',s)
+          names=re.findall(r'^theorem (\w+)',s,re.M)
+          assert {'block_series','extension','regular','closed_recovery','recovery','chain_unique'} <= set(names)
+          s+='\nnamespace GAC\ndef bytesG : Array Nat := #'+str(list(g))+'\n'
+          s+="""
+          def aG (n : ℕ) : ℂ := (bytesG[n]?.getD 0 : ℕ)
+          theorem lengthG : bytesG.size = 1317 := by decide
+          theorem source_recovery {g : ℂ → ℂ}
+              (c : Chain {z : ℂ | 1 - z ^ 1317 ≠ 0} (F aG 1317) 0 g)
+              (i : Fin 1317) :
+              iteratedDeriv i.val g 0 / (i.val.factorial : ℂ) = aG i.val :=
+            closed_recovery aG 1317 i.isLt c
+          end GAC
+          """
+          names+=['lengthG','source_recovery']
+          path=pathlib.Path('ST04Check.lean')
+          path.write_text(s+''.join('#print axioms GAC.'+n+'\n' for n in names))
+          p=subprocess.run(['lake','env','lean','-DwarningAsError=true',str(path)],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+          print(p.stdout,flush=True)
+          p.check_returncode()
+          for n in names:
+              rows=re.findall(r"'GAC\."+n+r"'\s+(?:does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])",p.stdout)
+              assert len(rows)==1 and set(rows[0].replace(',',' ').split()) <= {'propext','Classical.choice','Quot.sound'},n
+          print("ST04_AUDIT_PASSED",len(names),names)
+          PY
