@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        version: [Fix01, Fix02, Fix03a, Fix04, Fix05, Fix06, OmegaPlus01a, OmegaPlus04, OmegaPlus04a, OmegaPlus04d2, OmegaPlus04e, OmegaPlus05]
+        version: [Fix01, Fix02, Fix03a, Fix04, Fix05, Fix06, OmegaPlus01a, OmegaPlus04, OmegaPlus04a, OmegaPlus04d2, OmegaPlus04e, OmegaPlus04f, OmegaPlus05]
     steps:
       - uses: actions/checkout@v4
       - name: Install Lean
@@ -49,6 +49,7 @@ jobs:
           if [ "${{ matrix.version }}" = OmegaPlus05 ]; then file=GAO/GAO-OmegaPlus-05.lean; fi
           if [ "${{ matrix.version }}" = OmegaPlus04d2 ]; then file=GAO/GAO-OmegaPlus-04d2.lean; fi
           if [ "${{ matrix.version }}" = OmegaPlus04e ]; then file=GAO/GAO-OmegaPlus-04e.lean; fi
+          if [ "${{ matrix.version }}" = OmegaPlus04f ]; then file=GAO/GAO-OmegaPlus-04f.lean; fi
           lean -DwarningAsError=true "$file" 2>&1 | tee lean.log
           if grep -E 'sorryAx|warning:|error:' lean.log; then exit 1; fi
           python3 -c 'import re; s=open("lean.log").read(); a=re.findall(r"depends on axioms: \[([^\]]*)\]",s); assert all(set(x.strip() for x in v.split(",")) <= {"propext","Classical.choice","Quot.sound"} for v in a)'
