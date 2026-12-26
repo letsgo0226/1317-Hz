@@ -66,7 +66,7 @@ theorem recovery {n : ℕ} (hn : n < N) :
     filter_upwards [hnear] with z hz
     simp only [Pi.add_apply, Pi.mul_apply, F]
     field_simp
-    <;> ring
+    ring
   have hf : ContDiffAt ℂ n (F a N) 0 := (regular a N 0 hd).contDiffAt
   have hx : ContDiffAt ℂ n (fun z : ℂ => z ^ N) 0 := by fun_prop
   have hb : ContDiffAt ℂ n (block a N) 0 := (polynomial_at a N 0).contDiffAt
