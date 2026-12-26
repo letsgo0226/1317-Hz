@@ -1,0 +1,94 @@
+name: G Playlist ST08 read-only verification
+on:
+  push:
+    branches: [g-playlist-st05]
+    paths: ['.github/workflows/g-playlist-st08.yml']
+concurrency:
+  group: g-playlist-st08
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Verify approved playlist coverage privately
+        env:
+          TOKEN_JSON: ${{ secrets.YOUTUBE_PLAYLIST_TOKEN_JSON }}
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.request as u,urllib.parse as p,datetime as d
+          stage='OAuth'
+          try:
+              c=json.loads(os.environ['TOKEN_JSON'])
+              data=p.urlencode({k:c[k] for k in ('client_id','client_secret','refresh_token')}|{'grant_type':'refresh_token'}).encode()
+              with u.urlopen('https://oauth2.googleapis.com/token',data=data,timeout=30) as r:
+                  token=json.load(r)['access_token']
+              def get(url,kw):
+                  q=u.Request(url+'?'+p.urlencode(kw),headers={'Authorization':'Bearer '+token})
+                  with u.urlopen(q,timeout=60) as r: return json.load(r)
+              def api(path,**kw): return get('https://www.googleapis.com/youtube/v3/'+path,kw)
+              def pages(path,**kw):
+                  out=[]; seen=set()
+                  while True:
+                      r=api(path,maxResults=50,**kw)
+                      out.extend(r.get('items',[]))
+                      t=r.get('nextPageToken')
+                      if not t: return out
+                      if t in seen: raise ValueError('pagination')
+                      seen.add(t); kw['pageToken']=t
+              stage='channel'
+              channels=pages('channels',part='contentDetails',mine='true')
+              if len(channels)!=1: raise ValueError('channel count')
+              stage='videos'
+              uploads=pages('playlistItems',part='contentDetails',playlistId=channels[0]['contentDetails']['relatedPlaylists']['uploads'])
+              ids=list(dict.fromkeys(x['contentDetails']['videoId'] for x in uploads))
+              videos=[]
+              for i in range(0,len(ids),50):
+                  videos.extend(api('videos',part='snippet,statistics,status,contentDetails',id=','.join(ids[i:i+50])).get('items',[]))
+              print('Video inventory completed')
+              stage='configuration'
+              import re,time
+              categories=[
+                ('01. 宇宙之愛・Cosmic Love',r'cosmic love|宇宙之愛|愛是萬象|love protocol'),
+                ('02. 哲學與智慧・Philosophy',r'哲學|philosophy|pragmatism|斯賓諾莎|倫理學|plato'),
+                ('03. 神學與形上學・Metaphysics',r'神學|形上學|metaphysics|theology|上帝之鏡|jesus|christ'),
+                ('04. 圖靈機與舒曼機・Turing Machines',r'圖靈|舒曼機|turing|schumann machine|oracle machine|g\\.sh'),
+                ('05. 人工智慧與程式設計・AI & Coding',r'人工智慧|程式|python|coding|\\bai\\b|continuity capsule'),
+                ('06. 數學與宇宙物理・Mathematics & Physics',r'數學|物理|黎曼|riemann|lorentz|mathematics|physics|定理'),
+                ('07. 冥想與頻率音訊・Meditation & Frequencies',r'冥想|頻率|meditation|frequency|\\d+\\s*hz\\b'),
+                ('08. 阿卡莎與理型回憶機・Anamnesis',r'阿卡莎|回憶機|理型|akashic|anamnesis|platonic recall'),
+                ('09. 星空、天文與宇宙探索・Cosmic Exploration',r'星空|天文|venus|pleiades|nebula|galaxy|宇宙探索'),
+                ('10. 原創音樂、詩歌與藝術・Creative Works',r'原創|詩歌|音樂|藝術|music|poem|藍色的童話|第四十四次日落|雨的漣漪')]
+              def post(path,body):
+                  q=u.Request('https://www.googleapis.com/youtube/v3/'+path+'?part=snippet'+('%2Cstatus' if path=='playlists' else ''),data=json.dumps(body).encode(),headers={'Authorization':'Bearer '+token,'Content-Type':'application/json'},method='POST')
+                  with u.urlopen(q,timeout=60) as r: return json.load(r)
+              public=[v for v in videos if v.get('status',{}).get('privacyStatus')=='public']
+              existing=pages('playlists',part='snippet,status',mine='true')
+              plans=[]
+              for title,pattern in categories:
+                  matches=[x for x in existing if x['snippet']['title']==title]
+                  if len(matches)>1: raise ValueError('ambiguous playlist')
+                  if matches and matches[0]['status']['privacyStatus']!='public': raise ValueError('existing nonpublic playlist')
+                  members=sorted([v for v in public if re.search(pattern,v['snippet']['title'],re.I)],key=lambda v:(v['snippet']['title'],v['id']))
+                  plans.append((title,matches,members))
+              stage='read-only verification'
+              for title,matches,members in plans:
+                  assert len(matches)==1
+                  present={x['contentDetails']['videoId'] for x in pages('playlistItems',part='contentDetails',playlistId=matches[0]['id'])}
+                  assert all(v['id'] in present for v in members)
+                  print('Verified category: '+title)
+              stage='baseline analytics'
+              end=d.date.today()-d.timedelta(days=3)
+              start=end-d.timedelta(days=27)
+              baseline=get('https://youtubeanalytics.googleapis.com/v2/reports',dict(ids='channel==MINE',startDate=str(start),endDate=str(end),metrics='views,estimatedMinutesWatched,averageViewDuration'))
+              assert 'columnHeaders' in baseline
+              print('Baseline query passed; no private metrics exported')
+          except u.HTTPError as e:
+              print(stage+': HTTP '+str(e.code))
+              raise SystemExit(1) from None
+          except Exception as e:
+              print(stage+': '+type(e).__name__)
+              raise SystemExit(1) from None
+          PY
