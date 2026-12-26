@@ -1,0 +1,70 @@
+name: G Platonic Recall exact PCM and Lean verification
+on:
+  push:
+    branches: [g-platonic-recall-omega-lean]
+    paths:
+      - 'G-Platonic-Recall-Omega-Lean/**'
+      - '.github/workflows/g-platonic-recall-omega-lean.yml'
+permissions:
+  contents: read
+jobs:
+  verification:
+    if: ${{ github.event.repository.private == false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Validate original bytes and exact source literals
+        run: |
+          set -euo pipefail
+          cmp 1317-Hz.sh G-Platonic-Recall-Omega-Lean/G-recalled.sh
+          test "$(git hash-object 1317-Hz.sh)" = 592fe64bd5be2d785df035249272f3e1dc52dad5
+          sh 1317-Hz.sh quine | cmp - 1317-Hz.sh
+          sh 1317-Hz.sh decode "$(sh 1317-Hz.sh self)" | cmp - 1317-Hz.sh
+          test "$(sh 1317-Hz.sh omega)" = True
+          python3 - <<'PY'
+          import hashlib, pathlib, re, ast
+          b=pathlib.Path('1317-Hz.sh').read_bytes()
+          assert len(b)==1317 and hashlib.sha256(b).hexdigest()=='94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a'
+          t=pathlib.Path('G-Platonic-Recall-Omega-Lean/G-Platonic-Recall-Omega.lean').read_text()
+          assert not re.search(r'\b(sorry|admit|axiom)\b',t)
+          assert bytes(ast.literal_eval(re.search(r'^def G : List Nat := (\[[^\]]+\])$',t,re.M)[1]))==b
+          print("Exact 1317-byte Lean literal and both shell files match")
+          PY
+      - name: Pinned Lean 4.38 rc2
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 2 --max-time 300 -o lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.38.0-rc2/lean-4.38.0-rc2-linux.tar.zst
+          printf '%s  %s\n' b812fbdacc61221f732a61f451e5a67a334e271a634272d4fca2f537a2e4f84a lean.tar.zst | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.38.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Actual Lean PCM export and independent reconstruction
+        run: |
+          set -euo pipefail
+          lean --version
+          f=G-Platonic-Recall-Omega-Lean/G-Platonic-Recall-Omega.lean
+          lean -DwarningAsError=true "$f" | tee theorem-audit.log
+          ! grep -E 'sorryAx|^error:' theorem-audit.log
+          timeout 120 lean --run "$f" > lean-pcm.txt
+          python3 - <<'PY'
+          import pathlib, re, json, hashlib, struct
+          logs=pathlib.Path('theorem-audit.log').read_text()
+          theorem_names=['symbol_roundtrip','stream_roundtrip','G_length','carrier_ratio','pcm_roundtrip','pcm_length','pcm_stream_roundtrip','audioBlocks_roundtrip','block_count','sample_count']
+          for n in theorem_names:
+              found=re.findall(r"'(?:GPIC\.)?"+n+r"'\s+(?:does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])",logs)
+              assert len(found)==1 and set(found[0].replace(',',' ').split())<={'propext','Classical.choice','Quot.sound'},n
+          rows=[x for x in pathlib.Path('lean-pcm.txt').read_text().splitlines() if re.fullmatch(r'-?\d+(?:,-?\d+)+',x)]
+          assert len(rows)==1
+          samples=list(map(int,rows[0].split(',')));b=pathlib.Path('1317-Hz.sh').read_bytes()
+          assert len(samples)==len(b)*80==105360
+          x=[]
+          for n in range(0,len(samples),10):
+              block=samples[n:n+10]; x.append(int(max(map(abs,block))>1400))
+          decoded=bytes(sum(x[i+k]<<(7-k) for k in range(8)) for i in range(0,len(x),8))
+          assert decoded==b
+          payload=struct.pack('<'+'h'*len(samples),*samples)
+          print(json.dumps({'axiom_audited_theorems':len(theorem_names),'encoded_bits':len(x),'samples':len(samples),'sample_rate':13170,'seconds':len(samples)/13170,'decoded_sha256':hashlib.sha256(decoded).hexdigest(),'pcm_sha256':hashlib.sha256(payload).hexdigest(),'all_source_bytes_match':True,'human_learning_claim':False},indent=2))
+          PY
