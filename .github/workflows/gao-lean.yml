@@ -34,6 +34,9 @@ jobs:
       - name: Test digital noise recovery
         if: matrix.version == 'OmegaPlus01a'
         run: python3 GAO/gao_noise.py
+      - name: Test prime coefficient WAV integration
+        if: matrix.version == 'OmegaPlus04a'
+        run: python3 GAO/gao_correspondence.py
       - name: Verify Lean and audit axioms
         shell: bash
         run: |
