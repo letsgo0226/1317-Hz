@@ -45,7 +45,7 @@ theorem computation_preserved
   | zero => rfl
   | succ n ih =>
     change M (iterate M n (e.codec.encode x)) =
-      e.codec.encode (iterate G n x)
+      e.codec.encode (G (iterate G n x))
     rw [ih]
     exact e.commute _
 
