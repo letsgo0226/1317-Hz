@@ -49,7 +49,7 @@ jobs:
                   videos.extend(api('videos',part='snippet,statistics,status,contentDetails',id=','.join(ids[i:i+50])).get('items',[]))
               print('Video inventory completed')
               stage='configuration'
-              import re
+              import re,time
               categories=[
                 ('01. 宇宙之愛・Cosmic Love',r'cosmic love|宇宙之愛|愛是萬象|love protocol'),
                 ('02. 哲學與智慧・Philosophy',r'哲學|philosophy|pragmatism|斯賓諾莎|倫理學|plato'),
@@ -77,12 +77,20 @@ jobs:
                   stage='playlist creation'
                   pl=matches[0] if matches else post('playlists',{'snippet':{'title':title,'description':'Curated public videos by topic.'},'status':{'privacyStatus':'public'}})
                   pid=pl['id']
-                  stage='membership'
-                  present={x['contentDetails']['videoId'] for x in pages('playlistItems',part='contentDetails',playlistId=pid)}
+                  stage='membership inventory'
+                  for attempt in range(5):
+                      try:
+                          present={x['contentDetails']['videoId'] for x in pages('playlistItems',part='contentDetails',playlistId=pid)}
+                          break
+                      except u.HTTPError as e:
+                          if e.code!=404 or attempt==4: raise
+                          time.sleep(2**attempt)
                   for v in members:
                       if v['id'] in present: continue
+                      stage='public status recheck'
                       current=api('videos',part='status',id=v['id']).get('items',[])
                       if len(current)!=1 or current[0]['status']['privacyStatus']!='public': continue
+                      stage='membership insertion'
                       post('playlistItems',{'snippet':{'playlistId':pid,'resourceId':{'kind':'youtube#video','videoId':v['id']}}})
                       present.add(v['id'])
                   print('Completed approved category: '+title)
