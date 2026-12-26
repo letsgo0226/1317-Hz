@@ -76,8 +76,9 @@ theorem recovery {n : ℕ} (hn : n < N) :
     intro i hi
     have hi' := Finset.mem_range.mp hi
     have hne : i ≠ N := by omega
-    simp [iteratedDeriv_fun_pow_zero, hne]
-  rw [he.iteratedDeriv_eq n, iteratedDeriv_add hb (hx.mul hf), ht,
+    rw [iteratedDeriv_fun_pow_zero, if_neg hne, mul_zero, zero_mul]
+  have hprod : ContDiffAt ℂ n ((fun z : ℂ => z ^ N) * F a N) 0 := hx.mul hf
+  rw [he.iteratedDeriv_eq n, iteratedDeriv_add hb hprod, ht,
     polynomial_deriv, if_pos hn, add_zero]
   exact mul_div_cancel_right₀ _ (by exact_mod_cast Nat.factorial_ne_zero n)
 
@@ -104,3 +105,7 @@ theorem closed_recovery {g : ℂ → ℂ} {n : ℕ} (hn : n < N)
   rw [he.iteratedDeriv_eq n, recovery a N hn]
 
 end GAC
+
+-- The CI harness appends a literal array of 1317 bytes and checks its size by decide.
+set_option maxRecDepth 10000
+set_option maxHeartbeats 2000000
