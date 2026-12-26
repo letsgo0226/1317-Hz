@@ -1,4 +1,4 @@
-name: G Playlist ST05 read-only inventory
+name: G Playlist ST06 private candidate scoring
 on:
   push:
     branches: [g-playlist-st05]
@@ -50,6 +50,7 @@ jobs:
               membership={x['id']:pages('playlistItems',part='contentDetails',playlistId=x['id']) for x in playlists}
               print('Playlist inventory completed')
               end=d.date.today()-d.timedelta(days=3); start=end-d.timedelta(days=89)
+              analytics={}
               for stage,dim,metrics in [('video analytics','video','views,estimatedMinutesWatched,averageViewDuration,averageViewPercentage'),('traffic analytics','insightTrafficSourceType','views,estimatedMinutesWatched')]:
                   rows=[]; index=1
                   while True:
@@ -57,8 +58,32 @@ jobs:
                       batch=r.get('rows',[]); rows.extend(batch)
                       if len(batch)<200: break
                       index+=len(batch)
+                  analytics[dim]=rows
                   print(stage+' completed')
-              print('Read-only inventory passed; no private report exported')
+              stage='candidate scoring'
+              import re,math
+              from collections import Counter
+              stats={row[0]:row[1:] for row in analytics['video']}
+              public=[v for v in videos if v.get('status',{}).get('privacyStatus')=='public']
+              def words(v):
+                  s=v.get('snippet',{})
+                  return set(re.findall(r'[a-z0-9]+|[\u3400-\u9fff]{2,}',(s.get('title','')+' '+' '.join(s.get('tags',[]))).lower()))
+              def score(v):
+                  a=stats.get(v['id'])
+                  if not a: return 0.0
+                  return math.log1p(max(0,a[1]))*(0.5+0.5*min(100,max(0,a[3]))/100)
+              tokens={v['id']:words(v) for v in public}
+              byid={v['id']:v for v in public}
+              freq=Counter(t for ts in tokens.values() for t in ts)
+              groups=[]
+              for t,n in freq.items():
+                  if n<2: continue
+                  members=[i for i,ts in tokens.items() if t in ts]
+                  members.sort(key=lambda i:(-score(byid[i]),i))
+                  groups.append((t,members))
+              assert all(len(m)==len(set(m)) and all(i in byid for i in m) for _,m in groups)
+              assert all(all(score(byid[a])>=score(byid[b]) for a,b in zip(m,m[1:])) for _,m in groups)
+              print('Candidate scoring and ordering invariants passed; no private report exported')
           except u.HTTPError as e:
               print(stage+': HTTP '+str(e.code))
               raise SystemExit(1) from None
