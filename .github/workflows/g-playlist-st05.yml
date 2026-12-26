@@ -1,4 +1,4 @@
-name: G Playlist ST06 private candidate scoring
+name: G Playlist ST07 public review
 on:
   push:
     branches: [g-playlist-st05]
@@ -83,7 +83,23 @@ jobs:
                   groups.append((t,members))
               assert all(len(m)==len(set(m)) and all(i in byid for i in m) for _,m in groups)
               assert all(all(score(byid[a])>=score(byid[b]) for a,b in zip(m,m[1:])) for _,m in groups)
-              print('Candidate scoring and ordering invariants passed; no private report exported')
+              stage='public review'
+              # Derive exported groups from public titles only, not tags or analytics.
+              from pathlib import Path
+              title_tokens={v['id']:set(re.findall(r'[a-z0-9]+|[\u3400-\u9fff]{2,}',v['snippet']['title'].lower())) for v in public}
+              stop={'the','a','an','of','and','to','in','for','is','with','on','by','at','from','video','official'}
+              tf=Counter(t for ts in title_tokens.values() for t in ts if t not in stop)
+              report=[]
+              covered=set()
+              for t,n in sorted(tf.items()):
+                  if n<2: continue
+                  members=[i for i,ts in title_tokens.items() if t in ts]
+                  covered.update(members)
+                  report.append({'candidate':t,'titles':sorted(byid[i]['snippet']['title'] for i in members)})
+              report.append({'candidate':'Unclassified / manual review','titles':sorted(byid[i]['snippet']['title'] for i in byid if i not in covered)})
+              assert all(i in byid for i in covered)
+              Path('public-review.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
+              print('Public-title-only review generated; no analytics or private videos exported')
           except u.HTTPError as e:
               print(stage+': HTTP '+str(e.code))
               raise SystemExit(1) from None
@@ -91,3 +107,9 @@ jobs:
               print(stage+': '+type(e).__name__)
               raise SystemExit(1) from None
           PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: G-Playlist-ST07-public-review
+          path: public-review.json
+          if-no-files-found: error
+          retention-days: 7
