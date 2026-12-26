@@ -1,0 +1,27 @@
+name: NAB ST01
+on:
+  push:
+    branches: [g-nab-omega]
+    paths: ['.github/workflows/nab-st01.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify immutable G
+        run: |
+          python3 - <<'PY'
+          import hashlib, pathlib, subprocess
+          p=pathlib.Path('1317-Hz.sh')
+          b=p.read_bytes()
+          assert len(b)==1317
+          assert hashlib.sha256(b).hexdigest()=='94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a'
+          def g(*args): return subprocess.check_output(['sh',str(p),*args])
+          assert g('quine')==b
+          assert g('decode',g('self').decode().strip())==b
+          assert g('omega').strip()==b'True'
+          print('ST01 immutable core PASS')
+          PY
