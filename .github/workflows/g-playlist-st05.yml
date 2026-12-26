@@ -1,0 +1,68 @@
+name: G Playlist ST05 read-only inventory
+on:
+  push:
+    branches: [g-playlist-st05]
+    paths: ['.github/workflows/g-playlist-st05.yml']
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Private inventory in ephemeral memory
+        env:
+          TOKEN_JSON: ${{ secrets.YOUTUBE_PLAYLIST_TOKEN_JSON }}
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.request as u,urllib.parse as p,datetime as d
+          stage='OAuth'
+          try:
+              c=json.loads(os.environ['TOKEN_JSON'])
+              data=p.urlencode({k:c[k] for k in ('client_id','client_secret','refresh_token')}|{'grant_type':'refresh_token'}).encode()
+              with u.urlopen('https://oauth2.googleapis.com/token',data=data,timeout=30) as r:
+                  token=json.load(r)['access_token']
+              def get(url,kw):
+                  q=u.Request(url+'?'+p.urlencode(kw),headers={'Authorization':'Bearer '+token})
+                  with u.urlopen(q,timeout=60) as r: return json.load(r)
+              def api(path,**kw): return get('https://www.googleapis.com/youtube/v3/'+path,kw)
+              def pages(path,**kw):
+                  out=[]; seen=set()
+                  while True:
+                      r=api(path,maxResults=50,**kw)
+                      out.extend(r.get('items',[]))
+                      t=r.get('nextPageToken')
+                      if not t: return out
+                      if t in seen: raise ValueError('pagination')
+                      seen.add(t); kw['pageToken']=t
+              stage='channel'
+              channels=pages('channels',part='contentDetails',mine='true')
+              if len(channels)!=1: raise ValueError('channel count')
+              stage='videos'
+              uploads=pages('playlistItems',part='contentDetails',playlistId=channels[0]['contentDetails']['relatedPlaylists']['uploads'])
+              ids=list(dict.fromkeys(x['contentDetails']['videoId'] for x in uploads))
+              videos=[]
+              for i in range(0,len(ids),50):
+                  videos.extend(api('videos',part='snippet,statistics,status,contentDetails',id=','.join(ids[i:i+50])).get('items',[]))
+              print('Video inventory completed')
+              stage='playlists'
+              playlists=pages('playlists',part='snippet,status',mine='true')
+              membership={x['id']:pages('playlistItems',part='contentDetails',playlistId=x['id']) for x in playlists}
+              print('Playlist inventory completed')
+              end=d.date.today()-d.timedelta(days=3); start=end-d.timedelta(days=89)
+              for stage,dim,metrics in [('video analytics','video','views,estimatedMinutesWatched,averageViewDuration,averageViewPercentage'),('traffic analytics','insightTrafficSourceType','views,estimatedMinutesWatched')]:
+                  rows=[]; index=1
+                  while True:
+                      r=get('https://youtubeanalytics.googleapis.com/v2/reports',dict(ids='channel==MINE',startDate=str(start),endDate=str(end),dimensions=dim,metrics=metrics,sort='-views',maxResults=200,startIndex=index))
+                      batch=r.get('rows',[]); rows.extend(batch)
+                      if len(batch)<200: break
+                      index+=len(batch)
+                  print(stage+' completed')
+              print('Read-only inventory passed; no private report exported')
+          except u.HTTPError as e:
+              print(stage+': HTTP '+str(e.code))
+              raise SystemExit(1) from None
+          except Exception as e:
+              print(stage+': '+type(e).__name__)
+              raise SystemExit(1) from None
+          PY
