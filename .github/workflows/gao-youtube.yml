@@ -20,7 +20,7 @@ jobs:
           from pathlib import Path
           g=Path('1317-Hz.sh').read_bytes()
           assert len(g)==1317
-          t=((0,588,951,951,588,0,-588,-951,-951,-588),(0,1176,1902,1902,1176,0,-1176,-1902,-1176))
+          t=((0,588,951,951,588,0,-588,-951,-951,-588),(0,1176,1902,1902,1176,0,-1176,-1902,-1902,-1176))
           pcm=b''.join(struct.pack('<10h',*t[(b>>k)&1]) for b in g for k in range(7,-1,-1))
           assert bytes(sum(t.index(struct.unpack_from('<10h',pcm,i*160+j*20))<<(7-j) for j in range(8)) for i in range(len(g)))==g
           with wave.open('G-1hour.wav','wb') as w:
