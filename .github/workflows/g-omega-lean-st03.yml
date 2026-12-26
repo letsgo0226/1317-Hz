@@ -1,0 +1,64 @@
+name: G-Omega ST03 Complete Lean Formalization
+on:
+  push:
+    branches: [g-omega-lean-verification-st03]
+    paths:
+      - '1317-Hz.sh'
+      - 'formal/ST03/**'
+      - '.github/workflows/g-omega-lean-st03.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: ${{ github.event.repository.private == false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check exact originals and theorem inventory
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          python3 formal/ST03/verify.py --preflight --out "$RUNNER_TEMP/st03-preflight"
+          cat "$RUNNER_TEMP/st03-preflight/status.json"
+      - name: Install pinned public Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 2 --max-time 300 -o lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.38.0-rc2/lean-4.38.0-rc2-linux.tar.zst
+          printf '%s  %s\n' b812fbdacc61221f732a61f451e5a67a334e271a634272d4fca2f537a2e4f84a lean.tar.zst | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.38.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Fetch pinned Mathlib and binary cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          # No dependency updates, no GitHub Actions cache writes.
+          git clone --depth 1 --branch v4.38.0-rc2 https://github.com/leanprover-community/mathlib4.git "$RUNNER_TEMP/mathlib4"
+          cd "$RUNNER_TEMP/mathlib4"
+          test "$(git rev-parse HEAD)" = 3b556f815b813d7d43e156c4ffc2c07abb413ce0
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.38.0-rc2
+          lean --version
+          lake exe cache get
+      - name: Compile exact source and audit all 34 theorem axiom dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 formal/ST03/verify.py --mathlib "$RUNNER_TEMP/mathlib4" --out "$RUNNER_TEMP/st03-evidence"
+      - name: Record actual verification status and hashes
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          p="$RUNNER_TEMP/st03-evidence"
+          if test -f "$p/status.json"; then
+            cat "$p/status.json"
+            cat "$p/SHA256SUMS"
+          else
+            echo "No compile evidence; setup or preflight did not complete."
+          fi
