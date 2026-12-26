@@ -1,0 +1,27 @@
+name: Embodiment ST06A
+on:
+  push:
+    branches: [g-platonic-embodiment]
+    paths:
+      - 'Embodiment/**'
+      - '.github/workflows/embodiment-st06a.yml'
+permissions:
+  contents: read
+jobs:
+  fpga:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          test "$(git hash-object 1317-Hz.sh)" = 592fe64bd5be2d785df035249272f3e1dc52dad5
+          sudo apt-get update -qq
+          sudo apt-get install -y yosys
+          set -o pipefail
+          yosys -p 'read_verilog -sv Embodiment/g_top.sv Embodiment/g_identity.sv Embodiment/g_codec.sv Embodiment/g_run.sv; synth_xilinx -family xc7 -top g_top -noiopad; check -assert; stat; write_json g_xc7.json' | tee fpga.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: g-xc7-mapped-netlist
+          path: |
+            g_xc7.json
+            fpga.log
