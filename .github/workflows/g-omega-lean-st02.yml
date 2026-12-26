@@ -1,0 +1,61 @@
+name: G-Omega ST02 Public Byte Integrity (Lean)
+on:
+  push:
+    branches: [g-omega-lean-verification-st02]
+    paths:
+      - '1317-Hz.sh'
+      - '.github/workflows/g-omega-lean-st02.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: ${{ github.event.repository.private == false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check exact public source and generate independent Lean byte-length witness
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          wc -c 1317-Hz.sh
+          printf '%s  %s\n' 94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a 1317-Hz.sh | sha256sum -c -
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          g = Path("1317-Hz.sh").read_bytes()
+          assert len(g) == 1317
+          assert b'"###' not in g
+          text = g.decode("ascii")
+          witness = 'def publicG : String := r###"' + text + '"###\n'
+          witness += 'set_option maxRecDepth 10000 in\n'
+          witness += 'theorem publicG_byte_count : publicG.utf8ByteSize = 1317 := by decide\n'
+          witness += '#print axioms publicG_byte_count\n#eval publicG.utf8ByteSize\n'
+          Path(os.environ["RUNNER_TEMP"], "PublicG.lean").write_bytes(witness.encode("ascii"))
+          assert witness.split('r###"', 1)[1].split('"###', 1)[0].encode("ascii") == g
+          PY
+      - name: Public Lean release (fixed version and SHA-256)
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 2 --max-time 300 -o lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.38.0-rc2/lean-4.38.0-rc2-linux.tar.zst
+          printf '%s  %s\n' b812fbdacc61221f732a61f451e5a67a334e271a634272d4fca2f537a2e4f84a lean.tar.zst | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+      - name: Lean compilation and axiom evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          LEAN="$RUNNER_TEMP/lean-4.38.0-rc2-linux/bin/lean"
+          "$LEAN" --version | tee lean-version.log
+          grep -F 'version 4.38.0-rc2' lean-version.log
+          "$LEAN" -DwarningAsError=true PublicG.lean 2>&1 | tee verification.log
+          grep -F "'publicG_byte_count' does not depend on any axioms" verification.log
+          grep -Fx '1317' verification.log
+          sha256sum PublicG.lean lean-version.log verification.log
+          echo 'ST02_PUBLIC_BYTE_LENGTH_CERTIFICATE_PASSED'
+          echo 'Scope: exact public source bytes and Lean byte length only; not Python semantics, not the private 34-theorem Mathlib file, not patentability.'
