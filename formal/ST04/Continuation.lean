@@ -6,7 +6,8 @@ namespace GAC
 def block (a : ℕ → ℂ) (N : ℕ) (z : ℂ) : ℂ :=
   ∑ i ∈ Finset.range N, a i * z ^ i
 
-def F (a : ℕ → ℂ) (N : ℕ) (z : ℂ) : ℂ :=
+-- Complex division here is a mathematical definition, not a computable program.
+noncomputable def F (a : ℕ → ℂ) (N : ℕ) (z : ℂ) : ℂ :=
   block a N z / (1 - z ^ N)
 
 variable (a : ℕ → ℂ) (N : ℕ)
