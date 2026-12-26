@@ -14,12 +14,14 @@ jobs:
         with:
           persist-credentials: false
       - name: Install FFmpeg
+        if: ${{ false }}
         run: |
           set -euo pipefail
           sudo apt-get update
           sudo apt-get install -y ffmpeg fonts-dejavu-core
           ffmpeg -version
-      - run: |
+      - if: ${{ false }}
+        run: |
           set -euo pipefail
           test "$(git hash-object 1317-Hz.sh)" = 592fe64bd5be2d785df035249272f3e1dc52dad5
           python3 - <<'PY'
@@ -38,55 +40,39 @@ jobs:
           ffprobe -v error -show_entries format=duration,size -of json G-Platonic-Recall-Omega-YouTube.mp4 > video.json
           python3 -c "import json; assert abs(float(json.load(open('video.json'))['format']['duration'])-3600)<0.1"
       - uses: actions/upload-artifact@v4
+        if: ${{ false }}
         with:
           name: G-Platonic-Recall-Omega-YouTube
           path: |
             G-Platonic-Recall-Omega-YouTube.mp4
             video.json
-      - name: Upload one private video
+      - name: Diagnose both authorized OAuth secrets
         env:
           YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          YOUTUBE_PLAYLIST_TOKEN_JSON: ${{ secrets.YOUTUBE_PLAYLIST_TOKEN_JSON }}
         run: |
           python3 - <<'PY'
-          import os, json, urllib.request as u, urllib.parse as p
-          from pathlib import Path
-          def main():
-              c=json.loads(os.environ['YOUTUBE_TOKEN_JSON'])
-              required=('client_id','client_secret','refresh_token')
-              missing=[k for k in required if not isinstance(c.get(k),str) or not c[k]]
-              if missing:
-                  print('Missing credential fields: '+', '.join(missing))
-                  raise SystemExit(1)
-              data=p.urlencode({k:c[k] for k in required} | {'grant_type':'refresh_token'}).encode()
-              with u.urlopen('https://oauth2.googleapis.com/token',data=data,timeout=30) as r:
-                  response=json.load(r)
-                  access=response.get('access_token')
-                  if not access:
-                      print('Token endpoint did not return access_token')
-                      raise SystemExit(1)
-              print('OAuth refresh succeeded; diagnostic only, no upload attempted')
-              return
-              f=Path('G-Platonic-Recall-Omega-YouTube.mp4')
-              meta={'snippet':{'title':'G Platonic Recall Omega | 1317 Hz | 1 Hour','description':'Experimental digital encoding of the 1317-byte G program. No demonstrated human learning effect.'},'status':{'privacyStatus':'private','selfDeclaredMadeForKids':False}}
-              headers={'Authorization':'Bearer '+access,'Content-Type':'application/json','X-Upload-Content-Length':str(f.stat().st_size),'X-Upload-Content-Type':'video/mp4'}
-              q=u.Request('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',data=json.dumps(meta).encode(),headers=headers,method='POST')
-              with u.urlopen(q,timeout=60) as r:
-                  loc=r.headers['Location']
-              parsed=p.urlparse(loc)
-              if parsed.scheme!='https' or parsed.hostname not in ('www.googleapis.com','youtube.googleapis.com'):
-                  raise ValueError('Unexpected upload host')
-              with f.open('rb') as body:
-                  q=u.Request(loc,data=body,headers={'Authorization':'Bearer '+access,'Content-Type':'video/mp4','Content-Length':str(f.stat().st_size)},method='PUT')
-                  with u.urlopen(q,timeout=600) as r:
-                      result=json.load(r)
-              assert result['status']['privacyStatus']=='private'
-              print('Private video uploaded: https://www.youtube.com/watch?v='+result['id'])
-          try:
-              main()
-          except u.HTTPError as e:
-              print('HTTP failure:',e.code)
-              raise SystemExit(1) from None
-          except Exception as e:
-              print('Upload failed:',type(e).__name__)
-              raise SystemExit(1) from None
+          import os,json,urllib.request as u,urllib.parse as p
+          required=('client_id','client_secret','refresh_token')
+          ok=False
+          for name in ('YOUTUBE_TOKEN_JSON','YOUTUBE_PLAYLIST_TOKEN_JSON'):
+              try:
+                  c=json.loads(os.environ.get(name,''))
+                  missing=[k for k in required if not isinstance(c.get(k),str) or not c[k]]
+                  if missing:
+                      print(name+': missing '+', '.join(missing))
+                      continue
+                  data=p.urlencode({k:c[k] for k in required}|{'grant_type':'refresh_token'}).encode()
+                  with u.urlopen('https://oauth2.googleapis.com/token',data=data,timeout=30) as r:
+                      response=json.load(r)
+                  if not response.get('access_token'):
+                      print(name+': no access token')
+                      continue
+                  print(name+': refresh succeeded')
+                  ok=True
+              except u.HTTPError as e:
+                  print(name+': HTTP '+str(e.code))
+              except Exception as e:
+                  print(name+': '+type(e).__name__)
+          raise SystemExit(0 if ok else 1)
           PY
