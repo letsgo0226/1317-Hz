@@ -1,0 +1,52 @@
+name: Embodiment ST07B and ST09A bounded research
+on:
+  push:
+    branches: [g-platonic-embodiment]
+    paths:
+      - 'Embodiment/st07b/**'
+      - 'Embodiment/st09a/**'
+      - '.github/workflows/embodiment-st07b-09a.yml'
+permissions:
+  contents: read
+jobs:
+  abstract-lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          test "$(git hash-object 1317-Hz.sh)" = 592fe64bd5be2d785df035249272f3e1dc52dad5
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/a39a93da45933cf1244b1cda1a300b5804366a15/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.38.0-rc2
+          "$HOME/.elan/bin/lean" --version
+          "$HOME/.elan/bin/lean" -DwarningAsError=true Embodiment/st09a/Tape.lean | tee axioms.log
+          ! grep -E 'sorryAx|^error:' axioms.log
+          ! grep -E '\b(sorry|admit|axiom)\b' Embodiment/st09a/Tape.lean
+  educational-asic-route:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Isolated source and pinned public tool
+        run: |
+          test "$(git hash-object 1317-Hz.sh)" = 592fe64bd5be2d785df035249272f3e1dc52dad5
+          mkdir -p asic-input asic-output
+          cp Embodiment/g_serial.sv Embodiment/g_top.sv Embodiment/g_identity.sv Embodiment/g_codec.sv Embodiment/g_run.sv asic-input/
+          cp Embodiment/st07b/config.mk Embodiment/st07b/constraint.sdc asic-input/
+          df -h .
+          docker pull --platform linux/amd64 openroad/orfs@sha256:4910de467a12326a2d78e0d8b8960fd75ffe5515f94bb51903cbeabf6c30da1b
+      - name: Educational constrained flow
+        run: |
+          docker run --rm --platform linux/amd64 --network none --cpus 2 --memory 8g \
+            -v "$PWD/asic-input:/input:ro" -v "$PWD/asic-output:/output" \
+            --entrypoint /bin/bash openroad/orfs@sha256:4910de467a12326a2d78e0d8b8960fd75ffe5515f94bb51903cbeabf6c30da1b \
+            -lc 'source /OpenROAD-flow-scripts/env.sh; cd /OpenROAD-flow-scripts/flow; timeout 1150 make DESIGN_CONFIG=/input/config.mk WORK_HOME=/output route'
+          test -s asic-output/results/nangate45/g_serial/base/5_route.odb
+          sha256sum asic-output/results/nangate45/g_serial/base/5_route.odb
+          find asic-output/reports -type f -name '*route*' -print
+          echo 'EDUCATIONAL NANGATE45 MODEL ONLY, NOT A FABRICATION-READY CHIP'

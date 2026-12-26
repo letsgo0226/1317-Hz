@@ -32,7 +32,7 @@ module strict_tb;
  g_run_strict dut(.*);
  always #5 clk=~clk;
  task tick; @(negedge clk); endtask
- task clear; begin reset=1;tick();reset=0;tick();end endtask
+ task clear; begin tick();reset=1;tick();reset=0;tick();end endtask
  task put(input integer a,b); begin addr=a;tape_in=b;load_tape=1;tick();load_tape=0;end endtask
  task rule(input integer a,b,c,d,e,f,input logic signed[1:0] m);
  begin addr=a;rule_q=b;rule_symbol=c;next_q=d;next_symbol=e;move=m;load_rule=1;tick();load_rule=0;end endtask
@@ -50,7 +50,7 @@ for i,(x,y) in enumerate(zip(cases,results)):
  out.append('  clear();')
  for addr,b in enumerate(t):out.append(f'  put({addr+128},{b});')
  for j,(a,b,c,d,e) in enumerate(r):out.append(f'  rule({j},{a},{b},{c},{d},0,{s2(e)});')
- out.append(f"  run({q},{s9(h)},{n}); if(fault || q!==16'd{Q} || head!=={s9(H)} || halted!==1'b{int(halt)}) $fatal(1,\"case {i}\");")
+ out.append(f"  run({q},{s9(h)},{n}); if(fault || q!==16'd{Q} || head!=={s9(H)} || halted!==1'b{int(halt)}) $fatal(1,\"case {i} q=%0d head=%0d halted=%0b fault=%0b executed=%0d\",q,head,halted,fault,executed);")
  expected=dict(T)
  for j in range(-128,128):out.append(f'  cellcheck({j+128},{int(j in expected)},{expected.get(j,0)});')
 out+=['  clear(); rule(0,0,0,1,1,0,0); rule(1,0,0,2,2,0,0); if(!fault) $fatal(1,"duplicate accepted");',

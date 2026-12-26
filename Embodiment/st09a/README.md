@@ -1,0 +1,2 @@
+# ST09-A formal candidate
+Eleven abstract Lean theorems for the signed tape offset, inverse, bounds, moves, reads and writes, explicit zero presence, unchanged cells, positive budget decrease and both boundary exclusions. They formalize the mathematical tape projection, **not** the Verilog simulator or Python CLI. Independent connection to the exact RTL state update and source serialization remains an explicit proof obligation. Compile and print axiom dependencies; reject sorryAx or new axiom declarations. No claim before actual CI success.

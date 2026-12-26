@@ -26,5 +26,5 @@ jobs:
           sudo apt-get install -y iverilog
           iverilog -g2012 -s strict_tb -o strict-test strict_tb.sv Embodiment/st08a/g_run_strict.sv
           timeout 180 vvp strict-test
-          iverilog -g2012 -s identity_stream_tb -o identity-test Embodiment/st08a/identity_stream_tb.sv Embodiment/st08a/g_omega_full.sv Embodiment/st08a/g_decode_stream.sv Embodiment/g_identity.sv
+          iverilog -g2012 -s identity_stream_tb -o identity-test Embodiment/st08a/identity_stream_tb.sv Embodiment/st08a/g_omega_full.sv Embodiment/st08a/g_decode_stream.sv Embodiment/g_identity.sv Embodiment/g_codec.sv
           timeout 180 vvp identity-test
