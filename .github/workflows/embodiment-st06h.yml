@@ -1,0 +1,53 @@
+name: Embodiment ST06H constrained bitstream candidate
+on:
+  push:
+    branches: [g-platonic-embodiment]
+    paths:
+      - '.github/workflows/embodiment-st06h.yml'
+      - 'Embodiment/st06h/**'
+permissions:
+  contents: read
+jobs:
+  digital-transforms:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate core and install free tools
+        run: |
+          test "$(git hash-object 1317-Hz.sh)" = 592fe64bd5be2d785df035249272f3e1dc52dad5
+          python3 Embodiment/st06g/audit.py
+          sudo apt-get update -qq
+          sudo apt-get install -y yosys nextpnr-ecp5 fpga-trellis
+          dpkg-query -W yosys nextpnr-ecp5 fpga-trellis
+      - name: Reproduce constrained placement
+        run: |
+          yosys -p 'read_verilog -sv Embodiment/st06g/g_ulx3s_lab.sv Embodiment/g_serial.sv Embodiment/g_top.sv Embodiment/g_identity.sv Embodiment/g_codec.sv Embodiment/g_run.sv; synth_ecp5 -top g_ulx3s_lab -json board.json; check -assert'
+          nextpnr-ecp5 --45k --package CABGA381 --speed 6 --json board.json --textcfg board.config --lpf Embodiment/st06g/ulx3s_v20_45f.lpf --freq 25 --seed 1
+      - name: Verify digital pack-decode-repack consistency (not for programming)
+        run: |
+          ecppack board.config candidate-NOT-FOR-PROGRAMMING.bit
+          ecpunpack candidate-NOT-FOR-PROGRAMMING.bit decoded1.config
+          ecppack decoded1.config repacked-NOT-FOR-PROGRAMMING.bit
+          ecpunpack repacked-NOT-FOR-PROGRAMMING.bit decoded2.config
+          for cfg in board.config decoded1.config decoded2.config; do grep -Fx '.device LFE5U-45F' "$cfg"; done
+          sha256sum board.json board.config candidate-NOT-FOR-PROGRAMMING.bit decoded1.config repacked-NOT-FOR-PROGRAMMING.bit decoded2.config
+          if cmp -s candidate-NOT-FOR-PROGRAMMING.bit repacked-NOT-FOR-PROGRAMMING.bit; then echo 'Packed binaries byte-identical'; else echo 'Packed binaries differ; decoded text comparison required'; fi
+          cmp decoded1.config decoded2.config
+          echo 'CONSTRAINED DIGITAL ROUNDTRIP ONLY. DO NOT PROGRAM PHYSICAL DEVICES.'
+  generic-synthesis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: ST07 preflight generic logic only (not a physical ASIC)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y yosys
+          yosys -p 'read_verilog -sv Embodiment/g_serial.sv Embodiment/g_top.sv Embodiment/g_identity.sv Embodiment/g_codec.sv Embodiment/g_run.sv; synth -top g_serial; check -assert; stat; write_json generic.json'
+          sha256sum generic.json
+          echo 'GENERIC LOGIC ONLY; NO PDK, NO PLACE-AND-ROUTE OR MANUFACTURE.'
