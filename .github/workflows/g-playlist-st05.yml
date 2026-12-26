@@ -1,8 +1,11 @@
-name: G Playlist ST07 public review
+name: G Playlist ST07-B additive configuration
 on:
   push:
     branches: [g-playlist-st05]
     paths: ['.github/workflows/g-playlist-st05.yml']
+concurrency:
+  group: g-playlist-st07b
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
@@ -10,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - name: Private inventory in ephemeral memory
+      - name: Add approved playlists and public videos only
         env:
           TOKEN_JSON: ${{ secrets.YOUTUBE_PLAYLIST_TOKEN_JSON }}
         run: |
@@ -45,61 +48,45 @@ jobs:
               for i in range(0,len(ids),50):
                   videos.extend(api('videos',part='snippet,statistics,status,contentDetails',id=','.join(ids[i:i+50])).get('items',[]))
               print('Video inventory completed')
-              stage='playlists'
-              playlists=pages('playlists',part='snippet,status',mine='true')
-              membership={x['id']:pages('playlistItems',part='contentDetails',playlistId=x['id']) for x in playlists}
-              print('Playlist inventory completed')
-              end=d.date.today()-d.timedelta(days=3); start=end-d.timedelta(days=89)
-              analytics={}
-              for stage,dim,metrics in [('video analytics','video','views,estimatedMinutesWatched,averageViewDuration,averageViewPercentage'),('traffic analytics','insightTrafficSourceType','views,estimatedMinutesWatched')]:
-                  rows=[]; index=1
-                  while True:
-                      r=get('https://youtubeanalytics.googleapis.com/v2/reports',dict(ids='channel==MINE',startDate=str(start),endDate=str(end),dimensions=dim,metrics=metrics,sort='-views',maxResults=200,startIndex=index))
-                      batch=r.get('rows',[]); rows.extend(batch)
-                      if len(batch)<200: break
-                      index+=len(batch)
-                  analytics[dim]=rows
-                  print(stage+' completed')
-              stage='candidate scoring'
-              import re,math
-              from collections import Counter
-              stats={row[0]:row[1:] for row in analytics['video']}
+              stage='configuration'
+              import re
+              categories=[
+                ('01. 宇宙之愛・Cosmic Love',r'cosmic love|宇宙之愛|愛是萬象|love protocol'),
+                ('02. 哲學與智慧・Philosophy',r'哲學|philosophy|pragmatism|斯賓諾莎|倫理學|plato'),
+                ('03. 神學與形上學・Metaphysics',r'神學|形上學|metaphysics|theology|上帝之鏡|jesus|christ'),
+                ('04. 圖靈機與舒曼機・Turing Machines',r'圖靈|舒曼機|turing|schumann machine|oracle machine|g\\.sh'),
+                ('05. 人工智慧與程式設計・AI & Coding',r'人工智慧|程式|python|coding|\\bai\\b|continuity capsule'),
+                ('06. 數學與宇宙物理・Mathematics & Physics',r'數學|物理|黎曼|riemann|lorentz|mathematics|physics|定理'),
+                ('07. 冥想與頻率音訊・Meditation & Frequencies',r'冥想|頻率|meditation|frequency|\\d+\\s*hz\\b'),
+                ('08. 阿卡莎與理型回憶機・Anamnesis',r'阿卡莎|回憶機|理型|akashic|anamnesis|platonic recall'),
+                ('09. 星空、天文與宇宙探索・Cosmic Exploration',r'星空|天文|venus|pleiades|nebula|galaxy|宇宙探索'),
+                ('10. 原創音樂、詩歌與藝術・Creative Works',r'原創|詩歌|音樂|藝術|music|poem|藍色的童話|第四十四次日落|雨的漣漪')]
+              def post(path,body):
+                  q=u.Request('https://www.googleapis.com/youtube/v3/'+path+'?part=snippet'+('%2Cstatus' if path=='playlists' else ''),data=json.dumps(body).encode(),headers={'Authorization':'Bearer '+token,'Content-Type':'application/json'},method='POST')
+                  with u.urlopen(q,timeout=60) as r: return json.load(r)
               public=[v for v in videos if v.get('status',{}).get('privacyStatus')=='public']
-              def words(v):
-                  s=v.get('snippet',{})
-                  return set(re.findall(r'[a-z0-9]+|[\u3400-\u9fff]{2,}',(s.get('title','')+' '+' '.join(s.get('tags',[]))).lower()))
-              def score(v):
-                  a=stats.get(v['id'])
-                  if not a: return 0.0
-                  return math.log1p(max(0,a[1]))*(0.5+0.5*min(100,max(0,a[3]))/100)
-              tokens={v['id']:words(v) for v in public}
-              byid={v['id']:v for v in public}
-              freq=Counter(t for ts in tokens.values() for t in ts)
-              groups=[]
-              for t,n in freq.items():
-                  if n<2: continue
-                  members=[i for i,ts in tokens.items() if t in ts]
-                  members.sort(key=lambda i:(-score(byid[i]),i))
-                  groups.append((t,members))
-              assert all(len(m)==len(set(m)) and all(i in byid for i in m) for _,m in groups)
-              assert all(all(score(byid[a])>=score(byid[b]) for a,b in zip(m,m[1:])) for _,m in groups)
-              stage='public review'
-              # Derive exported groups from public titles only, not tags or analytics.
-              from pathlib import Path
-              title_tokens={v['id']:set(re.findall(r'[a-z0-9]+|[\u3400-\u9fff]{2,}',v['snippet']['title'].lower())) for v in public}
-              stop={'the','a','an','of','and','to','in','for','is','with','on','by','at','from','video','official'}
-              tf=Counter(t for ts in title_tokens.values() for t in ts if t not in stop)
-              report=[]
-              covered=set()
-              for t,n in sorted(tf.items()):
-                  if n<2: continue
-                  members=[i for i,ts in title_tokens.items() if t in ts]
-                  covered.update(members)
-                  report.append({'candidate':t,'titles':sorted(byid[i]['snippet']['title'] for i in members)})
-              report.append({'candidate':'Unclassified / manual review','titles':sorted(byid[i]['snippet']['title'] for i in byid if i not in covered)})
-              assert all(i in byid for i in covered)
-              Path('public-review.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
-              print('Public-title-only review generated; no analytics or private videos exported')
+              existing=pages('playlists',part='snippet,status',mine='true')
+              plans=[]
+              for title,pattern in categories:
+                  matches=[x for x in existing if x['snippet']['title']==title]
+                  if len(matches)>1: raise ValueError('ambiguous playlist')
+                  if matches and matches[0]['status']['privacyStatus']!='public': raise ValueError('existing nonpublic playlist')
+                  members=sorted([v for v in public if re.search(pattern,v['snippet']['title'],re.I)],key=lambda v:(v['snippet']['title'],v['id']))
+                  plans.append((title,matches,members))
+              for title,matches,members in plans:
+                  stage='playlist creation'
+                  pl=matches[0] if matches else post('playlists',{'snippet':{'title':title,'description':'Curated public videos by topic.'},'status':{'privacyStatus':'public'}})
+                  pid=pl['id']
+                  stage='membership'
+                  present={x['contentDetails']['videoId'] for x in pages('playlistItems',part='contentDetails',playlistId=pid)}
+                  for v in members:
+                      if v['id'] in present: continue
+                      current=api('videos',part='status',id=v['id']).get('items',[])
+                      if len(current)!=1 or current[0]['status']['privacyStatus']!='public': continue
+                      post('playlistItems',{'snippet':{'playlistId':pid,'resourceId':{'kind':'youtube#video','videoId':v['id']}}})
+                      present.add(v['id'])
+                  print('Completed approved category: '+title)
+              print('Additive configuration completed')
           except u.HTTPError as e:
               print(stage+': HTTP '+str(e.code))
               raise SystemExit(1) from None
@@ -107,9 +94,3 @@ jobs:
               print(stage+': '+type(e).__name__)
               raise SystemExit(1) from None
           PY
-      - uses: actions/upload-artifact@v4
-        with:
-          name: G-Playlist-ST07-public-review
-          path: public-review.json
-          if-no-files-found: error
-          retention-days: 7
