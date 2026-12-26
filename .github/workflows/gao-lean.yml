@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        version: [Fix01, Fix02, Fix03a, Fix04, Fix05]
+        version: [Fix01, Fix02, Fix03a, Fix04, Fix05, Fix06]
     steps:
       - uses: actions/checkout@v4
       - name: Install Lean
@@ -25,6 +25,9 @@ jobs:
         run: |
           test "$(wc -c < 1317-Hz.sh)" -eq 1317
           test "$(git hash-object 1317-Hz.sh)" = 592fe64bd5be2d785df035249272f3e1dc52dad5
+      - name: Test original G integration
+        if: matrix.version == 'Fix06'
+        run: python3 GAO/check_g.py
       - name: Verify Lean and audit axioms
         shell: bash
         run: |
