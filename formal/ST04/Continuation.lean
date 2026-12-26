@@ -76,11 +76,14 @@ theorem recovery {n : ℕ} (hn : n < N) :
     intro i hi
     have hi' := Finset.mem_range.mp hi
     have hne : i ≠ N := by omega
-    rw [iteratedDeriv_fun_pow_zero, if_neg hne, mul_zero, zero_mul]
+    rw [iteratedDeriv_fun_pow_zero]
+    simp [hne]
   have hprod : ContDiffAt ℂ n ((fun z : ℂ => z ^ N) * F a N) 0 := hx.mul hf
   rw [he.iteratedDeriv_eq n, iteratedDeriv_add hb hprod, ht,
-    polynomial_deriv, if_pos hn, add_zero]
-  exact mul_div_cancel_right₀ _ (by exact_mod_cast Nat.factorial_ne_zero n)
+    polynomial_deriv, add_zero]
+  split_ifs with h
+  · exact mul_div_cancel_right₀ _ (by exact_mod_cast Nat.factorial_ne_zero n)
+  · exact (h hn).elim
 
 -- A chain keeps the arrival germ, not just a value at a point.
 inductive Chain (D : Set ℂ) (f : ℂ → ℂ) : ℂ → (ℂ → ℂ) → Prop where
