@@ -1,0 +1,24 @@
+name: Embodiment ST05A
+on:
+  push:
+    branches: [g-platonic-embodiment]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          test "$(git hash-object 1317-Hz.sh)" = 592fe64bd5be2d785df035249272f3e1dc52dad5
+          sudo apt-get update -qq
+          sudo apt-get install -y iverilog yosys
+          iverilog -g2012 -s codec_tb -o sim Embodiment/g_codec.sv Embodiment/codec_tb.sv
+          vvp sim
+          yosys -p 'read_verilog -sv Embodiment/g_codec.sv; synth -top g_codec; check -assert; stat'
+          yosys -p 'read_verilog -sv Embodiment/g_codec.sv; synth -top g_mark; check -assert; stat'
+      - run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.38.0-rc2
+          "$HOME/.elan/bin/lean" --version
+          "$HOME/.elan/bin/lean" -DwarningAsError=true Embodiment/Codec.lean
