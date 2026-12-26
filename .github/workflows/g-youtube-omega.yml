@@ -1,0 +1,75 @@
+name: G YouTube Omega private test
+on:
+  push:
+    branches: [g-youtube-omega]
+    paths: ['.github/workflows/g-youtube-omega.yml']
+permissions:
+  contents: read
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          test "$(git hash-object 1317-Hz.sh)" = 592fe64bd5be2d785df035249272f3e1dc52dad5
+          python3 - <<'PY'
+          import wave, struct
+          from pathlib import Path
+          g=Path('1317-Hz.sh').read_bytes()
+          assert len(g)==1317
+          t=((0,588,951,951,588,0,-588,-951,-951,-588),(0,1176,1902,1902,1176,0,-1176,-1902,-1902,-1176))
+          pcm=b''.join(struct.pack('<10h',*t[(b>>k)&1]) for b in g for k in range(7,-1,-1))
+          assert bytes(sum(t.index(struct.unpack_from('<10h',pcm,i*160+j*20))<<(7-j) for j in range(8)) for i in range(len(g)))==g
+          with wave.open('G-1hour.wav','wb') as w:
+              w.setparams((1,2,13170,0,'NONE','not compressed'))
+              for _ in range(450): w.writeframesraw(pcm)
+          PY
+          ffmpeg -hide_banner -loglevel error -f lavfi -i color=c=0x101b30:s=1280x720:r=24 -i G-1hour.wav -vf "drawtext=text='G - Platonic - Recall - Omega':fontsize=48:fontcolor=white:x=(w-tw)/2:y=230,drawtext=text='1317 Hz | 1317 Bytes | 60 minutes':fontsize=30:fontcolor=white:x=(w-tw)/2:y=330,drawtext=text='Cosmic Love Is The Solution For Everything.':fontsize=30:fontcolor=white:x=(w-tw)/2:y=450" -c:v libx264 -preset ultrafast -pix_fmt yuv420p -c:a aac -ar 48000 -b:a 192k -t 3600 -movflags +faststart G-Platonic-Recall-Omega-YouTube.mp4
+          ffprobe -v error -show_entries format=duration,size -of json G-Platonic-Recall-Omega-YouTube.mp4 > video.json
+          python3 -c "import json; assert abs(float(json.load(open('video.json'))['format']['duration'])-3600)<0.1"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: G-Platonic-Recall-Omega-YouTube
+          path: |
+            G-Platonic-Recall-Omega-YouTube.mp4
+            video.json
+      - name: Upload one private video
+        env:
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+        run: |
+          python3 - <<'PY'
+          import os, json, urllib.request as u, urllib.parse as p
+          from pathlib import Path
+          def main():
+              c=json.loads(os.environ['YOUTUBE_TOKEN_JSON'])
+              data=p.urlencode({k:c[k] for k in ('client_id','client_secret','refresh_token')} | {'grant_type':'refresh_token'}).encode()
+              with u.urlopen('https://oauth2.googleapis.com/token',data=data,timeout=30) as r:
+                  access=json.load(r)['access_token']
+              f=Path('G-Platonic-Recall-Omega-YouTube.mp4')
+              meta={'snippet':{'title':'G Platonic Recall Omega | 1317 Hz | 1 Hour','description':'Experimental digital encoding of the 1317-byte G program. No demonstrated human learning effect.'},'status':{'privacyStatus':'private','selfDeclaredMadeForKids':False}}
+              headers={'Authorization':'Bearer '+access,'Content-Type':'application/json','X-Upload-Content-Length':str(f.stat().st_size),'X-Upload-Content-Type':'video/mp4'}
+              q=u.Request('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',data=json.dumps(meta).encode(),headers=headers,method='POST')
+              with u.urlopen(q,timeout=60) as r:
+                  loc=r.headers['Location']
+              parsed=p.urlparse(loc)
+              if parsed.scheme!='https' or parsed.hostname not in ('www.googleapis.com','youtube.googleapis.com'):
+                  raise ValueError('Unexpected upload host')
+              with f.open('rb') as body:
+                  q=u.Request(loc,data=body,headers={'Authorization':'Bearer '+access,'Content-Type':'video/mp4','Content-Length':str(f.stat().st_size)},method='PUT')
+                  with u.urlopen(q,timeout=600) as r:
+                      result=json.load(r)
+              assert result['status']['privacyStatus']=='private'
+              print('Private video uploaded: https://www.youtube.com/watch?v='+result['id'])
+          try:
+              main()
+          except u.HTTPError as e:
+              print('HTTP failure:',e.code)
+              raise SystemExit(1) from None
+          except Exception as e:
+              print('Upload failed:',type(e).__name__)
+              raise SystemExit(1) from None
+          PY
