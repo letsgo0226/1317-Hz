@@ -1,0 +1,30 @@
+name: Embodiment ST08A finite G semantics
+on:
+  push:
+    branches: [g-platonic-embodiment]
+    paths:
+      - 'Embodiment/st08a/**'
+      - '.github/workflows/embodiment-st08a.yml'
+permissions:
+  contents: read
+jobs:
+  differential:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Original G output and generated vectors
+        run: |
+          test "$(git hash-object 1317-Hz.sh)" = 592fe64bd5be2d785df035249272f3e1dc52dad5
+          python3 Embodiment/st08a/gen_vectors.py strict_tb.sv
+          python3 Embodiment/st08a/gen_codec.py
+      - name: Compare independent actual G vectors against RTL
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y iverilog
+          iverilog -g2012 -s strict_tb -o strict-test strict_tb.sv Embodiment/st08a/g_run_strict.sv
+          timeout 180 vvp strict-test
+          iverilog -g2012 -s identity_stream_tb -o identity-test Embodiment/st08a/identity_stream_tb.sv Embodiment/st08a/g_omega_full.sv Embodiment/st08a/g_decode_stream.sv Embodiment/g_identity.sv
+          timeout 180 vvp identity-test
