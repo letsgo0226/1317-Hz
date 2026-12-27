@@ -2,7 +2,7 @@ import Mathlib
 open Filter Topology
 namespace GOntologyST10
 
-def F (b r z : ℂ) := b / (1-z) + r * (z / (1-z)^2)
+noncomputable def F (b r z : ℂ) := b / (1-z) + r * (z / (1-z)^2)
 
 theorem affine_series (b r : ℂ) {z : ℂ} (hz : ‖z‖ < 1) :
     HasSum (fun n : ℕ => (b + r * n) * z^n) (F b r z) := by
@@ -28,7 +28,6 @@ theorem cleared (b r z : ℂ) (h : z ≠ 1) :
   have hd : (1:ℂ) - z ≠ 0 := sub_ne_zero.mpr (Ne.symm h)
   unfold F
   field_simp
-  <;> ring
 
 theorem recover_rate (b r : ℂ) :
     Tendsto (fun z => (1-z)^2 * F b r z) (𝓝[≠] (1:ℂ)) (𝓝 r) := by
