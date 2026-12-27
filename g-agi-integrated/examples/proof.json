@@ -1,0 +1,40 @@
+{
+  "status": "ENTAILED",
+  "query": "C",
+  "assumptions_are_not_external_truth": true,
+  "derived": [
+    "A",
+    "B",
+    "C"
+  ],
+  "proof": {
+    "A": {
+      "kind": "ASSUMED",
+      "sources": [
+        "synthetic-premise"
+      ]
+    },
+    "B": {
+      "kind": "DEDUCED",
+      "rule": "r1",
+      "source": "synthetic-rule-1",
+      "premises": [
+        "A"
+      ]
+    },
+    "C": {
+      "kind": "DEDUCED",
+      "rule": "r2",
+      "source": "synthetic-rule-2",
+      "premises": [
+        "B"
+      ]
+    }
+  },
+  "rule_checks": 2,
+  "backend": "g",
+  "actual_G_run_calls": 1,
+  "cache_hits": 1,
+  "executed": true,
+  "scope": "explicit bounded propositional model; assumptions not verified external facts"
+}

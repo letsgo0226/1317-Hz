@@ -1,0 +1,76 @@
+name: G-AGI-Omega bounded research verification
+on:
+  push:
+    branches: [g-agi-integrated-st01]
+    paths: ['g-agi-integrated/**', '.github/workflows/g-agi-integrated.yml']
+permissions:
+  contents: read
+jobs:
+  finite:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.11'
+      - name: Verify immutable core and historical public dependency
+        run: |
+          set -euo pipefail
+          test "$(wc -c < 1317-Hz.sh)" -eq 1317
+          echo '94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a  1317-Hz.sh' | sha256sum -c -
+          cmp 1317-Hz.sh g-agi-integrated/reasoning/1317-Hz.sh
+          cmp 1317-Hz.sh g-agi-integrated/reasoning/G.sh
+          echo '780caac179e0a855b5ff7dd04f195aa6ecfbf704d1e45beffd8afc64eccd7daa  g-agi-integrated/reasoning/anamnesis_v020.py' | sha256sum -c -
+          cd g-agi-integrated/reasoning
+          printf '%s\n' '{"op":"verify-core"}' | python reasoning.py
+      - name: Finite symbolic regression and independently scored benchmark
+        run: |
+          set -euo pipefail
+          cd g-agi-integrated/reasoning
+          python -m unittest -v test_reasoning
+          prior="$(sha256sum evaluation_cases.json | cut -d' ' -f1)"
+          python benchmark.py
+          test "$prior" = "$(sha256sum evaluation_cases.json | cut -d' ' -f1)"
+          python - <<'PY'
+          import json
+          report=json.load(open("benchmark.json"))
+          for mode in ("python","g"):
+              run=report["evaluation"][mode]
+              assert run["horn_correct"]==run["horn_total"]==480
+              assert run["cnf_correct"]==run["cnf_total"]==48
+          assert report["evaluation"]["g"]["actual_G_run_calls"]>0
+          print("CI finite benchmark verified: two backends, 480 Horn + 48 CNF each.")
+          PY
+      - name: Test bounded integration and stop guard
+        run: |
+          set -euo pipefail
+          cd g-agi-integrated
+          python -m unittest -v test_gagi
+          python gagi.py --demo
+          python gagi.py --demo --stop
+      - name: Lean 4.19.0 archive hash, compile and axiom audit
+        run: |
+          set -euo pipefail
+          curl -fL --retry 2 --max-time 240 https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "6fe3ce97a58f44e2b3567d455b994eacec5bfe9ae7774f2a573444480ba813fe  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c -
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          lean="$RUNNER_TEMP/lean-4.19.0-linux/bin/lean"
+          "$lean" --version
+          if grep -nE '\b(sorry|admit|axiom)\b' g-agi-integrated/lean/G-AGI-Omega.lean; then exit 1; fi
+          "$lean" g-agi-integrated/lean/G-AGI-Omega.lean | tee "$RUNNER_TEMP/lean-axioms.log"
+          python - "$RUNNER_TEMP/lean-axioms.log" <<'PY'
+          import sys
+          text=open(sys.argv[1]).read()
+          lines=[l for l in text.splitlines() if l.startswith("'GAGI.")]
+          assert len(lines)==9, lines
+          for l in lines:
+              if "does not depend on any axioms" in l: continue
+              assert "depends on axioms: [" in l and l.endswith("]"), l
+              used=set(l.split("[",1)[1][:-1].split(", "))
+              assert used <= {"propext","Quot.sound","Classical.choice"}, l
+          assert "sorryAx" not in text
+          print("CI Lean axiom audit verified: nine named theorems; no sorryAx or custom axioms.")
+          PY
