@@ -1,0 +1,58 @@
+name: G-TTS-Omega bounded research verification
+on:
+  push:
+    branches: [g-tts-omega]
+    paths: ['g-tts-omega/**', '.github/workflows/g-tts-omega.yml']
+permissions:
+  contents: read
+jobs:
+  bounded:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Core identity and reproducibility
+        shell: bash
+        run: |
+          python3 --version
+          sha256sum 1317-Hz.sh g-tts-omega/core/1317-Hz.sh g-tts-omega/lean/1317-Hz.sh
+          test "$(wc -c < 1317-Hz.sh)" = 1317
+          cmp 1317-Hz.sh g-tts-omega/core/1317-Hz.sh
+          cmp 1317-Hz.sh g-tts-omega/lean/1317-Hz.sh
+          python3 g-tts-omega/engine/gtts.py verify-core
+      - name: Public synthetic Python checks
+        shell: bash
+        run: |
+          # The optional PDF text-layer test is required in CI.
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update
+            ver="$(apt-cache policy poppler-utils | awk '/Candidate:/{print $2}')"
+            test -n "$ver" && test "$ver" != "(none)"
+            sudo apt-get install -y --no-install-recommends "poppler-utils=$ver"
+          fi
+          pdftotext -v
+          cd g-tts-omega
+          python3 -m unittest discover -s tests -v
+          (cd documents && python3 -m unittest -v)
+          (cd dsp && python3 -m unittest -v test_formant_dsp)
+      - name: Lean 4.19.0 formal and executable checks
+        shell: bash
+        run: |
+          curl -fL --max-time 240 https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          printf '%s  %s\n' '6fe3ce97a58f44e2b3567d455b994eacec5bfe9ae7774f2a573444480ba813fe' "$RUNNER_TEMP/lean.tar.zst" | sha256sum -c -
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          cd g-tts-omega/lean
+          if ! LEAN_BIN="$RUNNER_TEMP/lean-4.19.0-linux/bin/lean" sh ./verify.sh; then
+            for f in lean-version.log lean-verified.log lean-concrete-tests.log; do if test -f "$f"; then cat "$f"; fi; done
+            exit 1
+          fi
+          cat lean-version.log lean-verified.log lean-concrete-tests.log
+          python3 - <<'PY'
+          import json
+          x=json.load(open('cross-language-report.json'))
+          for key in ('core_bytes','core_sha256','core_quine_self_decode_omega','actual_g_utf8_cases','lean_executable_examples','abstract_model_finite_byte_cases','invalid_utf8_cli_rejections'):
+              print(f'{key}: {x[key]}')
+          PY
+# No model assets downloaded, no uploaded artifacts, no outputs pushed.

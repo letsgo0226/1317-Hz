@@ -1,0 +1,10 @@
+onnxruntime==1.32.0
+numpy==2.3.5
+soundfile==0.14.0
+sherpa-onnx==1.12.40
+g2pw==0.1.2
+g2p_en==2.1.0
+cn2an==0.5.24
+transformers==4.51.3
+nltk==3.10.4
+# torch 2.7.1 CPU wheel separately from official CPU index

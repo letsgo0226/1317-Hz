@@ -1,0 +1,182 @@
+[
+  {
+    "path": "breeze/breeze2-vits.onnx",
+    "required_for": [
+      "breeze"
+    ],
+    "sha256": "13c5d190f911e8ab78db460749b5216663ea0b9497d4d4a2f35800b86fa4d6cf",
+    "bytes": 121082293,
+    "url": "https://huggingface.co/MediaTek-Research/Breeze2-VITS-onnx/resolve/4592eb1dc4222707c7a6482d3df4bc263c441041/breeze2-vits.onnx"
+  },
+  {
+    "path": "breeze/lexicon.txt",
+    "required_for": [
+      "breeze"
+    ],
+    "sha256": "fee63cb838fd0fb295292df8e42fcf5470204b4ced1f4fea8a9a01ef6cc1255e",
+    "bytes": 2518311,
+    "url": "https://huggingface.co/MediaTek-Research/Breeze2-VITS-onnx/resolve/4592eb1dc4222707c7a6482d3df4bc263c441041/lexicon.txt"
+  },
+  {
+    "path": "breeze/tokens.txt",
+    "required_for": [
+      "breeze"
+    ],
+    "sha256": "34b035b9aeb070df6188b022f29c00e0e142c7ade9f25611ced65db5e9cc8402",
+    "bytes": 331,
+    "url": "https://huggingface.co/MediaTek-Research/Breeze2-VITS-onnx/resolve/4592eb1dc4222707c7a6482d3df4bc263c441041/tokens.txt"
+  },
+  {
+    "path": "prime.onnx",
+    "required_for": [
+      "prime"
+    ],
+    "sha256": "1c679ef219ac0fd675c24eab8175f48b7fcd43cfe55e9cb88f7ff8fb3eaf1579",
+    "bytes": 110422467,
+    "url": "https://huggingface.co/Luigi/PrimeTTS/resolve/7c47a46121d7006b2fc3cf7c49349fe5a86a9c5d/v2_mbistft_16k/primetts_v2_xinran.onnx"
+  },
+  {
+    "path": "frontend_bopomofo.py",
+    "required_for": [
+      "prime"
+    ],
+    "sha256": "beb4f683c636d485a1fdf63cc0f0d73061ba0b37d4f8095889e9c5bc7d9cae2f",
+    "bytes": 4210,
+    "url": "https://huggingface.co/Luigi/PrimeTTS/resolve/7c47a46121d7006b2fc3cf7c49349fe5a86a9c5d/scripts/frontend_bopomofo.py"
+  },
+  {
+    "path": "text_norm.py",
+    "required_for": [
+      "prime"
+    ],
+    "sha256": "6a6098abbeae2b7178104e8a558be958a5ec96c64e765e1b1fa723039f677e01",
+    "bytes": 7784,
+    "url": "https://huggingface.co/Luigi/PrimeTTS/resolve/7c47a46121d7006b2fc3cf7c49349fe5a86a9c5d/scripts/text_norm.py"
+  },
+  {
+    "path": "g2pw.zip",
+    "required_for": [
+      "prime"
+    ],
+    "sha256": "699f3c1fd7fb0e2c2d49ed2486826fd5bff233fee7759350a91c3b49aedc4ed2",
+    "bytes": 589075404,
+    "url": "https://huggingface.co/YC-Chen/g2pW/resolve/main/G2PWModel-v2-onnx.zip"
+  },
+  {
+    "path": "G2PWModel/POLYPHONIC_CHARS.txt",
+    "required_for": [
+      "prime"
+    ],
+    "sha256": "b63cd02d842dbaea32ca55b3fbbdef986a617854967cc2fb9ec1f2126715b747",
+    "bytes": 102449,
+    "url": null
+  },
+  {
+    "path": "G2PWModel/version",
+    "required_for": [
+      "prime"
+    ],
+    "sha256": "517036ffbc4858eba27a01b85badcfd5e5c2a59a3d35d1898ab34567f818e799",
+    "bytes": 5,
+    "url": null
+  },
+  {
+    "path": "G2PWModel/MONOPHONIC_CHARS.txt",
+    "required_for": [
+      "prime"
+    ],
+    "sha256": "e46c9190330e95757573159eef921a577849426728e72c0e6a427f9e4c00b31e",
+    "bytes": 120779,
+    "url": null
+  },
+  {
+    "path": "G2PWModel/g2pw.onnx",
+    "required_for": [
+      "prime"
+    ],
+    "sha256": "bb40c8c7b5baa755b2acd317c6bc5a65e4af7b80c40a569247fbd76989299999",
+    "bytes": 635212732,
+    "url": null
+  },
+  {
+    "path": "G2PWModel/config.py",
+    "required_for": [
+      "prime"
+    ],
+    "sha256": "b6154e494355d14a8d2c8a38d07720f77b34479e26aab21a5f63495ae904da76",
+    "bytes": 347,
+    "url": null
+  },
+  {
+    "path": "bert-tokenizer/tokenizer_config.json",
+    "required_for": [
+      "prime"
+    ],
+    "sha256": "0f6d13e6f4da6f9e24f22ada6bc3be571123d858d7c0c05a8a7cd55a9c23c2e8",
+    "bytes": 49,
+    "url": "https://huggingface.co/google-bert/bert-base-chinese/resolve/main/tokenizer_config.json"
+  },
+  {
+    "path": "bert-tokenizer/vocab.txt",
+    "required_for": [
+      "prime"
+    ],
+    "sha256": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+    "bytes": 109540,
+    "url": "https://huggingface.co/google-bert/bert-base-chinese/resolve/main/vocab.txt"
+  },
+  {
+    "path": "nltk_data/corpora/cmudict.zip",
+    "required_for": [
+      "prime"
+    ],
+    "sha256": "d07cca47fd72ad32ea9d8ad1219f85301eeaf4568f8b6b73747506a71fb5afd6",
+    "bytes": 896069,
+    "url": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/cmudict.zip"
+  },
+  {
+    "path": "nltk_data/taggers/averaged_perceptron_tagger.zip",
+    "required_for": [
+      "prime"
+    ],
+    "sha256": "e1f13cf2532daadfd6f3bc481a49859f0b8ea6432ccdcd83e6a49a5f19008de9",
+    "bytes": 2526731,
+    "url": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/taggers/averaged_perceptron_tagger.zip"
+  },
+  {
+    "path": "nltk_data/taggers/averaged_perceptron_tagger_eng.zip",
+    "required_for": [
+      "prime"
+    ],
+    "sha256": "6025f530624335c67d6547d44757b357b4e79bae030a0383e9887a92c1718f0b",
+    "bytes": 1539115,
+    "url": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/taggers/averaged_perceptron_tagger_eng.zip"
+  },
+  {
+    "path": "nltk_data/taggers/averaged_perceptron_tagger_eng/averaged_perceptron_tagger_eng.tagdict.json",
+    "required_for": [
+      "prime"
+    ],
+    "sha256": "4c713731cb06727736962bc8cd94ad919217a040e76691059af99bc0c2c9c246",
+    "bytes": 25788,
+    "url": null
+  },
+  {
+    "path": "nltk_data/taggers/averaged_perceptron_tagger_eng/averaged_perceptron_tagger_eng.classes.json",
+    "required_for": [
+      "prime"
+    ],
+    "sha256": "d152ffa69d45b8357276341a3d592c6c025911d52ec0d9068d4f382560dd48b6",
+    "bytes": 285,
+    "url": null
+  },
+  {
+    "path": "nltk_data/taggers/averaged_perceptron_tagger_eng/averaged_perceptron_tagger_eng.weights.json",
+    "required_for": [
+      "prime"
+    ],
+    "sha256": "789e8e35f6fac656d9b7eccea29ba4e8a137cbb5b525dd31f39e4291a9e80832",
+    "bytes": 5677744,
+    "url": null
+  }
+]

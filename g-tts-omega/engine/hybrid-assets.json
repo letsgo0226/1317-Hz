@@ -1,0 +1,92 @@
+[
+  {
+    "path": "breeze/breeze2-vits.onnx",
+    "bytes": 121082293,
+    "sha256": "13c5d190f911e8ab78db460749b5216663ea0b9497d4d4a2f35800b86fa4d6cf"
+  },
+  {
+    "path": "breeze/tokens.txt",
+    "bytes": 331,
+    "sha256": "34b035b9aeb070df6188b022f29c00e0e142c7ade9f25611ced65db5e9cc8402"
+  },
+  {
+    "path": "breeze/lexicon.txt",
+    "bytes": 2518311,
+    "sha256": "fee63cb838fd0fb295292df8e42fcf5470204b4ced1f4fea8a9a01ef6cc1255e"
+  },
+  {
+    "path": "fr_FR-siwis-medium.tar.bz2",
+    "bytes": 67207459,
+    "sha256": "375909aa30842b3a4efa10b1beb1d761af792960ae6873b4d53889f96c66195b"
+  },
+  {
+    "path": "de_DE-thorsten-medium.tar.bz2",
+    "bytes": 67214254,
+    "sha256": "50487d9c95fdf2191f31d2588569381063ba1591dcd4c7d4bdd30f12b2191714"
+  },
+  {
+    "path": "en_US-lessac-medium.tar.bz2",
+    "bytes": 67230653,
+    "sha256": "9e3febfacf0abf4270172d2958bcec246032b7e88efc2720840cc80c93de334e"
+  },
+  {
+    "path": "vits-piper-de_DE-thorsten-medium/de_DE-thorsten-medium.onnx",
+    "bytes": 63149190,
+    "sha256": "2d98b40baac55e4206f64114110a3474807e26440b80d465cd202af1e95be5e0"
+  },
+  {
+    "path": "vits-piper-fr_FR-siwis-medium/fr_FR-siwis-medium.onnx",
+    "bytes": 63149190,
+    "sha256": "b015076c2bedcff22fbedd5da6ffb49b7d0abb2e3bdc51e1a7906e0000e411ed"
+  },
+  {
+    "path": "vits-piper-en_US-lessac-medium/en_US-lessac-medium.onnx",
+    "bytes": 63149198,
+    "sha256": "4ba07d8549906668ee855fd9abf9faf66c5db74742712ff026a159f7277fca9f"
+  },
+  {
+    "path": "vits-piper-de_DE-thorsten-medium/tokens.txt",
+    "bytes": 907,
+    "sha256": "2619c1a9de1bcf928162f40c583caf39368cfd6b2340c7bcad51dc634411ec36"
+  },
+  {
+    "path": "vits-piper-fr_FR-siwis-medium/tokens.txt",
+    "bytes": 921,
+    "sha256": "87c8ef66eae5473ed0cc0366b3964c736ca6c5f676c979522ea31234e47430b9"
+  },
+  {
+    "path": "vits-piper-en_US-lessac-medium/tokens.txt",
+    "bytes": 921,
+    "sha256": "87c8ef66eae5473ed0cc0366b3964c736ca6c5f676c979522ea31234e47430b9"
+  },
+  {
+    "path": "vits-piper-de_DE-thorsten-medium/MODEL_CARD",
+    "bytes": 285,
+    "sha256": "5196b5ab0794e6056263a1f37c18bec407b61ac187529bee29d1c366871e5c9e"
+  },
+  {
+    "path": "vits-piper-fr_FR-siwis-medium/MODEL_CARD",
+    "bytes": 284,
+    "sha256": "bd8b8d079d4d3d2c4cc20345889bbcd586d72f021a132f93357a763eb5232cce"
+  },
+  {
+    "path": "vits-piper-en_US-lessac-medium/MODEL_CARD",
+    "bytes": 351,
+    "sha256": "ce49eb457742208166d399a40cdec2c7fa9db77960930031564ab56f12882645"
+  },
+  {
+    "path": "vits-piper-de_DE-thorsten-medium/espeak-ng-data",
+    "files": 355,
+    "tree_sha256": "cf3fc0e1fd3fdc0c171e8cae61ed86f0ceb8994f74c8d8f48cee7c3e7150c9d6"
+  },
+  {
+    "path": "vits-piper-fr_FR-siwis-medium/espeak-ng-data",
+    "files": 355,
+    "tree_sha256": "cf3fc0e1fd3fdc0c171e8cae61ed86f0ceb8994f74c8d8f48cee7c3e7150c9d6"
+  },
+  {
+    "path": "vits-piper-en_US-lessac-medium/espeak-ng-data",
+    "files": 355,
+    "tree_sha256": "cf3fc0e1fd3fdc0c171e8cae61ed86f0ceb8994f74c8d8f48cee7c3e7150c9d6"
+  }
+]
