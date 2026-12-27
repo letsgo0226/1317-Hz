@@ -1,0 +1,63 @@
+# Authorized public independent research branch; no real financial operation.
+name: G-Economic fixed-bound offline verification
+on:
+  push:
+    branches: [g-economic-omega]
+    paths: ['Economic/**', '.github/workflows/g-economic-omega.yml']
+permissions:
+  contents: read
+concurrency:
+  group: economic-verification
+  cancel-in-progress: true
+jobs:
+  local-model:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Synthetic-only integer and independent model tests
+        working-directory: Economic
+        run: |
+          sha256sum -c SHA256SUMS
+          cmp core/1317-Hz.sh ../1317-Hz.sh
+          python3 --version
+          node --version
+          python3 -m unittest -v test_economic
+          python3 differential.py
+          mkdir "$RUNNER_TEMP/empty-synthetic-history"
+          python3 product_readiness.py "$RUNNER_TEMP/empty-synthetic-history"
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Fetch exact Lean 4.19.0
+        run: |
+          mkdir -p "$RUNNER_TEMP/lean"
+          curl -fL --max-time 300 --retry 1 https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst -o "$RUNNER_TEMP/lean/release.tar.zst"
+          echo "6fe3ce97a58f44e2b3567d455b994eacec5bfe9ae7774f2a573444480ba813fe  $RUNNER_TEMP/lean/release.tar.zst" | sha256sum -c -
+          tar --zstd -xf "$RUNNER_TEMP/lean/release.tar.zst" -C "$RUNNER_TEMP/lean"
+      - name: Lean compile and axiom audit
+        working-directory: Economic/formal
+        run: |
+          export LEAN="$RUNNER_TEMP/lean/lean-4.19.0-linux/bin/lean"
+          "$LEAN" --version
+          mkdir -p evidence
+          python3 generate_crosscheck.py ../economic.py
+          sh verify.sh
+          for log in .build/G-*.log; do cat "$log"; done
+          python3 - <<'PY'
+          import json,pathlib,re
+          q=json.load(open("evidence/crosscheck-report.json"))
+          expected=q["payment_projection_equalities"]+q["fiscal_equalities"]
+          assert expected==952
+          assert len(re.findall(r"^example\s*:",pathlib.Path("Crosscheck.lean").read_text(),re.M))==952
+          print(f"Generated and compiled {expected} finite synthetic Lean equalities")
+          PY
+# No network calls to financial services or credentials, no actual payment or delivery.
