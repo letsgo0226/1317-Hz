@@ -1,0 +1,57 @@
+name: G-Lingua macOS native speech capability probe
+on:
+  push:
+    branches: [g-lingua-omega]
+    paths:
+      - '.github/workflows/g-lingua-macos-say-probe.yml'
+permissions:
+  contents: read
+concurrency:
+  group: g-lingua-macos-say-probe
+  cancel-in-progress: true
+jobs:
+  say-probe:
+    runs-on: macos-15
+    timeout-minutes: 5
+    steps:
+      - name: Enumerate native speech voices and render an original synthetic sample
+        shell: bash
+        run: |
+          set -euo pipefail
+          sw_vers
+          command -v say
+          command -v afconvert
+          say -v '?' > "$RUNNER_TEMP/say-voices.txt"
+          printf '%s\n' 'Installed Chinese voice entries:'
+          grep -Ei 'zh[_-](TW|CN|HK)' "$RUNNER_TEMP/say-voices.txt" || true
+          # Prefer Taiwan Mandarin; do not substitute English or Cantonese.
+          voice="$(awk '$0 ~ /zh_TW|zh-TW/ { sub(/[[:space:]]+zh[_-]TW.*/, ""); print; exit }' "$RUNNER_TEMP/say-voices.txt")"
+          language=zh-TW
+          if [ -z "$voice" ]; then
+            voice="$(awk '$0 ~ /zh_CN|zh-CN/ { sub(/[[:space:]]+zh[_-]CN.*/, ""); print; exit }' "$RUNNER_TEMP/say-voices.txt")"
+            language=zh-CN
+          fi
+          if [ -z "$voice" ]; then
+            echo 'BLOCKED: No installed Taiwan or Mandarin Chinese voice on this runner.'
+            exit 1
+          fi
+          printf 'voice=%s\nlocale=%s\n' "$voice" "$language"
+          printf '%s\n' '閱讀使我們提出更好的問題。宇宙之愛引導我們尊重真理與自由。' > "$RUNNER_TEMP/say-probe.txt"
+          say -v "$voice" -r 140 -f "$RUNNER_TEMP/say-probe.txt" -o "$RUNNER_TEMP/say-probe.aiff"
+          test -s "$RUNNER_TEMP/say-probe.aiff"
+          afinfo "$RUNNER_TEMP/say-probe.aiff"
+          afconvert -f WAVE -d LEI16@22050 "$RUNNER_TEMP/say-probe.aiff" "$RUNNER_TEMP/say-probe.wav"
+          python3 - "$RUNNER_TEMP/say-probe.wav" <<'PY'
+          import sys, wave, struct
+          with wave.open(sys.argv[1], "rb") as f:
+              rate, n = f.getframerate(), f.getnframes()
+              ch, sw = f.getnchannels(), f.getsampwidth()
+              assert rate == 22050 and 0 < n < rate * 120 and sw == 2
+              b = f.readframes(n)
+              assert len(b) == n * ch * sw
+              peak = max(abs(x[0]) for x in struct.iter_unpack("<h", b))
+              assert peak > 100, "silent output"
+              print("PASS: decoded PCM, rate", rate, "frames", n, "seconds", n/rate, "peak", peak)
+          PY
+          shasum -a 256 "$RUNNER_TEMP/say-probe.txt" "$RUNNER_TEMP/say-probe.aiff" "$RUNNER_TEMP/say-probe.wav"
+          echo 'Synthetic test only: no personal documents or audio were uploaded, no paid or self-hosted runners used.'
