@@ -1,0 +1,59 @@
+{
+  "engine": "Tesseract 5.5.0; PyMuPDF 1.26.6",
+  "languages": [
+    {
+      "bcp47": "en",
+      "ocr_model": "eng",
+      "ocr_test": "six-page synthetic six cases; English candidate exact for five relevant pages except deliberate incorrect native text",
+      "native_text": "tested"
+    },
+    {
+      "bcp47": "zh-Hant",
+      "ocr_model": "chi_tra",
+      "ocr_test": "isolated 4.1.0 file; one real OCR synthetic horizontal scan; nonspace CER 8.33% (2/24), whitespace-normalized CER=65.38%; not exact",
+      "native_text": "tested mixed native page"
+    },
+    {
+      "bcp47": "zh-Hant",
+      "ocr_model": "chi_tra_vert",
+      "ocr_test": "not available: download timed out twice; no vertical OCR test"
+    },
+    {
+      "bcp47": "el",
+      "ocr_model": "ell",
+      "ocr_test": "not tested",
+      "native_text": "Greek symbols with math tested in mixed page"
+    }
+  ],
+  "other_language_models": "not tested; explicit local availability required",
+  "unicode": "UTF-8 reversible for valid Unicode scalar sequences; no claim of OCR support for every Unicode script",
+  "ocr_engines_executed": 1,
+  "multiengine_independent_verification": "unimplemented; tested two Tesseract page segmentation configurations",
+  "schema": "G-Lingua-language-registry/0.1",
+  "TTS": [
+    {
+      "bcp47": "en-US",
+      "engine": "Flite slt",
+      "state": "TESTED_SYNTHETIC",
+      "human_pronunciation": "UNKNOWN"
+    },
+    {
+      "bcp47": "zh-Hant-TW",
+      "engine": "MeloTTS Mandarin sid0",
+      "state": "TESTED_SYNTHETIC",
+      "actual_dialect": "Mandarin; Taiwanese accent UNKNOWN",
+      "human_pronunciation": "UNKNOWN"
+    },
+    {
+      "bcp47": "zh-CN",
+      "engine": "same Mandarin candidate",
+      "state": "CONFIGURED_NOT_SEPARATELY_TESTED"
+    },
+    {
+      "bcp47": "en-GB,fr-FR,de-DE,es-ES,it-IT,ja-JP,ru-RU,pt-BR",
+      "engine": "eSpeak NG candidate",
+      "state": "UNTESTED_RUNTIME_UNAVAILABLE"
+    }
+  ],
+  "note": "Unicode representation ≠ OCR recognition ≠ natural speech; all unlisted language abilities UNKNOWN. No normalization that deletes information."
+}
