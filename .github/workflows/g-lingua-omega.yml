@@ -46,10 +46,10 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 1
-      - name: Candidate media dependencies (record OS versions; runner lock pending)
+      - name: Install pinned direct media packages (Ubuntu 24.04; transitive apt closure not fully locked)
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y tesseract-ocr tesseract-ocr-eng ffmpeg fonts-noto-core fonts-noto-cjk fonts-dejavu-core
+          sudo apt-get install -y tesseract-ocr=5.3.4-1build5 tesseract-ocr-eng=1:4.1.0-2 ffmpeg=7:6.1.1-3ubuntu5 fonts-noto-core=20201225-2 fonts-noto-cjk=1:20230817+repack1-3 fonts-dejavu-core=2.37-8
           dpkg-query -W tesseract-ocr tesseract-ocr-eng ffmpeg fonts-noto-core fonts-noto-cjk fonts-dejavu-core
           python3 -m venv "$RUNNER_TEMP/lingua-env"
           "$RUNNER_TEMP/lingua-env/bin/python" -m pip install --retries 1 --timeout 30 PyMuPDF==1.26.6 Pillow==13.0.0

@@ -1,7 +1,7 @@
 361e99ea41141b61a0cfdc356be127a637ccd136f3a95be93eae4583c93b88fa  ./G-Lingua-Omega.lean
 3772c6418ec415312a5b048c5caea48fa978c2f5b671d8542eae9b039147c2bb  ./G-Lingua-Omega.sh
 ca158654ab6dd694e57e89acaea82bc2f17ef2ef5c9b901e539b0840646defeb  ./LANGUAGE-SUPPORT-REGISTRY.json
-a3fcd9d724ac6cfdb40e8999d0215f50b044bd8c2577c3298b0faa79cc300da4  ./README.md
+bfdec248a3ac404401fe73a6cf2b4fd73189e4ee5141a97e3d66bf00ece8a294  ./README.md
 a1c42fd0bc67446bebd9179050b962f12d2d923c386c5a456d08fbd4492b9e70  ./audit_lean.py
 94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a  ./bridge/G.sh
 780caac179e0a855b5ff7dd04f195aa6ecfbf704d1e45beffd8afc64eccd7daa  ./bridge/anamnesis.py
