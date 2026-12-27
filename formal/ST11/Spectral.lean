@@ -21,7 +21,8 @@ theorem modes (a b : ℂ) :
 
 theorem reversible (a b : ℂ) (ha : star a * a = 1) (hb : star b * b = 1)
     (x : V) : diag (star a) (star b) (diag a b x) = x := by
-  simp [diag, ← mul_assoc, ha, hb]
+  change (star a * (a * x.1), star b * (b * x.2)) = x
+  rw [← mul_assoc, ← mul_assoc, ha, hb, one_mul, one_mul]
 
 theorem unitary_pair (a b : ℂ) (ha : star a * a = 1) (hb : star b * b = 1)
     (x y : V) : pair (diag a b x) (diag a b y) = pair x y := by
