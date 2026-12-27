@@ -87,8 +87,7 @@ theorem run_preserves_core {A B : Type} (f : B → B) (n : Nat) (s : A × B) :
   | zero => rfl
   | succ n ih =>
     change (run f n (step f s)).1 = s.1
-    rw [ih]
-    rfl
+    exact ih (step f s)
 
 -- A sentinel-based base-256 integer codec. Digits here are least significant first.
 -- Reversing a big-endian source byte list before packing gives the corresponding order.
@@ -114,7 +113,7 @@ theorem unpack_pack (bs : List (Fin 256)) :
 theorem big_endian_roundtrip (bs : List (Fin 256)) :
     (unpack bs.reverse.length (pack bs.reverse)).reverse = bs.map Fin.val := by
   rw [unpack_pack]
-  rw [← List.map_reverse, List.reverse_reverse]
+  simp
 
 #print axioms entropy_zero_endpoint
 #print axioms entropy_one_endpoint
