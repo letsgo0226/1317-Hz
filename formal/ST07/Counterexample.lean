@@ -56,12 +56,14 @@ theorem delegated_observation {I S : Type} (m : Machine I S) (b : Bool)
       m.out (iterate m.step n (m.init x)) := by
   change (tagged m b).out (iterate (tagged m b).step n (.inr (m.init x))) = _
   rw [iterate_delegate]
+  rfl
 
 theorem probe_observation {I S : Type} (m : Machine I S) (b : Bool) (n : Nat) :
     (tagged m b).out (iterate (tagged m b).step n ((tagged m b).init (.inl ()))) =
       some b := by
   change (tagged m b).out (iterate (tagged m b).step n (.inl b)) = _
   rw [iterate_probe]
+  rfl
 
 theorem delegated_behavior {I S : Type} (m : Machine I S) (b : Bool)
     (x : I) (y : Bool) :
