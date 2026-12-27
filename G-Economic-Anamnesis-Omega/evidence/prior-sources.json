@@ -1,0 +1,33 @@
+{
+  "repository": "https://github.com/letsgo0226/1317-Hz",
+  "main": "253a98ef5abb7a19984da96403da1b05eff7261b",
+  "sources": [
+    {
+      "branch": "g-economic-omega",
+      "sha": "d4505912de9bca7df165de2e1936142d024dabc6",
+      "CI_run": "52097575209",
+      "status": "success"
+    },
+    {
+      "branch": "g-payment-omega",
+      "sha": "666241e34be14fd1ab7eaec17acb0b95afcec88c",
+      "CI_run": "52097570625",
+      "status": "success"
+    },
+    {
+      "branch": "g-ai-anamnesis-omega",
+      "sha": "2d31703ae5dee7f75fb1bc6448c8a27eff10d016",
+      "CI_run": "52020224892",
+      "status": "success"
+    },
+    {
+      "branch": "g-omega-ontology-st11",
+      "sha": "e11039cfa773d28d11de563778097a65326a5e39",
+      "CI_run": "52145244346",
+      "status": "success",
+      "mathlib": "4.24.0 historical success"
+    }
+  ],
+  "G-Loop-v1.0_archive_sha256": "d08e88646a5f2f42c936d47b6d5285c21a6e193e8c2fd7851ec9274da2dde9cf",
+  "G-Loop_scope": "original reviewed synthetic demo, no live API"
+}

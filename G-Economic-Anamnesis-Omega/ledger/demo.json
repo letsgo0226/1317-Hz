@@ -1,0 +1,66 @@
+{
+  "scope": "OFFLINE_SYNTHETIC_NOT_REAL_SETTLEMENT",
+  "outcomes": [
+    "APPLIED_SYNTHETIC",
+    "APPLIED_SYNTHETIC",
+    "APPLIED_SYNTHETIC",
+    "APPLIED_SYNTHETIC",
+    "APPLIED_SYNTHETIC",
+    "APPLIED_SYNTHETIC",
+    "APPLIED_SYNTHETIC",
+    "APPLIED_SYNTHETIC",
+    "APPLIED_SYNTHETIC",
+    "APPLIED_SYNTHETIC",
+    "APPLIED_SYNTHETIC"
+  ],
+  "snapshot": {
+    "available_balance": 500,
+    "cash_source_refs": [
+      "synthetic:r10",
+      "synthetic:r5",
+      "synthetic:r6",
+      "synthetic:r8",
+      "synthetic:r9"
+    ],
+    "cost": 300,
+    "currency": "SIM-CENT",
+    "event_count": 11,
+    "head": "250586efe4d47172af6cc80ad033a630c465a520317d0900c346604816e3bbff",
+    "initial_balance": 0,
+    "net_profit": 500,
+    "refunds": 200,
+    "scope": "OFFLINE_SYNTHETIC_NOT_REAL_SETTLEMENT",
+    "settled_revenue": 1000,
+    "stopped": true,
+    "transactions": {
+      "c1": {
+        "amount": 300,
+        "disputed": false,
+        "refunded": 0,
+        "state": "COST"
+      },
+      "t1": {
+        "amount": 1000,
+        "disputed": true,
+        "refunded": 200,
+        "state": "SETTLED_REVENUE"
+      },
+      "w1": {
+        "amount": 100,
+        "disputed": false,
+        "refunded": 0,
+        "state": "OWN_TRANSFER_IN"
+      },
+      "w2": {
+        "amount": 100,
+        "disputed": false,
+        "refunded": 0,
+        "state": "OWN_TRANSFER_OUT"
+      }
+    },
+    "transfers_in": 100,
+    "transfers_out": 100
+  },
+  "archive_sha256": "abaf0b567c38693c9bc030b45aa01c4a1429597a03a832f08a79010e17a079a2",
+  "roundtrip": true
+}

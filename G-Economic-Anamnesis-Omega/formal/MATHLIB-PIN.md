@@ -1,0 +1,7 @@
+# Supplemental analytic proof (verified real-analysis module)
+- Mathlib v4.19.0 pinned to c44e0c8ee63ca166450922a373c7409c5d26b00b, matching Lean v4.19.0.
+- Prior ST11 reference: e11039cfa773d28d11de563778097a65326a5e39 / formal/ST11/Spectral.lean, whose own Mathlib pin is different (v4.24.0). The separate historical CI must be checked at that commit, not conflated with this module.
+- This module adapts the historical Abel-loss proof to give a real one-sided limit of (1-r)*(1/(1-r)+c) = 1 as r→1 from below. The distinct constants 0 and 1 give distinct original functions (at r=0) with identical normalized limit.
+- A normalized limit does not in general preserve original information; no assertion of physical, economic or monetary effect follows.
+- Reproduction: clone exactly the Mathlib tag/commit above outside project source in an isolated writable workspace; use Lean 4.19.0; within clone, run `lake exe cache get Mathlib/Analysis/SpecificLimits/Basic.lean`; then invoke `MATHLIB_DIR=/path/to/clone ./verify-mathlib.sh`. No dependency cache or compiler binaries should be included in published repository.
+- Actual local cache installation and both theorem proofs compiled successfully; the first failed cache attempt (read-only default cache home) is preserved in mathlib-cache.log. Using a writable XDG_CACHE_HOME resolved the blocker. mathlib-verify-final.log confirms the toolchain pin and both axiom reports. Standard axioms propext, Classical.choice, Quot.sound only, no sorryAx.

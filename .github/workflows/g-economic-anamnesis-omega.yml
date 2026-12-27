@@ -1,0 +1,58 @@
+name: G-Economic-Anamnesis bounded synthetic verification
+on:
+  push:
+    branches: [g-economic-anamnesis-omega]
+    paths:
+      - 'G-Economic-Anamnesis-Omega/**'
+      - '.github/workflows/g-economic-anamnesis-omega.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: ${{ github.event.repository.private == false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Prior G and source integrity
+        run: |
+          cmp 1317-Hz.sh G-Economic-Anamnesis-Omega/1317-Hz.sh
+          cd G-Economic-Anamnesis-Omega
+          sha256sum -c SHA256SUMS
+          python3 --version
+      - name: Pin official Lean 4.19.0
+        run: |
+          mkdir -p "$RUNNER_TEMP/lean"
+          curl -fL --max-time 240 --retry 1 https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst -o "$RUNNER_TEMP/lean/release.tar.zst"
+          echo "6fe3ce97a58f44e2b3567d455b994eacec5bfe9ae7774f2a573444480ba813fe  $RUNNER_TEMP/lean/release.tar.zst" | sha256sum -c -
+          tar --zstd -xf "$RUNNER_TEMP/lean/release.tar.zst" -C "$RUNNER_TEMP/lean"
+      - name: Run offline synthetic regression and Lean check
+        working-directory: G-Economic-Anamnesis-Omega
+        run: |
+          set -euo pipefail
+          export LEAN="$RUNNER_TEMP/lean/lean-4.19.0-linux/bin/lean"
+          sh run.sh | tee "$RUNNER_TEMP/economic-test.log"
+          ! grep -q 'sorryAx' "$RUNNER_TEMP/economic-test.log"
+          ! grep -En '\b(sorry|admit|axiom)\b' formal/EconomicAnamnesis.lean | grep -v '^.*--'
+      - name: Pin Mathlib 4.19.0 and targeted analysis cache
+        run: |
+          set -euo pipefail
+          export PATH="$RUNNER_TEMP/lean/lean-4.19.0-linux/bin:$PATH"
+          export XDG_CACHE_HOME="$RUNNER_TEMP/cache"
+          git clone --depth 1 --branch v4.19.0 https://github.com/leanprover-community/mathlib4.git "$RUNNER_TEMP/mathlib"
+          test "$(git -C "$RUNNER_TEMP/mathlib" rev-parse HEAD)" = c44e0c8ee63ca166450922a373c7409c5d26b00b
+          cd "$RUNNER_TEMP/mathlib"
+          lake exe cache get Mathlib/Analysis/SpecificLimits/Basic.lean
+      - name: Supplemental Mathlib real-limit theorem and axiom audit
+        working-directory: G-Economic-Anamnesis-Omega/formal
+        run: |
+          set -euo pipefail
+          export PATH="$RUNNER_TEMP/lean/lean-4.19.0-linux/bin:$PATH"
+          export MATHLIB_DIR="$RUNNER_TEMP/mathlib"
+          sh verify-mathlib.sh | tee "$RUNNER_TEMP/mathlib-test.log"
+          ! grep -q 'sorryAx' "$RUNNER_TEMP/mathlib-test.log"
+          grep -q 'abel_regularization_loss' "$RUNNER_TEMP/mathlib-test.log"
+          grep -q 'distinct_functions_same_abel_limit' "$RUNNER_TEMP/mathlib-test.log"
+# No financial API, account credentials, real settlement, services, artifacts or deploys.

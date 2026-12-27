@@ -1,0 +1,7 @@
+# Security and evidence boundaries
+
+Threat model: trusted offline single-process tool; synthetic data only; bounded sizes, no network/provider calls, no keys, no live settlement, no external delivery. Core bytes are verified before execution; the hash is a content identifier, not a signature or authority. Ledger ID/reference replay rejects duplicates and conflicts; cash debit/credit classification and total amount conservation are explicit. Recovery requires independently retained archive digest; the hash chain is integrity only, not proof of origin.
+
+Authorization is modeled as an external trusted Boolean, not an OS sandbox. STOP is absorbing for new events; no parallel mutation or crash-atomic durable transactional store is certified. Public classes may be manipulated by trusted Python callers; using them as boundaries for hostile input would be unsafe. Local snapshot input is user-supplied and never proves authenticity or profitability. CSV demo is for synthetic data; spreadsheet formula injection, personal data consent, copyright/licensing, access control, reliable signed provider webhook verification/independent bank confirmation, currency and tax accounting, real deployment are not certified. No credentials or private account history permitted. Never execute a mutated G.
+
+No auto-merge, deployment, scheduled workflow, external API or true financial operation. A candidate profit estimate cannot authorize use of a real account. The code is illustrative research and not a financial advice system.
