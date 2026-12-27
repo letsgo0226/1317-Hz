@@ -1,0 +1,37 @@
+name: G-Omega ST11 Spectral encoding and closed funding
+on:
+  push:
+    branches: [g-omega-ontology-st11]
+    paths:
+      - '1317-Hz.sh'
+      - 'formal/ST11/**'
+      - '.github/workflows/g-omega-ontology-st11.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: ${{ github.event.repository.private == false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 (Node.js 24)
+        with:
+          persist-credentials: false
+      - name: Check canonical bytes
+        run: |
+          printf '%s  %s\n' 94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a 1317-Hz.sh | sha256sum -c -
+      - name: Prepare mathlib v4.24.0 in temporary directory
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          git clone --depth 1 --branch v4.24.0 https://github.com/leanprover-community/mathlib4.git "$RUNNER_TEMP/mathlib"
+          cd "$RUNNER_TEMP/mathlib"
+          git rev-parse HEAD
+          lake exe cache get
+          lake env lean --version
+      - name: Audit ST11
+        run: |
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd "$RUNNER_TEMP/mathlib"
+          python3 "$GITHUB_WORKSPACE/formal/ST11/verify.py"
