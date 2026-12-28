@@ -23,11 +23,15 @@ for a in (1,2,100):
 pairs=list(itertools.product((0,1),repeat=2))
 assert sum(x==y for x,y in pairs)==2
 print('ST13_RUNTIME_PASSED',cases,'node-period cases, G copy and bit checks, 2/4 retained',flush=True)
+for u,v,r,s in itertools.product(range(5),repeat=4):
+    b,p0,q=10+u+v-r-s,10+r-u,10+s-v
+    assert b+p0+q==30 and ((b>10)==(p0+q<20))
+print('625 closed branch cases passed',flush=True)
 p=Path(__file__).with_name('Timing.lean')
 s=p.read_text()
 assert not re.search(r'\b(sorry|admit|axiom)\b',s)
 names=re.findall(r'^theorem (\w+)',s,re.M)
-assert len(names)==8
+assert len(names)==9
 r=subprocess.run(['lean','-DwarningAsError=true',str(p)],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
 print(r.stdout,flush=True)
 r.check_returncode()
