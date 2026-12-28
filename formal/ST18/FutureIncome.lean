@@ -136,7 +136,57 @@ theorem equal_transfers (m : Int) (v : Six) : lap m v = v := by
   change (a+m-m,b-m+m,c-m+m,d-m+m,e-m+m,f-m+m) = (a,b,c,d,e,f)
   simp
 
+-- 固定 U0 收款。i = 0,...,4 代表 U1,...,U5。
+-- 金額改用「一筆等額撥款」為單位。t 是已完成的總筆數。
+def countPaid (t i : Nat) := (t + (4-i)) / 5
+def feasible (t : Nat) (fund : Nat → Nat) : Prop :=
+  ∀ i, i < 5 → countPaid t i ≤ fund i
+
+theorem turn (t i : Nat) (hi : i < 5) :
+    countPaid (t+1) i = countPaid t i + (if t%5 = i then 1 else 0) := by
+  unfold countPaid
+  split <;> omega
+
+theorem total_paid (t : Nat) :
+    countPaid t 0 + countPaid t 1 + countPaid t 2 +
+    countPaid t 3 + countPaid t 4 = t := by
+  unfold countPaid
+  omega
+
+-- 第 i 位付款人在 i + 5 * fund i 步已完成後，下次輪到他便無法支付。
+theorem exact_limit (t : Nat) (fund : Nat → Nat) :
+    feasible t fund ↔ ∀ i, i < 5 → t ≤ 5 * fund i + i := by
+  unfold feasible countPaid
+  constructor
+  · intro h i hi
+    have p := h i hi
+    omega
+  · intro h i hi
+    have p := h i hi
+    omega
+
+theorem equal_limit (t k : Nat) :
+    feasible t (fun _ => k) ↔ t ≤ 5*k := by
+  rw [exact_limit]
+  constructor
+  · intro h
+    have p : t ≤ 5*k + 0 := h 0 (by decide)
+    omega
+  · intro h i _
+    exact Nat.le_trans h (Nat.le_add_right _ _)
+
+theorem cannot_pay_forever (fund : Nat → Nat) :
+    ¬ ∀ t, feasible t fund := by
+  intro h
+  have p := (exact_limit _ fund).mp (h (5 * fund 0 + 1)) 0 (by decide)
+  omega
+
 end ST18
+#print axioms ST18.turn
+#print axioms ST18.total_paid
+#print axioms ST18.exact_limit
+#print axioms ST18.equal_limit
+#print axioms ST18.cannot_pay_forever
 #print axioms ST18.equal_transfers
 #print axioms ST18.wheel_period
 #print axioms ST18.full_return_no_growth
