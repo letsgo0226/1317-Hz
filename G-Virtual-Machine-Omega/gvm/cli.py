@@ -26,6 +26,10 @@ def demo(path):
         # Production pilot is a separate synthetic artifact, no account change.
         csv,envelope,prod=produce(Path(__file__).resolve().parents[2]/'1317-Hz.sh',[{'id':'1','title':'宇宙之愛','body':'synthetic'}])
         assert recover(Path(__file__).resolve().parents[2]/'1317-Hz.sh',envelope,prod['input_sha256'])[0]['id']=='1'
+        lab.schedule('U0',[{'at':2,'event':{'op':'write','key':'kb_archive','value':json.dumps(recalled)}},
+                           {'at':2,'event':{'op':'write','key':'production_evidence','value':json.dumps(prod)}},
+                           {'at':3,'event':{'op':'write','key':'feedback','value':json.dumps(feedback(False,True))}}])
+        assert restore(json.loads(lab.view('U0')['state']['memory']['kb_archive']),recalled['sha256'])==kb
         return {'scope':'SYNTHETIC_ONLY','G_sha256':PIN,'vm':lab.list(),'comparison':info,
                 'reasoning':infer(kb),'production':prod,'cue':feedback(False,True),
                 'strategy':rank([Candidate('conversion',None,None,True,True,True)]),
@@ -33,7 +37,7 @@ def demo(path):
 def main():
     a=argparse.ArgumentParser(description=__doc__)
     a.add_argument('--db',default=None)
-    a.add_argument('command',choices=['demo','wheel','verify-core','create','view','list','apply','fast-forward','snapshot','restore','rollback','fork','counterfactual','compare','merge','replay','recover','stop'])
+    a.add_argument('command',choices=['demo','wheel','verify-core','create','view','list','apply','fast-forward','snapshot','restore','rollback','fork','counterfactual','compare','merge','replay','recover','schedule','stop'])
     a.add_argument('args',nargs='*');ns=a.parse_args();cmd,x=ns.command,ns.args
     if cmd=='verify-core':
         src=quine(4);assert src==core_bytes()
@@ -57,6 +61,7 @@ def main():
         elif cmd=='merge':out=l.merge(*x)
         elif cmd=='replay':out=l.replay_from(x[0],x[1],json.loads(x[2]))
         elif cmd=='recover':out=l.recover(*x)
+        elif cmd=='schedule':out=l.schedule(x[0],json.loads(x[1]))
         elif cmd=='stop':out=l.stop(*x)
         else:raise ValueError('unknown command')
         dump(out)

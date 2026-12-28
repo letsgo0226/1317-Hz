@@ -168,5 +168,20 @@ class VMTests(unittest.TestCase):
         self.l.apply('U0',[tx()])
         out=subprocess.check_output([sys.executable,'-B','-m','gvm.cli','--db',str(self.path),'view','U0'],timeout=5)
         self.assertEqual(json.loads(out)['state']['ledger']['balances']['B'],3)
+
+    def test_bounded_virtual_schedule(self):
+        self.l.schedule('U0',[{'at':5,'event':{'op':'write','key':'k','value':'last'}},
+                              {'at':2,'event':{'op':'write','key':'k','value':'first'}},
+                              {'at':2,'event':tx()}])
+        state=self.l.view('U0')['state']
+        self.assertEqual((state['time'],state['memory']['k'],state['ledger']['balances']['B']),(5,'last',3))
+        self.assertEqual(self.l.db.execute('SELECT op FROM audit ORDER BY seq DESC LIMIT 1').fetchone()[0],'FINITE_SCHEDULE')
+    def test_schedule_stale_atomic(self):
+        self.l.apply('U0',[{'op':'tick','delta':1}])
+        v=self.l.view('U0')
+        for t in (0,1002):
+            with self.assertRaises(ValueError):self.l.schedule('U0',[{'at':t,'event':tx()}])
+        self.assertEqual(v,self.l.view('U0'))
 if __name__=='__main__':unittest.main()
+
 

@@ -25,7 +25,7 @@ sh run.sh --db ./lab.sqlite fork U0 SNAPSHOT_DIGEST U1
 sh run.sh --db ./lab.sqlite compare U0 U1
 sh run.sh --db ./lab.sqlite stop U0
 ```
-Replace SNAPSHOT_DIGEST with the returned 64-character digest (never a fake one). `rollback` aliases restore, `fast-forward` applies a finite event list, `counterfactual` forks, `replay` compares against a snapshot with a supplied event list, `recover` restores a known intact owned snapshot after local corruption without replenishing budget, and `merge` succeeds only for identical non-stopped states of the same family. Divergent merge fails closed; alternative balances are never summed. State includes virtual clock, isolated text memory/files, synthetic ledger and events; control budget, STOP and audit sequence are outside the snapshot. `stop` persists even when state corrupt; no autonomous resume/reset. No real physical event is reversed.
+Replace SNAPSHOT_DIGEST with the returned 64-character digest (never a fake one). `rollback` aliases restore, `fast-forward` applies a finite event list, `counterfactual` forks, `replay` compares against a snapshot with a supplied event list, `recover` restores a known intact owned snapshot after local corruption without replenishing budget, `schedule` performs one explicit finite virtual-time task batch, and `merge` succeeds only for identical non-stopped states of the same family. Divergent merge fails closed; alternative balances are never summed. State includes virtual clock, isolated text memory/files, synthetic ledger and events; control budget, STOP and audit sequence are outside the snapshot. `stop` persists even when state corrupt; no autonomous resume/reset. No real physical event is reversed.
 
 ## ST01–ST12 status and acceptance
 | Stage | Implemented and tested | Boundary |
@@ -40,7 +40,7 @@ Replace SNAPSHOT_DIGEST with the returned 64-character digest (never a fake one)
 | ST08 | structured UTF-8 JSON→CSV→exact bytes using actual G decode; input sanitation; timed quality evidence; conditional candidate ranking | all other universal OCR/TTS/media/general AI tasks not implemented in this VM; no market or actual revenue. |
 | ST09 | offline mock orders, capture, refunds, subscriptions, fixture signature verification, idempotency, event-ledger integration, documented Sandbox routes | official Sandbox credentials/access not used; fixture HMAC is not PayPal signature; network adapter blocked, no live accounts. |
 | ST10 | 30 requested Std Lean theorems, 5 examples; 3 independent Mathlib real-number results; axiom audits | abstract definitions not full refinement of SQLite, shell, ledger, financial provider or OS. |
-| ST11 | finite 16 truth-table candidates, 8 actual G checks; OR→XOR discrepancy/candidate, partial data ambiguity, review only; policy and resource caps | no autonomous source updates or persistent background/research schedule, no deployment, no permission changes. |
+| ST11 | finite 16 truth-table candidates, 8 actual G checks; OR→XOR discrepancy/candidate, partial data ambiguity, review only; policy and resource caps | bounded 16-job virtual scheduler (one invocation, ordered by virtual time); no autonomous source updates or persistent background schedule, no deployment, no permission changes. |
 | ST12 | local and pinned public runner verification path; reports, deployment proposal, all source | real host hypervisor, iPhone controller, real market and official Sandbox remain NOT IMPLEMENTED. |
 
 ## Boundaries / 安全界線

@@ -236,3 +236,25 @@ class Lab:
         return self.apply(i,events,authorized)
     def counterfactual(self,i,sid,new,authorized=True):
         return self.fork(i,sid,new,authorized)
+
+    def schedule(self,i,tasks,authorized=True):
+        """One finite, deterministic virtual-time batch; no wall-clock daemon."""
+        def go():
+            s,b,stop=self._get(i);gate(authorized,stop,b)
+            if type(tasks)!=list or not 1<=len(tasks)<=16:raise ValueError('schedule cap')
+            indexed=[]
+            for seq,t in enumerate(tasks):
+                if type(t)!=dict or set(t)!={'at','event'} or type(t['at'])!=int or not s['time']<=t['at']<=s['time']+1000:
+                    raise ValueError('scheduled virtual time outside horizon')
+                if type(t['event'])!=dict or t['event'].get('op')=='tick':raise ValueError('scheduled op')
+                indexed.append((t['at'],seq,t['event']))
+            events=[];now=s['time']
+            for at,seq,e in sorted(indexed,key=lambda t:(t[0],t[1])):
+                if at>now:events.append({'op':'tick','delta':at-now});now=at
+                events.append(e)
+            if len(events)>b:raise PermissionError('budget exceeded')
+            v=replay(s,events);self._charge(i,b,len(events))
+            self.db.execute('UPDATE vm SET state=?,state_hash=? WHERE id=?',(bounded(v),sha(canonical(v)),i))
+            self._log(i,'FINITE_SCHEDULE',sha(canonical(s)),sha(canonical(v)))
+            return self.view(i)
+        return self._tx(go)

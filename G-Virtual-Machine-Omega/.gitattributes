@@ -1,0 +1,2 @@
+# Preserve the actual CSV byte-identity witness, including CRLF.
+evidence/document.csv -text

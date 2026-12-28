@@ -21,6 +21,11 @@ if __name__=="__main__":
         audit(pathlib.Path(sys.argv[2]).read_text(),"GVMMathlib",3)
         print("GVM_MATHLIB_AUDIT_PASSED")
         raise SystemExit(0)
+    import hashlib, json
+    evidence=json.loads((here/'evidence/production.json').read_text())
+    for name,key in [('input.json','input_sha256'),('document.csv','output_sha256')]:
+        assert hashlib.sha256((here/'evidence'/name).read_bytes()).hexdigest()==evidence[key],name
+    print('GVM_BYTE_WITNESS_VERIFIED')
     run(["sh","install.sh"])
     run([sys.executable,"-B","-m","unittest","discover","-s","tests","-v"])
     run([sys.executable,"-B","-m","gvm.gvm_mathprod","../1317-Hz.sh"])
