@@ -12,9 +12,9 @@ def read (a b : Option Bool) : Option T :=
     | some true => some 1
     | some false => some 0
 
-theorem missing : ∀ b : Option Bool, read none b = none := by decide
-theorem partial : read (some false) none = none := by rfl
-theorem early : ∀ b : Option Bool, read (some true) b = some 2 := by decide
+theorem missing : ∀ b : Option Bool, read none b = none := by intro b; rfl
+theorem incomplete_signal : read (some false) none = none := by rfl
+theorem early : ∀ b : Option Bool, read (some true) b = some 2 := by intro b; rfl
 theorem complete : ∀ e : T, read (some (first e)) (some (second e)) = some e := by decide
 
 theorem one_bit_insufficient (s : T → Bool) (d : Bool → T) :
@@ -59,7 +59,7 @@ theorem unpaid_run (b c : Nat → Int) (x : Nat → Option T)
     exact Int.le_trans (no_credit _ _ (cost t) _) ih
 end ST17
 #print axioms ST17.missing
-#print axioms ST17.partial
+#print axioms ST17.incomplete_signal
 #print axioms ST17.early
 #print axioms ST17.complete
 #print axioms ST17.one_bit_insufficient
