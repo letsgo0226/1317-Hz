@@ -67,14 +67,19 @@ theorem no_decoder {A : Type} (readout : A → Bool) (u v : A) (same : u = v) :
 
 theorem funded_example (a : Nat) : Funded (fun t i => i*a + t*a) (ramp a) := by
   intro t i
-  unfold ramp
-  omega
+  exact Nat.le_add_right (i*a) (t*a)
 
 theorem funded_book (a : Nat) : Book (fun t i => i*a + t*a) (ramp a) := by
   intro t i
   unfold ramp
   simp only [Nat.succ_mul]
   omega
+-- Two future branches p,q send u,v and receive back r,s.
+theorem branches (b p q b' p' q' u v r s : Nat)
+    (h : b' + r + s = b + u + v)
+    (hp : p' + u = p + r) (hq : q' + v = q + s) :
+    b + p + q = b' + p' + q' ∧ (b < b' ↔ p' + q' < p + q) ∧
+    (p' = p → q' = q → b' = b) := by omega
 end ST13
 #print axioms ST13.simultaneous
 #print axioms ST13.accumulation
@@ -84,3 +89,4 @@ end ST13
 #print axioms ST13.no_decoder
 #print axioms ST13.funded_example
 #print axioms ST13.funded_book
+#print axioms ST13.branches
