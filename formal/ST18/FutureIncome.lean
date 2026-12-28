@@ -94,10 +94,29 @@ theorem paid_growth (x y : Bit) (d : Bool → Bool) (r : Int) (b c : Money)
   apply (criterion b _ c book).mpr
   intro w t
   unfold reward
-  rw [if_pos (p w t)]
+  simp [p w t]
   exact margin w t
 
+-- 抽象六格轉盤。每一圈同一位置的餘額不一定相等。
+def wheel (t : Nat) := t % 6
+theorem wheel_period (t : Nat) : wheel (t+6) = wheel t := by
+  unfold wheel
+  omega
+
+theorem full_return_no_growth (b : Money) (w : Bool) (t : Nat)
+    (back : b w (t+6) = b w t) : ¬ Growth b := by
+  intro h
+  have a := h w t
+  have c := h w (t+1)
+  have d := h w (t+2)
+  have e := h w (t+3)
+  have f := h w (t+4)
+  have g := h w (t+5)
+  omega
+
 end ST18
+#print axioms ST18.wheel_period
+#print axioms ST18.full_return_no_growth
 #print axioms ST18.blind
 #print axioms ST18.consistency
 #print axioms ST18.alternatives_hold
