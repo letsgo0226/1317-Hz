@@ -1,0 +1,36 @@
+name: G-Omega ST16 Signal acquisition across quine generations
+on:
+  push:
+    branches: [g-omega-ontology-st16]
+    paths:
+      - '1317-Hz.sh'
+      - 'formal/ST16/**'
+      - '.github/workflows/g-omega-ontology-st16.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: ${{ github.event.repository.private == false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 (Node.js 24)
+        with:
+          persist-credentials: false
+      - name: Check canonical bytes
+        run: |
+          printf '%s  %s\n' 94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a 1317-Hz.sh | sha256sum -c -
+      - name: Install pinned public Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 2 --max-time 300 -o lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.38.0-rc2/lean-4.38.0-rc2-linux.tar.zst
+          printf '%s  %s\n' b812fbdacc61221f732a61f451e5a67a334e271a634272d4fca2f537a2e4f84a lean.tar.zst | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.38.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Test synthetic tapes and audit Lean Std proofs
+        run: |
+          lean --version
+          python3 formal/ST16/verify.py
