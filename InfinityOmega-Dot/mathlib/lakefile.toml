@@ -1,0 +1,17 @@
+name = "InfinityOmegaDotMathlib"
+version = "0.1.0"
+defaultTargets = ["InfinityLimits", "BidirectionalRegularization", "ConstantExpansion", "CommonLimit"]
+
+[[lean_lib]]
+name = "InfinityLimits"
+[[lean_lib]]
+name = "BidirectionalRegularization"
+[[lean_lib]]
+name = "ConstantExpansion"
+[[lean_lib]]
+name = "CommonLimit"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "f897ebcf72cd16f89ab4577d0c826cd14afaafc7"

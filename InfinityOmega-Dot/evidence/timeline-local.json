@@ -1,0 +1,97 @@
+{
+  "aggregate_of_branches": null,
+  "alternate_ledger": {
+    "payer": 7,
+    "recipient": 0,
+    "supplier": 1
+  },
+  "compute": {
+    "core": "94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a",
+    "distinct_local_worker_pids": 2,
+    "jobs": [
+      {
+        "core_sha256": "94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a",
+        "id": "j0",
+        "result": 2
+      },
+      {
+        "core_sha256": "94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a",
+        "id": "j1",
+        "result": 9
+      },
+      {
+        "core_sha256": "94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a",
+        "id": "j2",
+        "result": 1
+      },
+      {
+        "core_sha256": "94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a",
+        "id": "j3",
+        "result": 5
+      },
+      {
+        "core_sha256": "94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a",
+        "id": "j4",
+        "result": 36
+      },
+      {
+        "core_sha256": "94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a",
+        "id": "j5",
+        "result": 1
+      },
+      {
+        "core_sha256": "94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a",
+        "id": "j6",
+        "result": 8
+      },
+      {
+        "core_sha256": "94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a",
+        "id": "j7",
+        "result": 81
+      },
+      {
+        "core_sha256": "94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a",
+        "id": "q",
+        "result": "94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a"
+      },
+      {
+        "core_sha256": "94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a",
+        "id": "o",
+        "result": "True"
+      }
+    ],
+    "network": false,
+    "replay_no_extra_charge": true
+  },
+  "counterexamples": {
+    "closed_total": 8,
+    "negative_net": -1,
+    "negative_net_balances": {
+      "buyer": 0,
+      "seller": 4,
+      "supplier": 5
+    },
+    "settled_revenue": 0,
+    "zero_input": {
+      "payer": 0,
+      "recipient": 0
+    }
+  },
+  "duplicate_transfer": "DUPLICATE",
+  "initial_budget": 40,
+  "labels": {
+    "future": 4,
+    "past": -3,
+    "restored": 0
+  },
+  "merge_divergent": "REJECTED",
+  "remaining": 20,
+  "root_ledger": {
+    "payer": 4,
+    "recipient": 3,
+    "supplier": 1
+  },
+  "scope": "SYNTHETIC_ONLY; signed indices not physical times; no real revenue",
+  "spent": 20,
+  "stopped": true
+}
