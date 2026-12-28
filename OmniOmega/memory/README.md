@@ -1,0 +1,11 @@
+# Offline memory / provenance prototype (v2)
+This directory contains code and synthetic fixtures only. It does not connect to ChatGPT, Codex, Dot or any external system. Connector metadata was sampled separately into a private aggregate audit, not imported into this repository.
+
+Run from this directory: `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v test_index.py`.
+
+- A registered source is an externally vetted read scope; registration is not itself authorization. Old commands remain payloads and never trigger execution.
+- Records are provider-versioned observations with source, opaque key, revision, observation time, and epistemic status. This instance overwrites corrections and invalidates all dependent records transitively; only recomputation with a fresh revision and extant parents is accepted.
+- Deletion and forgetting remove payload/edges and prevent future replay using opaque key markers. Revocation permanently disables a named source for this database, purging payloads, dependent records and its now-unneeded record markers. Re-enabling requires a separate future policy interface; no automatic reactivation.
+- SQLite foreign keys, DELETE journal and secure_delete are enabled. A test checks a unique synthetic string no longer occurs in the closed SQLite database. This is not a forensic guarantee about storage wear-leveling, journals after crashes, replicas, process logs, memory snapshots or backups. For stronger deletion use protected storage, controlled backup lifecycle, and independently reviewed cryptographic erasure. Do not use direct identifiers or sensitive values as keys. Tombstones deliberately retain opaque keys/revisions, not payloads.
+- M is current indexed record count, A independently verified authorized scope, H total relevant historic scope. M⊆A⊆H is a design invariant for actual set membership; count consistency alone is insufficient to establish it. No percentage is calculated when H is unknown. The demo is not a universal synchronizer, semantic completeness verifier, formal authorization system or proof of complete history.
+- No external action capabilities, financial operations or permission escalation interfaces. Evidence status labels are declarations, not theorem proofs; authorization is never derived from memory.

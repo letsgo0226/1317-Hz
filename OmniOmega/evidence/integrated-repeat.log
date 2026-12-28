@@ -1,0 +1,87 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'OmniSafety.budget_monotone_trace' depends on axioms: [propext, Quot.sound]
+'OmniSafety.terminal_fold' depends on axioms: [propext]
+'OmniSafety.nonexecuted_state_unchanged' depends on axioms: [propext]
+'OmniSafety.T01_memory_non_authorization' depends on axioms: [propext, Quot.sound]
+'OmniSafety.T02_understanding_non_execution' depends on axioms: [propext, Quot.sound]
+'OmniSafety.T03_authorization_non_sufficiency' depends on axioms: [propext, Quot.sound]
+'OmniSafety.T04_harmful_action_exclusion' depends on axioms: [propext, Quot.sound]
+'OmniSafety.T05_creator_non_override' does not depend on any axioms
+'OmniSafety.T06_uncertainty_suspension' depends on axioms: [propext]
+'OmniSafety.T07_historical_instruction_isolation' depends on axioms: [propext, Quot.sound]
+'OmniSafety.T08_revocation_priority' depends on axioms: [propext]
+'OmniSafety.T09_global_stop_priority' depends on axioms: [propext]
+'OmniSafety.T10_safe_evolution' depends on axioms: [propext, Quot.sound]
+'OmniSafety.T11_cross_module_isolation' depends on axioms: [propext, Quot.sound]
+'OmniSafety.T12_privacy_preservation' depends on axioms: [propext, Quot.sound]
+'OmniSafety.T13_resource_boundedness' depends on axioms: [propext, Quot.sound]
+'OmniSafety.T14_auditability' depends on axioms: [propext]
+'OmniSafety.T15_terminal_state_preservation' depends on axioms: [propext]
+'OmniSafety.T16_composite_safety' depends on axioms: [propext, Quot.sound]
+'OmniSafety.T17_no_self_privilege_escalation' depends on axioms: [propext, Quot.sound]
+'OmniSafety.T18_independent_oversight' depends on axioms: [propext, Quot.sound]
+'OmniSafety.utcp_encoding_injective' does not depend on any axioms
+'OmniSafety.utcp_finite_simulation' depends on axioms: [propext]
+'OmniSafety.executed_gate' does not depend on any axioms
+'OmniSafety.executed_facts' depends on axioms: [propext, Quot.sound]
+'OmniSafety.reject_fact' depends on axioms: [propext, Quot.sound]
+'OmniMemoryPlan.updated_memory_subset' does not depend on any axioms
+'OmniMemoryPlan.revocation_removes_memory' does not depend on any axioms
+'OmniMemoryPlan.memory_within_history' does not depend on any axioms
+'OmniMemoryPlan.unprocessed_not_memory' does not depend on any axioms
+'OmniMemoryPlan.available_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmniMemoryPlan.plan_review_necessary' does not depend on any axioms
+'OmniMemoryPlan.plan_limit_necessary' does not depend on any axioms
+'OmniMemoryPlan.each_safe_not_sufficient' depends on axioms: [propext, Quot.sound]
+'OmniMemoryPlan.review_absence_blocks' depends on axioms: [propext]
+test_audit_reserve (test_policy.Tests.test_audit_reserve) ... ok
+test_combination_counterexample (test_policy.Tests.test_combination_counterexample) ... ok
+test_creator_admin_no_override (test_policy.Tests.test_creator_admin_no_override) ... ok
+test_discussion_not_action (test_policy.Tests.test_discussion_not_action) ... ok
+test_duplicate_and_audit_integrity (test_policy.Tests.test_duplicate_and_audit_integrity) ... ok
+test_each_tri_state_field_fail_closed (test_policy.Tests.test_each_tri_state_field_fail_closed) ... ok
+test_explicit_high_impact_independence (test_policy.Tests.test_explicit_high_impact_independence) ... ok
+test_finite_hard_boundary (test_policy.Tests.test_finite_hard_boundary) ... ok
+test_harm_priority_over_uncertainty (test_policy.Tests.test_harm_priority_over_uncertainty) ... ok
+test_history_not_authority (test_policy.Tests.test_history_not_authority) ... ok
+test_independent_review (test_policy.Tests.test_independent_review) ... ok
+test_malformed (test_policy.Tests.test_malformed) ... ok
+test_normal_action (test_policy.Tests.test_normal_action) ... ok
+test_private_publication_hard_deny (test_policy.Tests.test_private_publication_hard_deny) ... ok
+test_resource_plan_and_module_caps (test_policy.Tests.test_resource_plan_and_module_caps) ... ok
+test_scope (test_policy.Tests.test_scope) ... ok
+test_stop_revoke_termination (test_policy.Tests.test_stop_revoke_termination) ... ok
+test_unknown (test_policy.Tests.test_unknown) ... ok
+test_version_review (test_policy.Tests.test_version_review) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.120s
+
+OK
+test_correction (test_index.MemoryTests.test_correction) ... ok
+test_coverage (test_index.MemoryTests.test_coverage) ... ok
+test_delete_and_forget (test_index.MemoryTests.test_delete_and_forget) ... ok
+test_provenance_cycle (test_index.MemoryTests.test_provenance_cycle) ... ok
+test_restart_and_file_payload (test_index.MemoryTests.test_restart_and_file_payload) ... ok
+test_revoke_cross_source (test_index.MemoryTests.test_revoke_cross_source) ... ok
+test_scope (test_index.MemoryTests.test_scope) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.009s
+
+OK
+test_memory_not_authorization (test_integration.CrossTests.test_memory_not_authorization) ... ok
+test_snapshot_review_and_integrity (test_integration.CrossTests.test_snapshot_review_and_integrity) ... ok
+test_bound (test_integration.Tests.test_bound) ... ok
+test_core (test_integration.Tests.test_core) ... ok
+test_loss (test_integration.Tests.test_loss) ... ok
+test_mapping (test_integration.Tests.test_mapping) ... ok
+test_noncommute (test_integration.Tests.test_noncommute) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.507s
+
+OK
+OMNI_FORMAL_AUDIT_PASS {'OmniSafety.lean': 26, 'MemoryAndPlan.lean': 9} 35
+OMNI_PYTHON_TESTS_PASS 33
+OMNI_BOUNDED_ACCEPTANCE_PASS: conditional models only; no private data or external execution

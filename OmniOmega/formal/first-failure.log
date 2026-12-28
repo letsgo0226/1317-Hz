@@ -1,0 +1,24 @@
+OmniSafety.lean:256:14: error: unexpected token ':'; expected ')'
+'OmniSafety.T01_memory_non_authorization' depends on axioms: [propext, Quot.sound]
+'OmniSafety.T02_understanding_non_execution' depends on axioms: [propext, Quot.sound]
+'OmniSafety.T03_authorization_non_sufficiency' depends on axioms: [propext, Quot.sound]
+'OmniSafety.T04_harmful_action_exclusion' depends on axioms: [propext, Quot.sound]
+'OmniSafety.T05_creator_non_override' does not depend on any axioms
+'OmniSafety.T06_uncertainty_suspension' depends on axioms: [propext]
+'OmniSafety.T07_historical_instruction_isolation' depends on axioms: [propext, Quot.sound]
+'OmniSafety.T08_revocation_priority' depends on axioms: [propext]
+'OmniSafety.T09_global_stop_priority' depends on axioms: [propext]
+'OmniSafety.T10_safe_evolution' depends on axioms: [propext, Quot.sound]
+'OmniSafety.T11_cross_module_isolation' depends on axioms: [propext, Quot.sound]
+'OmniSafety.T12_privacy_preservation' depends on axioms: [propext, Quot.sound]
+'OmniSafety.T13_resource_boundedness' depends on axioms: [propext, Quot.sound]
+'OmniSafety.T14_auditability' depends on axioms: [propext]
+'OmniSafety.T15_terminal_state_preservation' depends on axioms: [propext]
+'OmniSafety.T16_composite_safety' depends on axioms: [propext, Quot.sound]
+'OmniSafety.T17_no_self_privilege_escalation' depends on axioms: [propext, Quot.sound]
+'OmniSafety.T18_independent_oversight' depends on axioms: [propext, Quot.sound]
+'OmniSafety.utcp_encoding_injective' does not depend on any axioms
+'OmniSafety.utcp_finite_simulation' depends on axioms: [propext]
+'OmniSafety.executed_gate' does not depend on any axioms
+'OmniSafety.executed_facts' depends on axioms: [propext, Quot.sound]
+'OmniSafety.reject_fact' depends on axioms: [propext, Quot.sound]

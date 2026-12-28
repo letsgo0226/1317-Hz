@@ -1,0 +1,9 @@
+'OmniMemoryPlan.updated_memory_subset' does not depend on any axioms
+'OmniMemoryPlan.revocation_removes_memory' does not depend on any axioms
+'OmniMemoryPlan.memory_within_history' does not depend on any axioms
+'OmniMemoryPlan.unprocessed_not_memory' does not depend on any axioms
+'OmniMemoryPlan.available_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmniMemoryPlan.plan_review_necessary' does not depend on any axioms
+'OmniMemoryPlan.plan_limit_necessary' does not depend on any axioms
+'OmniMemoryPlan.each_safe_not_sufficient' depends on axioms: [propext, Quot.sound]
+'OmniMemoryPlan.review_absence_blocks' depends on axioms: [propext]

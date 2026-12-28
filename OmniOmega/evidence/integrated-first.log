@@ -1,0 +1,19 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Traceback (most recent call last):
+  File "<project>/verify.py", line 36, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "<project>/verify.py", line 23, in main
+    out=run([a.lean,'-DwarningAsError=true',name],s.parent)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/verify.py", line 5, in run
+    p=subprocess.run(args,cwd=cwd,env=env,check=False,capture_output=True,text=True,timeout=120)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python-runtime>/lib/python3.12/subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python-runtime>/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "<python-runtime>/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: '../lean-formal-toolchain/lean-4.19.0-linux/bin/lean'

@@ -1,0 +1,44 @@
+test_attribution_sa (test_knowledge.TestKnowledge.test_attribution_sa) ... ok
+test_duplicate_funding (test_knowledge.TestKnowledge.test_duplicate_funding) ... ok
+test_funding (test_knowledge.TestKnowledge.test_funding) ... ok
+test_nc_nd (test_knowledge.TestKnowledge.test_nc_nd) ... ok
+test_negative_inputs (test_knowledge.TestKnowledge.test_negative_inputs) ... ok
+test_price_gap_exhaustive (test_knowledge.TestKnowledge.test_price_gap_exhaustive) ... ok
+test_reserve_exhaustive (test_knowledge.TestKnowledge.test_reserve_exhaustive) ... ok
+test_restricted_aid (test_knowledge.TestKnowledge.test_restricted_aid) ... ok
+test_unknown_fail_closed (test_knowledge.TestKnowledge.test_unknown_fail_closed) ... ok
+test_verified_metadata (test_knowledge.TestKnowledge.test_verified_metadata) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.014s
+
+OK
+test_all_corners (test_model.Tests.test_all_corners) ... ok
+test_evidence_schema (test_model.Tests.test_evidence_schema) ... ok
+test_hard_safety_gate (test_model.Tests.test_hard_safety_gate) ... ok
+test_robust_pareto (test_model.Tests.test_robust_pareto) ... ok
+test_unsigned_risk_uncertainty (test_model.Tests.test_unsigned_risk_uncertainty) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.040s
+
+OK
+test_actual_g (test_model.ModelTests.test_actual_g) ... ok
+test_codec_limits (test_model.ModelTests.test_codec_limits) ... ok
+test_exponential (test_model.ModelTests.test_exponential) ... ok
+test_fail_closed (test_model.ModelTests.test_fail_closed) ... ok
+test_g_unicode_roundtrip (test_model.ModelTests.test_g_unicode_roundtrip) ... ok
+test_monotonic_and_near_critical (test_model.ModelTests.test_monotonic_and_near_critical) ... ok
+test_regularization_bridge (test_model.ModelTests.test_regularization_bridge) ... ok
+test_reparameterization_nonprediction (test_model.ModelTests.test_reparameterization_nonprediction) ... ok
+test_report (test_model.ModelTests.test_report) ... ok
+test_synthetic_models (test_model.ModelTests.test_synthetic_models) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.524s
+
+OK
+MEDIA_TESTS_NOT_RUN (public verification excludes media assets)
+CORPUS_NOT_PACKAGED: public CI omits optional complete source
+FORMAL_NOT_RERUN: use --lean AND --mathlib
+BOUNDED_OFFLINE_ACCEPTANCE_PASS; clinical, global deployment, OCR generality and public CI independent

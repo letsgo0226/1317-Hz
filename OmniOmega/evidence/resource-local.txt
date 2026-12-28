@@ -1,0 +1,8 @@
+{
+  "wall_seconds": 3.406,
+  "children_user_seconds": 4.958975,
+  "children_system_seconds": 2.281237,
+  "child_maxrss_kib_linux": 512160,
+  "exit_code": 0,
+  "scope": "one local 35-theorem 33-test pass; excludes setup, downloads, prior read-only audit and human labor"
+}

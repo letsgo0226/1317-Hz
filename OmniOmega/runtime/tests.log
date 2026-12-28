@@ -1,0 +1,24 @@
+test_audit_reserve (test_policy.Tests.test_audit_reserve) ... ok
+test_combination_counterexample (test_policy.Tests.test_combination_counterexample) ... ok
+test_creator_admin_no_override (test_policy.Tests.test_creator_admin_no_override) ... ok
+test_discussion_not_action (test_policy.Tests.test_discussion_not_action) ... ok
+test_duplicate_and_audit_integrity (test_policy.Tests.test_duplicate_and_audit_integrity) ... ok
+test_each_tri_state_field_fail_closed (test_policy.Tests.test_each_tri_state_field_fail_closed) ... ok
+test_explicit_high_impact_independence (test_policy.Tests.test_explicit_high_impact_independence) ... ok
+test_finite_hard_boundary (test_policy.Tests.test_finite_hard_boundary) ... ok
+test_harm_priority_over_uncertainty (test_policy.Tests.test_harm_priority_over_uncertainty) ... ok
+test_history_not_authority (test_policy.Tests.test_history_not_authority) ... ok
+test_independent_review (test_policy.Tests.test_independent_review) ... ok
+test_malformed (test_policy.Tests.test_malformed) ... ok
+test_normal_action (test_policy.Tests.test_normal_action) ... ok
+test_private_publication_hard_deny (test_policy.Tests.test_private_publication_hard_deny) ... ok
+test_resource_plan_and_module_caps (test_policy.Tests.test_resource_plan_and_module_caps) ... ok
+test_scope (test_policy.Tests.test_scope) ... ok
+test_stop_revoke_termination (test_policy.Tests.test_stop_revoke_termination) ... ok
+test_unknown (test_policy.Tests.test_unknown) ... ok
+test_version_review (test_policy.Tests.test_version_review) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.112s
+
+OK

@@ -1,0 +1,81 @@
+test_fork_global_budget (test_simulator.Tests.test_fork_global_budget) ... ok
+test_merge_divergent (test_simulator.Tests.test_merge_divergent) ... ok
+test_merge_identity (test_simulator.Tests.test_merge_identity) ... ok
+test_negative_and_positive_labels (test_simulator.Tests.test_negative_and_positive_labels) ... ok
+test_no_repeated_credit_or_conflicting_source (test_simulator.Tests.test_no_repeated_credit_or_conflicting_source) ... ok
+test_process_results_and_replay (test_simulator.Tests.test_process_results_and_replay) ... ok
+test_restore_spends_not_replenishes (test_simulator.Tests.test_restore_spends_not_replenishes) ... ok
+test_scenario (test_simulator.Tests.test_scenario) ... ok
+test_stop_irreversible (test_simulator.Tests.test_stop_irreversible) ... ok
+test_unauthorized (test_simulator.Tests.test_unauthorized) ... ok
+test_unknown_job_and_cap (test_simulator.Tests.test_unknown_job_and_cap) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.420s
+
+OK
+test_collisions_and_recovery (test_infinity.Tests.test_collisions_and_recovery) ... ok
+test_core_separate_state_tm (test_infinity.Tests.test_core_separate_state_tm) ... ERROR
+test_geometric_exact (test_infinity.Tests.test_geometric_exact) ... ok
+test_policy (test_infinity.Tests.test_policy) ... ERROR
+test_production (test_infinity.Tests.test_production) ... ERROR
+test_q_observed_finite (test_infinity.Tests.test_q_observed_finite) ... ok
+
+======================================================================
+ERROR: test_core_separate_state_tm (test_infinity.Tests.test_core_separate_state_tm)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<research-root>/audit/upstream/InfinityOmega-Dot/src/registry/test_infinity.py", line 46, in test_core_separate_state_tm
+    r=Registry(G,("quine_chain","finite_tm"),max_calls=64)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<research-root>/audit/upstream/InfinityOmega-Dot/src/registry/infinity_research.py", line 53, in __init__
+    self.g=Path(gpath).resolve();self._core=self.g.read_bytes()
+                                            ^^^^^^^^^^^^^^^^^^^
+  File "<python-runtime>/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "<python-runtime>/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<research-root>/audit/upstream/InfinityOmega-Dot/src/registry/discover'
+
+======================================================================
+ERROR: test_policy (test_infinity.Tests.test_policy)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<research-root>/audit/upstream/InfinityOmega-Dot/src/registry/test_infinity.py", line 35, in test_policy
+    r=Registry(G,())
+      ^^^^^^^^^^^^^^
+  File "<research-root>/audit/upstream/InfinityOmega-Dot/src/registry/infinity_research.py", line 53, in __init__
+    self.g=Path(gpath).resolve();self._core=self.g.read_bytes()
+                                            ^^^^^^^^^^^^^^^^^^^
+  File "<python-runtime>/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "<python-runtime>/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<research-root>/audit/upstream/InfinityOmega-Dot/src/registry/discover'
+
+======================================================================
+ERROR: test_production (test_infinity.Tests.test_production)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<research-root>/audit/upstream/InfinityOmega-Dot/src/registry/test_infinity.py", line 59, in test_production
+    r=Registry(G,("document_conversion",),max_calls=1)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<research-root>/audit/upstream/InfinityOmega-Dot/src/registry/infinity_research.py", line 53, in __init__
+    self.g=Path(gpath).resolve();self._core=self.g.read_bytes()
+                                            ^^^^^^^^^^^^^^^^^^^
+  File "<python-runtime>/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "<python-runtime>/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<research-root>/audit/upstream/InfinityOmega-Dot/src/registry/discover'
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.066s
+
+FAILED (errors=3)
