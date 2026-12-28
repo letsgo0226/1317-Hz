@@ -1,0 +1,50 @@
+name: G-OMNI-Omega v2 bounded safety verification
+on:
+  push:
+    branches: [g-omni-omega]
+    paths: ['OmniOmega/**', '.github/workflows/g-omni-omega.yml']
+permissions:
+  contents: read
+jobs:
+  bounded:
+    if: ${{ github.event.repository.private == false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: '3.12.10'
+      - name: Original G integrity and fixed source boundaries
+        run: |
+          set -euo pipefail
+          test "$(wc -c < 1317-Hz.sh)" = 1317
+          echo "94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a  1317-Hz.sh" | sha256sum -c -
+          test ! -d OmniOmega/private
+          test ! -e OmniOmega/research-index.sqlite3
+      - name: Install exact Lean 4.19.0
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 2 --max-time 300 -o "$RUNNER_TEMP/lean.tar.zst" https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst
+          echo "6fe3ce97a58f44e2b3567d455b994eacec5bfe9ae7774f2a573444480ba813fe  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c -
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.19.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Re-run OMNI conditional Lean and Python models
+        run: |
+          set -euo pipefail
+          python3 -B OmniOmega/verify.py --lean "$(command -v lean)" --core 1317-Hz.sh | tee "$RUNNER_TEMP/omni.log"
+          grep -q '^OMNI_FORMAL_AUDIT_PASS .* 35$' "$RUNNER_TEMP/omni.log"
+          grep -q '^OMNI_PYTHON_TESTS_PASS 33$' "$RUNNER_TEMP/omni.log"
+          grep -q '^OMNI_BOUNDED_ACCEPTANCE_PASS' "$RUNNER_TEMP/omni.log"
+      - name: Re-run bounded predecessor Python models
+        run: |
+          set -euo pipefail
+          G="$PWD/1317-Hz.sh"
+          cd InfinityOmega-Dot
+          python3 -B -m unittest discover -s tests -v
+          (cd src/registry && python3 -B test_infinity.py "$G")
+          (cd src/timeline && python3 -B -m unittest -v)
+          cd ../KnowledgeLifeOmega
+          python3 -B verify_all.py --skip-media --core ../1317-Hz.sh

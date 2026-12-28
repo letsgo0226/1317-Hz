@@ -1,0 +1,16 @@
+158a553259630d5b3ea1844bbc63211060ef8649	refs/heads/d-omega-future-world-st00
+996550ac362d577ad59cf8dc74496cd948774e48	refs/heads/d-omega-future-world-st01
+fc37d2b94f2043a50c4bfca08add2ce3446e356b	refs/heads/d-omega-st00
+6ec87ffcc6d752c32077ac6fd536bcaed75981d6	refs/heads/d-omega-st01-h
+0fc38650f085432755b0b5a4837fd730142142ff	refs/heads/d-omega-st02-a
+9f2efe84fcb1ab44c970a298fb5482c1be66bf17	refs/heads/d-omega-st03-c
+394cb239a8c5c423e8ca950d29728c4345be3e75	refs/heads/d-omega-st04-c
+99cc2833147137a1c2482b4580f59b8181e14937	refs/heads/d-omega-st04-i
+dba14276c0afc12d1d98554b8ff46d13675fa3dc	refs/heads/d-omega-st05-c
+3df0c47c4111bdbe790e99ea03c0e545d39bf5df	refs/heads/d-omega-st06-c
+cff40f03742a192513974ff69ca7fb337b17a840	refs/heads/d-omega-st07-c
+5c53890f0ce97500b0768dcd25c65b9d16955ce3	refs/heads/d-omega-st08-d
+dc622d75529ab86659d54019da68e9e0308dbb0a	refs/heads/g-language-st01
+94f355a4ca22394d3e0d8f138c21c1442f452c0c	refs/heads/g-omega-1317-st01
+9be5431565b7fa00582fd8fb11faf82079602a57	refs/heads/le-omega-st01
+206272471990a67ae868161eb03515f337097240	refs/heads/main

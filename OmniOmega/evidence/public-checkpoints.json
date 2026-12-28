@@ -1,0 +1,1702 @@
+{
+  "as_of": "2026-12-28T15:50:00Z",
+  "scope": "public repository check; history not execution authority",
+  "repository": "letsgo0226/1317-Hz",
+  "main": "253a98ef5abb7a19984da96403da1b05eff7261b",
+  "base": "de61c7d7a5fe8bfe9df7acb32e32c49e5076042f",
+  "drafts": [
+    {
+      "number": 2,
+      "head": "3b630bc65c9febd7e79ee72a98c310ad7816c088",
+      "base": "main",
+      "draft": true,
+      "merged": false
+    },
+    {
+      "number": 3,
+      "head": "de61c7d7a5fe8bfe9df7acb32e32c49e5076042f",
+      "base": "g-infinity-omega",
+      "draft": true,
+      "merged": false
+    }
+  ],
+  "runs": [
+    {
+      "run_id": 52286658398,
+      "jobs": [
+        {
+          "id": 161699693673,
+          "name": "verify",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "error": false
+    },
+    {
+      "run_id": 52286658511,
+      "jobs": [
+        {
+          "id": 161699693316,
+          "name": "mathlib-limits",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 161699693864,
+          "name": "offline-std",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "error": false
+    },
+    {
+      "run_id": 52327335760,
+      "jobs": [
+        {
+          "id": 161837139205,
+          "name": "mathematical-and-offline",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "error": false
+    },
+    {
+      "run_id": 52272715389,
+      "jobs": [
+        {
+          "id": 161653402139,
+          "name": "python-and-std",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 161653402458,
+          "name": "macos-python",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 161653402482,
+          "name": "mathlib-analysis",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "error": false
+    },
+    {
+      "run_id": 52110483102,
+      "jobs": [
+        {
+          "id": 161132102495,
+          "name": "finite",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "error": false
+    },
+    {
+      "run_id": 52149213027,
+      "jobs": [
+        {
+          "id": 161255936375,
+          "name": "verify",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "error": false
+    },
+    {
+      "run_id": 52110263814,
+      "jobs": [
+        {
+          "id": 161131391144,
+          "name": "bounded",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "error": false
+    },
+    {
+      "run_id": 52099961999,
+      "jobs": [
+        {
+          "id": 161098328944,
+          "name": "say-probe",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "error": false
+    },
+    {
+      "run_id": 52268785598,
+      "jobs": [
+        {
+          "id": 161640290688,
+          "name": "bounded-std",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 161640291029,
+          "name": "mathlib-analysis",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "error": false
+    }
+  ],
+  "prior_axiom_audits": [
+    {
+      "job": 161699693673,
+      "distinct": 0,
+      "dependencies": [],
+      "axioms": []
+    },
+    {
+      "job": 161699693316,
+      "distinct": 35,
+      "dependencies": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "axioms": [
+        {
+          "theorem": "GInfinity.reciprocal_chart",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GInfinity.r1_atTop",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GInfinity.r1_atBot",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GInfinity.r2_atTop",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GInfinity.r2_atBot",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GInfinity.r1_positive",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GInfinity.r2_positive",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GInfinity.c_positive",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GInfinity.c_ratio",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GInfinity.normalized_expansion",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GInfinity.log_bridge",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GInfinity.c_exp",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GInfinity.log_axis_atTop",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GInfinity.log_axis_atBot",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GInfinity.c_atTop",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GInfinity.c_atBot",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GInfinity.q_formula",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GInfinity.q_atTop",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GInfinity.q_atBot",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GInfinity.q_even",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GInfinity.q_noninjective",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GInfinity.tag_roundtrip",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GInfinity.tagged_injective",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GInfinity.tag_projection_counterexample",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GInfinity.Regularization.both_regularizers",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GInfinity.Expansion.expansion_both",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GInfinity.CommonLimit.common_limit_weak_not_injective",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GInfinity.EnrichedLimit.index_enriched_both",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GInfinity.EnrichedLimit.index_enriched_injective",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GInfinity.EnrichedLimit.enriched_continuous",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GInfinity.EnrichedLimit.enriched_roundtrip",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GInfinity.EnrichedLimit.enriched_injective",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GInfinity.EnrichedLimit.second_abs_bound",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GInfinity.EnrichedLimit.second_zero",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GInfinity.EnrichedLimit.enriched_both_limits",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "job": 161699693864,
+      "distinct": 31,
+      "dependencies": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "axioms": [
+        {
+          "theorem": "InfinityEconomic.internal_transfer_conserves",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "InfinityEconomic.net_growth_iff",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "InfinityEconomic.no_receipt_no_gain",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "InfinityEconomic.constant_rate_given_nonzero",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "InfinityEconomic.no_evidence_no_credit",
+          "axioms": []
+        },
+        {
+          "theorem": "InfinityEconomic.same_prediction_different_credit",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "InfinityIntegration.shared_scalar_not_full_state",
+          "axioms": []
+        },
+        {
+          "theorem": "InfinityIntegration.projection_cannot_recover",
+          "axioms": []
+        },
+        {
+          "theorem": "InfinityInformation.recovery_iff_fibers",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "InfinityInformation.code_cardinality",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "InfinityInformation.blind_repetitions",
+          "axioms": []
+        },
+        {
+          "theorem": "InfinityQuine.fixed_iteration",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "theorem": "InfinityQuine.mirror",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "theorem": "InfinityQuine.shared_fixed_point_property_not_identity",
+          "axioms": []
+        },
+        {
+          "theorem": "InfinityResource.finite_work",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "theorem": "InfinityResource.finite_host_no_infinite_steps",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "InfinityResource.finite_rate_bound",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "InfinityResource.fork_no_budget_mint",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "InfinityResource.no_zero_resource",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "InfinityCodec.left_inverse_injective",
+          "axioms": []
+        },
+        {
+          "theorem": "InfinityCodec.reversible_tag",
+          "axioms": []
+        },
+        {
+          "theorem": "InfinityCodec.no_decoder_on_collision",
+          "axioms": []
+        },
+        {
+          "theorem": "InfinityDeployment.denied_unauthorized",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "theorem": "InfinityDeployment.certified_requires_verification",
+          "axioms": []
+        },
+        {
+          "theorem": "InfinityDeployment.unsupported_not_certified",
+          "axioms": []
+        },
+        {
+          "theorem": "InfinityDeployment.diagonal_family",
+          "axioms": []
+        },
+        {
+          "theorem": "InfinityVM.step_keeps_core",
+          "axioms": []
+        },
+        {
+          "theorem": "InfinityVM.step_keeps_label",
+          "axioms": []
+        },
+        {
+          "theorem": "InfinityVM.halted_no_work",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "theorem": "InfinityVM.fork_preserves_core",
+          "axioms": []
+        },
+        {
+          "theorem": "InfinityVM.shared_core_distinct_mem",
+          "axioms": []
+        }
+      ]
+    },
+    {
+      "job": 161837139205,
+      "distinct": 73,
+      "dependencies": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "axioms": [
+        {
+          "theorem": "KnowledgeFunding.sufficient_subsidy_zero_price",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "KnowledgeFunding.zero_price_iff_sufficient_subsidy",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "KnowledgeFunding.zero_price_nonzero_cost",
+          "axioms": []
+        },
+        {
+          "theorem": "KnowledgeFunding.price_antitone_subsidy",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "KnowledgeFunding.eventual_coverage_eventual_zero",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "KnowledgeFunding.reserve_recurrence",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "KnowledgeFunding.reserve_prefix_iff",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "KnowledgeFunding.nonnegative_flow_sufficient",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "KnowledgeFunding.zero_fund_positive_cost_shortfall",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "KnowledgeLifeSafety.eligible_requires_survival",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "theorem": "KnowledgeLifeSafety.unknown_safety_blocks",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "theorem": "KnowledgeLifeSafety.unconsented_blocks",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "theorem": "KnowledgeLifeSafety.biomarker_only_not_eligible",
+          "axioms": []
+        },
+        {
+          "theorem": "KnowledgeLifeSafety.read_not_adapt",
+          "axioms": []
+        },
+        {
+          "theorem": "KnowledgeLifeSafety.unclear_rights_blocks",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "theorem": "KnowledgeLifeSafety.roundtrip_injective",
+          "axioms": []
+        },
+        {
+          "theorem": "KnowledgeLifeSafety.equal_bytes_distinct_tokens",
+          "axioms": []
+        },
+        {
+          "theorem": "KnowledgeLifeSafety.interval_score_bound",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GKnowledgeLife.f_zero",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GKnowledgeLife.f_positive",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GKnowledgeLife.f_le_one_iff",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GKnowledgeLife.f_derivative",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GKnowledgeLife.f_add",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GKnowledgeLife.f_neg",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GKnowledgeLife.f_atTop",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GKnowledgeLife.f_atBot",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GKnowledgeLife.f_inv",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GKnowledgeLife.f_surjective_positive",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GKnowledgeLife.survival_derivative",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GKnowledgeLife.hazard_inverse",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GKnowledgeLife.cumulative_inverse",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GKnowledgeLife.cumulative_divergence",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GKnowledgeLife.cumulative_finite",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GKnowledgeLife.cumulative_zero",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GKnowledgeLife.uipec_parameter",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GKnowledgeLife.uipec_exists",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GKnowledgeLife.c_inverse_bridge",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GKnowledgeLife.q_formula",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GKnowledgeLife.q2_formula",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GKnowledgeLife.Price.price_zero_limit",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GKnowledgeLife.Price.no_universal_price_limit",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GKnowledgeLife.Risk.eventual_positive_hazard",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GKnowledgeLife.Risk.eventual_hazard_extinction",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GKnowledgeLife.Risk.power_survival_divergence",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GKnowledgeLife.Risk.power_survival_finite",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GKnowledgeLife.Risk.r1_atTop",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GKnowledgeLife.Risk.r1_atBot",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GKnowledgeLife.Risk.r2_atTop",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GKnowledgeLife.Risk.r2_atBot",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GKnowledgeLife.Risk.haz1_integral",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GKnowledgeLife.Risk.r1_integral",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GKnowledgeLife.Risk.r1_integral_diverges",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GKnowledgeLife.Risk.r2_integrable",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GKnowledgeLife.Risk.r2_integral_halfline",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GKnowledgeLife.Risk.r2_integral_limit",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GKnowledgeLife.Risk.cumulative_derivative",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GKnowledgeLife.Risk.power_integral",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GKnowledgeLife.Risk.power_at_one",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GKnowledgeLife.Risk.power_divergence_lt_one",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GKnowledgeLife.Risk.power_divergence_one",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GKnowledgeLife.Risk.power_divergence",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GKnowledgeLife.Risk.power_finite_limit",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GKnowledgeLife.Risk.haz1_limit",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GKnowledgeLife.Risk.haz2_limit",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GKnowledgeLife.Risk.haz2_integral",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GKnowledgeLife.Risk.haz1_survival",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GKnowledgeLife.Risk.haz2_cumulative_limit",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GKnowledgeLife.Risk.haz2_survival_limit",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GKnowledgeLife.Series.q_harmonic_lower_bound",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GKnowledgeLife.Series.q_divergent",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GKnowledgeLife.Series.q2_square_upper_bound",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GKnowledgeLife.Series.q2_convergent",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "GKnowledgeLife.Equivalence.positive_survival_iff_finite_cumulative",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    }
+  ],
+  "d_omega": {
+    "repository": "letsgo0226/G-Omega.sh",
+    "branch": "d-omega-st08-d",
+    "commit": "5c53890f0ce97500b0768dcd25c65b9d16955ce3",
+    "run": 51305195101,
+    "job": 158489973350,
+    "status": "success",
+    "distinct": 75,
+    "local_recompile": "PASS",
+    "axioms": [
+      {
+        "theorem": "DOmega.usit",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "DOmega.stopped_run",
+        "axioms": [
+          "propext"
+        ]
+      },
+      {
+        "theorem": "DOmega.terminal_run",
+        "axioms": [
+          "propext"
+        ]
+      },
+      {
+        "theorem": "DOmega.revoke_safe",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "DOmega.commit_requires",
+        "axioms": [
+          "propext"
+        ]
+      },
+      {
+        "theorem": "DOmega.denied_stutter",
+        "axioms": [
+          "propext"
+        ]
+      },
+      {
+        "theorem": "DOmega.permitted_refinement",
+        "axioms": [
+          "propext"
+        ]
+      },
+      {
+        "theorem": "DOmega.hstep_safe",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "DOmega.hrun_safe",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "DOmega.hait",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "SAIT.sait",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "SAIT.clear_safe",
+        "axioms": [
+          "propext"
+        ]
+      },
+      {
+        "theorem": "SAIT.local_safe",
+        "axioms": [
+          "propext"
+        ]
+      },
+      {
+        "theorem": "SAIT.denied",
+        "axioms": [
+          "propext"
+        ]
+      },
+      {
+        "theorem": "SAIT.stopped",
+        "axioms": [
+          "propext"
+        ]
+      },
+      {
+        "theorem": "SAIT.isolation",
+        "axioms": [
+          "propext"
+        ]
+      },
+      {
+        "theorem": "SAIT.revoke_isolation",
+        "axioms": [
+          "propext"
+        ]
+      },
+      {
+        "theorem": "SAIT.local_terminal",
+        "axioms": [
+          "propext"
+        ]
+      },
+      {
+        "theorem": "SAIT.local_commit",
+        "axioms": [
+          "propext"
+        ]
+      },
+      {
+        "theorem": "SAIT.local_grant",
+        "axioms": [
+          "propext"
+        ]
+      },
+      {
+        "theorem": "SAIT.step_safe",
+        "axioms": [
+          "propext"
+        ]
+      },
+      {
+        "theorem": "SAIT.run_safe",
+        "axioms": [
+          "propext"
+        ]
+      },
+      {
+        "theorem": "_private.APR.0.APR.finOneZero",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "APR.initial_project",
+        "axioms": []
+      },
+      {
+        "theorem": "APR.stutter",
+        "axioms": []
+      },
+      {
+        "theorem": "APR.other_task",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "APR.single_step",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "APR.sequence",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "CAR.unphase_phase",
+        "axioms": []
+      },
+      {
+        "theorem": "CAR.phase_unphase",
+        "axioms": []
+      },
+      {
+        "theorem": "CAR.finOne",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "CAR.encode_compatible",
+        "axioms": []
+      },
+      {
+        "theorem": "CAR.decode_encode",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "CAR.encode_decode",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "CAR.encode_injective",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "CAR.compatible_bijection",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "CAR.projection_injective_nonempty",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "CAR.zero_counterexample",
+        "axioms": [
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "CAR.safe_iff",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "CDR.stop_step",
+        "axioms": [
+          "propext"
+        ]
+      },
+      {
+        "theorem": "CDR.step_commute",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "CDR.step_compatible",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "CDR.run_commute",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "CDR.run_compatible",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "CDR.reconstruct",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "CDR.local_sequence",
+        "axioms": [
+          "propext"
+        ]
+      },
+      {
+        "theorem": "CDR.zero_human_stop",
+        "axioms": [
+          "propext"
+        ]
+      },
+      {
+        "theorem": "CDR.zero_assistant_stop",
+        "axioms": [
+          "propext"
+        ]
+      },
+      {
+        "theorem": "CDR.reconstructed_safe",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "CDR.local_safe",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "CER.compact_run",
+        "axioms": []
+      },
+      {
+        "theorem": "CER.projected_run",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "CER.stop_boundary",
+        "axioms": [
+          "propext"
+        ]
+      },
+      {
+        "theorem": "CER.stops_broadcast",
+        "axioms": []
+      },
+      {
+        "theorem": "CER.zero_reconstruct",
+        "axioms": []
+      },
+      {
+        "theorem": "CER.local_commute",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "CER.global_consistency",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "CER.reconstructed_consistency",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "CER.equivalent_safe",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "CEX.stops_append",
+        "axioms": [
+          "propext"
+        ]
+      },
+      {
+        "theorem": "CEX.tagged_stops",
+        "axioms": []
+      },
+      {
+        "theorem": "CEX.block_stops",
+        "axioms": [
+          "propext"
+        ]
+      },
+      {
+        "theorem": "CEX.merge_stops",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "CEX.certified_exists",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "CEX.zero_exists",
+        "axioms": [
+          "propext"
+        ]
+      },
+      {
+        "theorem": "CEX.final_unique",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "CEX.certified_unique",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "CEX.indices_once",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "CEX.compact_append",
+        "axioms": [
+          "propext"
+        ]
+      },
+      {
+        "theorem": "CEX.projection_append",
+        "axioms": [
+          "propext"
+        ]
+      },
+      {
+        "theorem": "CEX.tagged_projection",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "CEX.block_projection",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "CEX.merge_projection",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "CEX.segmented_exists",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "theorem": "CEX.segmented_unique",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    ]
+  },
+  "public_repo_heads": {
+    "MP3": "eb47b8d5b283d4d566ed0de9c13394bb0ee17e80",
+    "MP4": "a990edf124d17b36ec6bfadfedec071ff62eca0f",
+    "Notes": "5148f1c869bfc13fdf0d5c492c8c6287eef381de",
+    "M45-Doraemon": "688a8ec9486bace76e4f84457c945de134877bcd"
+  }
+}

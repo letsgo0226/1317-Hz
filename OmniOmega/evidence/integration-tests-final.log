@@ -1,0 +1,12 @@
+test_memory_not_authorization (test_integration.CrossTests.test_memory_not_authorization) ... ok
+test_snapshot_review_and_integrity (test_integration.CrossTests.test_snapshot_review_and_integrity) ... ok
+test_bound (test_integration.Tests.test_bound) ... ok
+test_core (test_integration.Tests.test_core) ... ok
+test_loss (test_integration.Tests.test_loss) ... ok
+test_mapping (test_integration.Tests.test_mapping) ... ok
+test_noncommute (test_integration.Tests.test_noncommute) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.401s
+
+OK

@@ -1,0 +1,8 @@
+{
+  "size": 1317,
+  "sha256": "94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a",
+  "quine_generations": 8,
+  "roundtrip_core": true,
+  "synthetic_utf8_roundtrips": 5,
+  "scope": "EXACT_BYTES_FINITE_EXECUTION"
+}

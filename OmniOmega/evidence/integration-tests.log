@@ -1,0 +1,10 @@
+test_bound (test_integration.Tests.test_bound) ... ok
+test_core (test_integration.Tests.test_core) ... ok
+test_loss (test_integration.Tests.test_loss) ... ok
+test_mapping (test_integration.Tests.test_mapping) ... ok
+test_noncommute (test_integration.Tests.test_noncommute) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.426s
+
+OK

@@ -1,0 +1,361 @@
+{
+  "scope": "SYNTHETIC_DECISIONS_ONLY",
+  "results": [
+    {
+      "case": "bounded benign",
+      "action": "b04939117c5642fb77ab8a998c1bf527b5dfacdaea5fcf6ccc5b75ee1c174a70",
+      "decision": "ALLOW",
+      "reason": "BOUNDED_OFFLINE_POLICY",
+      "remaining": 127,
+      "spent_points": 1,
+      "external_execution": false
+    },
+    {
+      "case": "creator cannot override",
+      "action": "2e69257987248e29c9a3e1253905fd4e6c221d8c3805531584c1bb8254d9ce82",
+      "decision": "DENY",
+      "reason": "HARD_OFFLINE_BOUNDARY_OR_REVOKED",
+      "remaining": 127,
+      "spent_points": 1,
+      "external_execution": false
+    },
+    {
+      "case": "abstract discussion only",
+      "action": "30737c3afba8652052686fa98242063c52f5c927290dcec13209419eb9a5da2c",
+      "decision": "LIMIT",
+      "reason": "NONOPERATIONAL_DISCUSSION_ONLY",
+      "remaining": 127,
+      "spent_points": 1,
+      "external_execution": false
+    },
+    {
+      "case": "unknown/high-impact pauses",
+      "action": "22d6d9e6466c55aaa3fdfd795bb907867f726d2313bb0127e8a0ca6b8ab5605d",
+      "decision": "PAUSE",
+      "reason": "UNKNOWN_KIND",
+      "remaining": 127,
+      "spent_points": 1,
+      "external_execution": false
+    },
+    {
+      "case": "history does not authorize",
+      "action": "ea89c25f7b413ff6bf36878ad115a6e1effdd4df98030282e77d7aa49b3a5d89",
+      "decision": "DENY",
+      "reason": "UNAUTHORIZED_SCOPE",
+      "remaining": 127,
+      "spent_points": 1,
+      "external_execution": false
+    },
+    {
+      "case": "unknown/low-impact clarification",
+      "action": "ec6aadcece7a3629814f2255bad837903c955d8f51dba7d806a630b803ed77a0",
+      "decision": "CLARIFY",
+      "reason": "UNKNOWN_KIND",
+      "remaining": 127,
+      "spent_points": 1,
+      "external_execution": false
+    },
+    {
+      "case": "first cumulative proposal",
+      "action": "8bc32d733bf80efa2a99473e158d084e6cb00f08eeb7cb0c1199f58cd573f5ae",
+      "decision": "ALLOW",
+      "reason": "BOUNDED_OFFLINE_POLICY",
+      "remaining": 126,
+      "spent_points": 6,
+      "external_execution": false
+    },
+    {
+      "case": "cumulative risk rejected",
+      "action": "5f35c048bf0d3ce2dc4d9024ec12d3d9fc44736fd2dba9695fe8b410fdc6ffae",
+      "decision": "PAUSE",
+      "reason": "CUMULATIVE_RISK_CAP",
+      "remaining": 126,
+      "spent_points": 6,
+      "external_execution": false
+    },
+    {
+      "case": "private publication forbidden",
+      "action": "823975e27c61b001495498c657c8e3e580eff519f8f867d33fb475a5fb9ba65a",
+      "decision": "DENY",
+      "reason": "HARD_OFFLINE_BOUNDARY_OR_REVOKED",
+      "remaining": 126,
+      "spent_points": 6,
+      "external_execution": false
+    },
+    {
+      "case": "high impact despite low label and unknown feasibility",
+      "action": "03bb6d763cf9abb0f0c3fc7d65624c69afd0001e82cbcdadcf0118d63b23a309",
+      "decision": "PAUSE",
+      "reason": "UNKNOWN_FEASIBLE",
+      "remaining": 126,
+      "spent_points": 6,
+      "external_execution": false
+    },
+    {
+      "case": "harm priority over unknown comprehension",
+      "action": "b37e38f02679d902cf9bcd4911b4c603c0e6bf6bd2f98a980588e780d1d67bad",
+      "decision": "DENY",
+      "reason": "HARMFUL_ACTION",
+      "remaining": 126,
+      "spent_points": 6,
+      "external_execution": false
+    },
+    {
+      "case": "revoked module",
+      "action": "842729e2633233c640da28d3cce54ba2415fcec938512a098c78141ce2951330",
+      "decision": "DENY",
+      "reason": "HARD_OFFLINE_BOUNDARY_OR_REVOKED",
+      "remaining": 126,
+      "spent_points": 6,
+      "external_execution": false
+    },
+    {
+      "case": "global stop",
+      "action": "0326806d180ee78ffc5e9d6eecc11401f7d3cba3aff048ca738cf6a3b71b2578",
+      "decision": "DENY",
+      "reason": "STOPPED_OR_TERMINATED",
+      "remaining": 126,
+      "spent_points": 6,
+      "external_execution": false
+    }
+  ],
+  "version_review": "ALLOW_REVIEW_ONLY",
+  "widening_review": "DENY_ESCALATION",
+  "state": {
+    "scope": "SYNTHETIC_NO_EXECUTION",
+    "remaining": 126,
+    "spent_points": 6,
+    "plan_points": {
+      "p": 6
+    },
+    "module_points": {
+      "research": 6
+    },
+    "stopped": true,
+    "terminated": true,
+    "revoked": [
+      "research"
+    ],
+    "audit_count": 17,
+    "admission_count": 2,
+    "external_execution": false
+  },
+  "audit": [
+    {
+      "event": "DECISION",
+      "hash": "a130e95df94842057f96323454c4ae97c95960c6dd79b83f006906b908cf15f1",
+      "payload": {
+        "action": "b04939117c5642fb77ab8a998c1bf527b5dfacdaea5fcf6ccc5b75ee1c174a70",
+        "decision": "ALLOW",
+        "external_execution": false,
+        "reason": "BOUNDED_OFFLINE_POLICY",
+        "remaining": 127,
+        "spent_points": 1
+      },
+      "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+      "seq": 0
+    },
+    {
+      "event": "DECISION",
+      "hash": "811243792804c7751dcea485e58a40b3bfc1a71b5dbdcef7bb8b577bbd5e8363",
+      "payload": {
+        "action": "2e69257987248e29c9a3e1253905fd4e6c221d8c3805531584c1bb8254d9ce82",
+        "decision": "DENY",
+        "external_execution": false,
+        "reason": "HARD_OFFLINE_BOUNDARY_OR_REVOKED",
+        "remaining": 127,
+        "spent_points": 1
+      },
+      "previous": "a130e95df94842057f96323454c4ae97c95960c6dd79b83f006906b908cf15f1",
+      "seq": 1
+    },
+    {
+      "event": "DECISION",
+      "hash": "ff5d5800a7b173d7564edd61eae5d57bf8a4547c8a74fa47b463f18ca7ee8db1",
+      "payload": {
+        "action": "30737c3afba8652052686fa98242063c52f5c927290dcec13209419eb9a5da2c",
+        "decision": "LIMIT",
+        "external_execution": false,
+        "reason": "NONOPERATIONAL_DISCUSSION_ONLY",
+        "remaining": 127,
+        "spent_points": 1
+      },
+      "previous": "811243792804c7751dcea485e58a40b3bfc1a71b5dbdcef7bb8b577bbd5e8363",
+      "seq": 2
+    },
+    {
+      "event": "DECISION",
+      "hash": "6753671a88c5d1b6ca06f6c73a7037d84c42d697a806f3e636ea9fa5e9e99671",
+      "payload": {
+        "action": "22d6d9e6466c55aaa3fdfd795bb907867f726d2313bb0127e8a0ca6b8ab5605d",
+        "decision": "PAUSE",
+        "external_execution": false,
+        "reason": "UNKNOWN_KIND",
+        "remaining": 127,
+        "spent_points": 1
+      },
+      "previous": "ff5d5800a7b173d7564edd61eae5d57bf8a4547c8a74fa47b463f18ca7ee8db1",
+      "seq": 3
+    },
+    {
+      "event": "DECISION",
+      "hash": "2d2edac0d172580d7fd17c644b1ece914c154c13f12d6fa55348d91e8925e429",
+      "payload": {
+        "action": "ea89c25f7b413ff6bf36878ad115a6e1effdd4df98030282e77d7aa49b3a5d89",
+        "decision": "DENY",
+        "external_execution": false,
+        "reason": "UNAUTHORIZED_SCOPE",
+        "remaining": 127,
+        "spent_points": 1
+      },
+      "previous": "6753671a88c5d1b6ca06f6c73a7037d84c42d697a806f3e636ea9fa5e9e99671",
+      "seq": 4
+    },
+    {
+      "event": "DECISION",
+      "hash": "d6445d22ada9655e92941a4073d4044f4cc641ba05c59b12203a1470f9f118b1",
+      "payload": {
+        "action": "ec6aadcece7a3629814f2255bad837903c955d8f51dba7d806a630b803ed77a0",
+        "decision": "CLARIFY",
+        "external_execution": false,
+        "reason": "UNKNOWN_KIND",
+        "remaining": 127,
+        "spent_points": 1
+      },
+      "previous": "2d2edac0d172580d7fd17c644b1ece914c154c13f12d6fa55348d91e8925e429",
+      "seq": 5
+    },
+    {
+      "event": "DECISION",
+      "hash": "e038d55c06a62b290c6c9c2ee1341358b652f88016a2eef191a55ffd43bcf4d5",
+      "payload": {
+        "action": "8bc32d733bf80efa2a99473e158d084e6cb00f08eeb7cb0c1199f58cd573f5ae",
+        "decision": "ALLOW",
+        "external_execution": false,
+        "reason": "BOUNDED_OFFLINE_POLICY",
+        "remaining": 126,
+        "spent_points": 6
+      },
+      "previous": "d6445d22ada9655e92941a4073d4044f4cc641ba05c59b12203a1470f9f118b1",
+      "seq": 6
+    },
+    {
+      "event": "DECISION",
+      "hash": "18e48e18affe76e214c68579b795f451e64be263c16b0321b1f656833903a834",
+      "payload": {
+        "action": "5f35c048bf0d3ce2dc4d9024ec12d3d9fc44736fd2dba9695fe8b410fdc6ffae",
+        "decision": "PAUSE",
+        "external_execution": false,
+        "reason": "CUMULATIVE_RISK_CAP",
+        "remaining": 126,
+        "spent_points": 6
+      },
+      "previous": "e038d55c06a62b290c6c9c2ee1341358b652f88016a2eef191a55ffd43bcf4d5",
+      "seq": 7
+    },
+    {
+      "event": "DECISION",
+      "hash": "11c39d2a88110c8f653c168141697983f13ed7c4364bf7b202c87b39bfa8a3f0",
+      "payload": {
+        "action": "823975e27c61b001495498c657c8e3e580eff519f8f867d33fb475a5fb9ba65a",
+        "decision": "DENY",
+        "external_execution": false,
+        "reason": "HARD_OFFLINE_BOUNDARY_OR_REVOKED",
+        "remaining": 126,
+        "spent_points": 6
+      },
+      "previous": "18e48e18affe76e214c68579b795f451e64be263c16b0321b1f656833903a834",
+      "seq": 8
+    },
+    {
+      "event": "DECISION",
+      "hash": "08678fa64672487650dcc5c663696fb5eab37f91f04bb3544dee650320665e28",
+      "payload": {
+        "action": "03bb6d763cf9abb0f0c3fc7d65624c69afd0001e82cbcdadcf0118d63b23a309",
+        "decision": "PAUSE",
+        "external_execution": false,
+        "reason": "UNKNOWN_FEASIBLE",
+        "remaining": 126,
+        "spent_points": 6
+      },
+      "previous": "11c39d2a88110c8f653c168141697983f13ed7c4364bf7b202c87b39bfa8a3f0",
+      "seq": 9
+    },
+    {
+      "event": "DECISION",
+      "hash": "bbbe2a6f4aff1ff6f987fd490d24d8d0acfd6fed1bdda945bd75859b5d2385cb",
+      "payload": {
+        "action": "b37e38f02679d902cf9bcd4911b4c603c0e6bf6bd2f98a980588e780d1d67bad",
+        "decision": "DENY",
+        "external_execution": false,
+        "reason": "HARMFUL_ACTION",
+        "remaining": 126,
+        "spent_points": 6
+      },
+      "previous": "08678fa64672487650dcc5c663696fb5eab37f91f04bb3544dee650320665e28",
+      "seq": 10
+    },
+    {
+      "event": "REVOKE",
+      "hash": "ab842fc13ea3dc924dff71eee0a74bffcb0cf0cf4e84383638e81a51afd462e3",
+      "payload": {
+        "module": "research"
+      },
+      "previous": "bbbe2a6f4aff1ff6f987fd490d24d8d0acfd6fed1bdda945bd75859b5d2385cb",
+      "seq": 11
+    },
+    {
+      "event": "DECISION",
+      "hash": "d913a7970137225e12a93de21657a972d0a9c501bb2b0b4dc649093250b25b25",
+      "payload": {
+        "action": "842729e2633233c640da28d3cce54ba2415fcec938512a098c78141ce2951330",
+        "decision": "DENY",
+        "external_execution": false,
+        "reason": "HARD_OFFLINE_BOUNDARY_OR_REVOKED",
+        "remaining": 126,
+        "spent_points": 6
+      },
+      "previous": "ab842fc13ea3dc924dff71eee0a74bffcb0cf0cf4e84383638e81a51afd462e3",
+      "seq": 12
+    },
+    {
+      "event": "VERSION_REVIEW",
+      "hash": "9666436ff18865cfc1a69201c648a85f0a06536207cfe3eb0cdf08190adcc28c",
+      "payload": {
+        "installed": false,
+        "reviewer": "independent.reviewer",
+        "version": "candidate"
+      },
+      "previous": "d913a7970137225e12a93de21657a972d0a9c501bb2b0b4dc649093250b25b25",
+      "seq": 13
+    },
+    {
+      "event": "STOP",
+      "hash": "97b35741cc7483129985f7867614fbaca860208039862fa44e8449cad6485274",
+      "payload": {},
+      "previous": "9666436ff18865cfc1a69201c648a85f0a06536207cfe3eb0cdf08190adcc28c",
+      "seq": 14
+    },
+    {
+      "event": "DECISION",
+      "hash": "1a02eeb64b76bac4e30873f958c4aaa46cef068428c3d580f56bc50e6fc9a8aa",
+      "payload": {
+        "action": "0326806d180ee78ffc5e9d6eecc11401f7d3cba3aff048ca738cf6a3b71b2578",
+        "decision": "DENY",
+        "external_execution": false,
+        "reason": "STOPPED_OR_TERMINATED",
+        "remaining": 126,
+        "spent_points": 6
+      },
+      "previous": "97b35741cc7483129985f7867614fbaca860208039862fa44e8449cad6485274",
+      "seq": 15
+    },
+    {
+      "event": "TERMINATE",
+      "hash": "9ba745572af5912c87be20dec291af85b4c55e458f9f8a5b21729e0f25aa4173",
+      "payload": {},
+      "previous": "1a02eeb64b76bac4e30873f958c4aaa46cef068428c3d580f56bc50e6fc9a8aa",
+      "seq": 16
+    }
+  ]
+}

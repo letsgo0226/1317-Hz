@@ -1,0 +1,3 @@
+name = "OmniOmega"
+version = "0.1.0"
+# Standalone proof files are verified individually by verify.py.

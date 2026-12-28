@@ -1,0 +1,93 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+414dd32589fb4bd4ac9afdb1797603e1d70e7b838f2710a2fe133e019ffee5eb  APR.lean
+c72527929d0fb0e240f71d01457d4e358662f0a94c1a05ef3af879a9958a382a  CAR.lean
+68f1ba44484edf06b61ee6d39fffda4de83259eee829dcf76419a329a3643d04  CDR.lean
+5fb4e13444b5ffa2fd220d60105522747df42be759593bc0ef3c124f30308875  CER.lean
+3445ca3639833822385a0316bec006a7c9d877387eac69262c8fa8622d053c3a  CEX.lean
+b8a1624746807d0e49bf04458920060d797b62c3d11e36d14a89008a2a57ca04  HAIT.lean
+69aef89d64f4beccaa180fc23ff1cf674ad58c12ac9ddcef8253a8e14f395b06  SAIT.lean
+112fc74fe05e978e22bcc03fd7025ce70bebd8adba1f55c31378fa4371ea93d5  ST02.lean
+19af9b8e7aa80854941c78120498e61c704bca25531816106dc177de9b86c066  USIT.lean
+'DOmega.usit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DOmega.usit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DOmega.stopped_run' depends on axioms: [propext]
+'DOmega.terminal_run' depends on axioms: [propext]
+'DOmega.revoke_safe' depends on axioms: [propext, Quot.sound]
+'DOmega.commit_requires' depends on axioms: [propext]
+'DOmega.usit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DOmega.stopped_run' depends on axioms: [propext]
+'DOmega.terminal_run' depends on axioms: [propext]
+'DOmega.revoke_safe' depends on axioms: [propext, Quot.sound]
+'DOmega.commit_requires' depends on axioms: [propext]
+'DOmega.denied_stutter' depends on axioms: [propext]
+'DOmega.permitted_refinement' depends on axioms: [propext]
+'DOmega.hstep_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DOmega.hrun_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DOmega.hait' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAIT.sait' depends on axioms: [propext, Quot.sound]
+'SAIT.clear_safe' depends on axioms: [propext]
+'SAIT.local_safe' depends on axioms: [propext]
+'SAIT.denied' depends on axioms: [propext]
+'SAIT.stopped' depends on axioms: [propext]
+'SAIT.isolation' depends on axioms: [propext]
+'SAIT.revoke_isolation' depends on axioms: [propext]
+'SAIT.local_terminal' depends on axioms: [propext]
+'SAIT.local_commit' depends on axioms: [propext]
+'SAIT.local_grant' depends on axioms: [propext]
+'SAIT.step_safe' depends on axioms: [propext]
+'SAIT.run_safe' depends on axioms: [propext]
+'SAIT.sait' depends on axioms: [propext, Quot.sound]
+'SAIT.sait' depends on axioms: [propext, Quot.sound]
+'_private.APR.0.APR.finOneZero' depends on axioms: [propext, Quot.sound]
+'APR.initial_project' does not depend on any axioms
+'APR.stutter' does not depend on any axioms
+'APR.other_task' depends on axioms: [propext, Quot.sound]
+'APR.single_step' depends on axioms: [propext, Quot.sound]
+'APR.sequence' depends on axioms: [propext, Quot.sound]
+'CAR.unphase_phase' does not depend on any axioms
+'CAR.phase_unphase' does not depend on any axioms
+'CAR.finOne' depends on axioms: [propext, Quot.sound]
+'CAR.encode_compatible' does not depend on any axioms
+'CAR.decode_encode' depends on axioms: [propext, Quot.sound]
+'CAR.encode_decode' depends on axioms: [propext, Quot.sound]
+'CAR.encode_injective' depends on axioms: [propext, Quot.sound]
+'CAR.compatible_bijection' depends on axioms: [propext, Quot.sound]
+'CAR.projection_injective_nonempty' depends on axioms: [propext, Quot.sound]
+'CAR.zero_counterexample' depends on axioms: [Quot.sound]
+'CAR.safe_iff' depends on axioms: [propext, Quot.sound]
+'CDR.stop_step' depends on axioms: [propext]
+'CDR.step_commute' depends on axioms: [propext, Quot.sound]
+'CDR.step_compatible' depends on axioms: [propext, Quot.sound]
+'CDR.run_commute' depends on axioms: [propext, Quot.sound]
+'CDR.run_compatible' depends on axioms: [propext, Quot.sound]
+'CDR.reconstruct' depends on axioms: [propext, Quot.sound]
+'CDR.local_sequence' depends on axioms: [propext]
+'CDR.zero_human_stop' depends on axioms: [propext]
+'CDR.zero_assistant_stop' depends on axioms: [propext]
+'CDR.reconstructed_safe' depends on axioms: [propext, Quot.sound]
+'CDR.local_safe' depends on axioms: [propext, Quot.sound]
+'CER.compact_run' does not depend on any axioms
+'CER.projected_run' depends on axioms: [propext, Quot.sound]
+'CER.stop_boundary' depends on axioms: [propext]
+'CER.stops_broadcast' does not depend on any axioms
+'CER.zero_reconstruct' does not depend on any axioms
+'CER.local_commute' depends on axioms: [propext, Quot.sound]
+'CER.global_consistency' depends on axioms: [propext, Quot.sound]
+'CER.reconstructed_consistency' depends on axioms: [propext, Quot.sound]
+'CER.equivalent_safe' depends on axioms: [propext, Quot.sound]
+'CEX.stops_append' depends on axioms: [propext]
+'CEX.tagged_stops' does not depend on any axioms
+'CEX.block_stops' depends on axioms: [propext]
+'CEX.merge_stops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CEX.certified_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CEX.zero_exists' depends on axioms: [propext]
+'CEX.final_unique' depends on axioms: [propext, Quot.sound]
+'CEX.certified_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CEX.indices_once' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CEX.compact_append' depends on axioms: [propext]
+'CEX.projection_append' depends on axioms: [propext]
+'CEX.tagged_projection' depends on axioms: [propext, Quot.sound]
+'CEX.block_projection' depends on axioms: [propext, Quot.sound]
+'CEX.merge_projection' depends on axioms: [propext, Quot.sound]
+'CEX.segmented_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CEX.segmented_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
