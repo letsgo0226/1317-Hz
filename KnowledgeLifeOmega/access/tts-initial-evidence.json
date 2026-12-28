@@ -1,0 +1,38 @@
+[
+  {
+    "lang": "eng",
+    "voice": "en_US-ljspeech-medium",
+    "model_sha256": "6f52a751e2349abe7a76735eb09dc1875298c77ea2342ffd2fef79ff81b87f22",
+    "config_sha256": "141d612cc0a95ed7efc1ca936b845c2364967f2e9217c5dbfcf69fc4d6c65860",
+    "input_sha256": "737a053bbfa63cd32f83e44fe97d2967f2709243632e618ea4ab45c9578571f8",
+    "wav_sha256": "03f00b6b3634d335e9aa740f4cb733fc2f661848a6b3848075a0f4ea5f60c86e",
+    "sample_rate": 22050,
+    "frames": 130560,
+    "seconds": 5.921088435374149,
+    "peak_pcm": 32767,
+    "rms_pcm": 3562.765553289579,
+    "voice_dataset": "LJ Speech dataset public domain",
+    "dataset_source": "https://keithito.com/LJ-Speech-Dataset/",
+    "warning_missing_phoneme": false,
+    "decode": "PASS",
+    "quality": "not evaluated by human listener"
+  },
+  {
+    "lang": "fra",
+    "voice": "fr_FR-siwis-low",
+    "model_sha256": "a7b7dcaf87229b32af8275cb1a719371234ea677bc0313d2289d5c50ab0ac53d",
+    "config_sha256": "9722527d748c284f6dd7639c4b4e661853d4f7d4514079571f67d6a97a652b69",
+    "input_sha256": "d21556fcef77f296a194a1dde9804cb824cf421f4c873430105b035373520b56",
+    "wav_sha256": "f5586d5cc58407d07b3f86f895b1700c71fa16e8f0a340138c163a168a9b1c03",
+    "sample_rate": 16000,
+    "frames": 70144,
+    "seconds": 4.384,
+    "peak_pcm": 32767,
+    "rms_pcm": 5085.259744196391,
+    "voice_dataset": "SIWIS dataset CC BY 4.0",
+    "dataset_source": "https://datashare.is.ed.ac.uk/handle/10283/2353",
+    "warning_missing_phoneme": true,
+    "decode": "PASS",
+    "quality": "not evaluated by human listener"
+  }
+]

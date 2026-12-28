@@ -1,0 +1,292 @@
+{
+  "ci-161699693316": {
+    "axiom_lines": 35,
+    "named_unique": 35,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "theorems": {
+      "GInfinity.reciprocal_chart": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GInfinity.r1_atTop": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GInfinity.r1_atBot": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GInfinity.r2_atTop": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GInfinity.r2_atBot": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GInfinity.r1_positive": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GInfinity.r2_positive": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GInfinity.c_positive": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GInfinity.c_ratio": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GInfinity.normalized_expansion": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GInfinity.log_bridge": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GInfinity.c_exp": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GInfinity.log_axis_atTop": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GInfinity.log_axis_atBot": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GInfinity.c_atTop": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GInfinity.c_atBot": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GInfinity.q_formula": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GInfinity.q_atTop": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GInfinity.q_atBot": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GInfinity.q_even": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GInfinity.q_noninjective": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GInfinity.tag_roundtrip": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GInfinity.tagged_injective": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GInfinity.tag_projection_counterexample": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GInfinity.Regularization.both_regularizers": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GInfinity.Expansion.expansion_both": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GInfinity.CommonLimit.common_limit_weak_not_injective": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GInfinity.EnrichedLimit.index_enriched_both": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GInfinity.EnrichedLimit.index_enriched_injective": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GInfinity.EnrichedLimit.enriched_continuous": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GInfinity.EnrichedLimit.enriched_roundtrip": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GInfinity.EnrichedLimit.enriched_injective": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GInfinity.EnrichedLimit.second_abs_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GInfinity.EnrichedLimit.second_zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GInfinity.EnrichedLimit.enriched_both_limits": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "sorryAx_present_in_axiom_lines": false
+  },
+  "ci-161699693673": {
+    "axiom_lines": 0,
+    "named_unique": 0,
+    "axioms": [],
+    "theorems": {},
+    "sorryAx_present_in_axiom_lines": false
+  },
+  "ci-161699693864": {
+    "axiom_lines": 31,
+    "named_unique": 31,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "theorems": {
+      "InfinityEconomic.internal_transfer_conserves": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "InfinityEconomic.net_growth_iff": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "InfinityEconomic.no_receipt_no_gain": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "InfinityEconomic.constant_rate_given_nonzero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "InfinityEconomic.no_evidence_no_credit": [],
+      "InfinityEconomic.same_prediction_different_credit": [
+        "propext",
+        "Quot.sound"
+      ],
+      "InfinityIntegration.shared_scalar_not_full_state": [],
+      "InfinityIntegration.projection_cannot_recover": [],
+      "InfinityInformation.recovery_iff_fibers": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "InfinityInformation.code_cardinality": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "InfinityInformation.blind_repetitions": [],
+      "InfinityQuine.fixed_iteration": [
+        "propext"
+      ],
+      "InfinityQuine.mirror": [
+        "propext"
+      ],
+      "InfinityQuine.shared_fixed_point_property_not_identity": [],
+      "InfinityResource.finite_work": [
+        "propext"
+      ],
+      "InfinityResource.finite_host_no_infinite_steps": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "InfinityResource.finite_rate_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "InfinityResource.fork_no_budget_mint": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "InfinityResource.no_zero_resource": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "InfinityCodec.left_inverse_injective": [],
+      "InfinityCodec.reversible_tag": [],
+      "InfinityCodec.no_decoder_on_collision": [],
+      "InfinityDeployment.denied_unauthorized": [
+        "propext"
+      ],
+      "InfinityDeployment.certified_requires_verification": [],
+      "InfinityDeployment.unsupported_not_certified": [],
+      "InfinityDeployment.diagonal_family": [],
+      "InfinityVM.step_keeps_core": [],
+      "InfinityVM.step_keeps_label": [],
+      "InfinityVM.halted_no_work": [
+        "propext"
+      ],
+      "InfinityVM.fork_preserves_core": [],
+      "InfinityVM.shared_core_distinct_mem": []
+    },
+    "sorryAx_present_in_axiom_lines": false
+  }
+}

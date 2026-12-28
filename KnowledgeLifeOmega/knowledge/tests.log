@@ -1,0 +1,15 @@
+test_attribution_sa (test_knowledge.TestKnowledge.test_attribution_sa) ... ok
+test_duplicate_funding (test_knowledge.TestKnowledge.test_duplicate_funding) ... ok
+test_funding (test_knowledge.TestKnowledge.test_funding) ... ok
+test_nc_nd (test_knowledge.TestKnowledge.test_nc_nd) ... ok
+test_negative_inputs (test_knowledge.TestKnowledge.test_negative_inputs) ... ok
+test_price_gap_exhaustive (test_knowledge.TestKnowledge.test_price_gap_exhaustive) ... ok
+test_reserve_exhaustive (test_knowledge.TestKnowledge.test_reserve_exhaustive) ... ok
+test_restricted_aid (test_knowledge.TestKnowledge.test_restricted_aid) ... ok
+test_unknown_fail_closed (test_knowledge.TestKnowledge.test_unknown_fail_closed) ... ok
+test_verified_metadata (test_knowledge.TestKnowledge.test_verified_metadata) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.020s
+
+OK

@@ -1,0 +1,34 @@
+{
+  "real": {
+    "status": "NO ESTABLISHED OPTIMUM",
+    "eligible": [],
+    "clinical_records": 16,
+    "survival_records_verified": 0,
+    "reason": "Insufficient comparable long-term human health/survival and safety evidence; no clinical ranking or dose authorized."
+  },
+  "synthetic": {
+    "allowed": [
+      "A",
+      "B"
+    ],
+    "pareto": [
+      "A",
+      "B"
+    ],
+    "weights_count": 80,
+    "illustrative_ranges": {
+      "A": [
+        "2",
+        "8"
+      ],
+      "B": [
+        "3",
+        "9"
+      ]
+    },
+    "strict_winner_counts": {
+      "A": 0,
+      "B": 6
+    }
+  }
+}

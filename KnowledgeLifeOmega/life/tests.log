@@ -1,0 +1,10 @@
+test_all_corners (__main__.Tests.test_all_corners) ... ok
+test_evidence_schema (__main__.Tests.test_evidence_schema) ... ok
+test_hard_safety_gate (__main__.Tests.test_hard_safety_gate) ... ok
+test_robust_pareto (__main__.Tests.test_robust_pareto) ... ok
+test_unsigned_risk_uncertainty (__main__.Tests.test_unsigned_risk_uncertainty) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.054s
+
+OK

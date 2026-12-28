@@ -1,0 +1,55 @@
+{
+  "method": "synthetic single line, 300 DPI rendered, Tesseract psm 7; CER after documented NFC/space normalization",
+  "results": [
+    {
+      "lang": "eng",
+      "text": "Knowledge belongs to everyone. Public support does not erase production costs.",
+      "ocr": "Knowledge belongs to everyone. Public support does not erase production costs.",
+      "normalized_cer": 0.0,
+      "characters": 78,
+      "edit_count": 0,
+      "mean_word_confidence": 96.33937136363637,
+      "translation_status": "CURATED_ALIGNMENT",
+      "zh_hant_translation": "知識應屬於每一個人。公共資助不會消除生產成本。",
+      "image_sha256": "73197b6c75621001e7341ab8ccdf7a50a2f22c8f0ae623468714c99ed5946853",
+      "text_sha256": "737a053bbfa63cd32f83e44fe97d2967f2709243632e618ea4ab45c9578571f8",
+      "model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+    },
+    {
+      "lang": "chi_tra",
+      "text": "知識應屬於每一個人。公共資助不會消除生產成本。",
+      "ocr": "知識 應 屬於 每 一 個 人 。 公 共 資 助 不 會 消除 生 產 成 本 。",
+      "normalized_cer": 0.0,
+      "characters": 23,
+      "edit_count": 0,
+      "mean_word_confidence": 93.3764015,
+      "translation_status": "CURATED_ALIGNMENT",
+      "zh_hant_translation": "知識應屬於每一個人。公共資助不會消除生產成本。",
+      "image_sha256": "eac4966e7d27d2a4397c9592e427896aecdf5b9c96520e64c6acd9a4cce61f91",
+      "text_sha256": "b174e5f85accb61762b151839f463a689f33b687c5e9a85da7aa3dcc4b36688a",
+      "model_sha256": "1aa60488574cafa69486d919284f079ca9b68fcc7f6ad8dc1ff1b318dfd97028"
+    },
+    {
+      "lang": "fra",
+      "text": "La connaissance est un bien commun. La lecture exige du temps.",
+      "ocr": "La connaissance est un bien commun. La lecture exige du temps.",
+      "normalized_cer": 0.0,
+      "characters": 62,
+      "edit_count": 0,
+      "mean_word_confidence": 96.1604730909091,
+      "translation_status": "CURATED_ALIGNMENT",
+      "zh_hant_translation": "知識是公共財。閱讀需要時間。",
+      "image_sha256": "c465d23b1190e8622e60add08a8fc0d12c7c9a9eb512b5c9848494ca6a24a618",
+      "text_sha256": "d21556fcef77f296a194a1dde9804cb824cf421f4c873430105b035373520b56",
+      "model_sha256": "907743d98915c91a3906dfbf6e48b97598346698fe53aaa797e1a064ffcac913"
+    }
+  ],
+  "epub_sha256": "0f5bbf70046cd1e6e129ea77f7c3239a85ff637465aa95ff70b57648ad8f4cdc",
+  "txt_sha256": "32b8d25ec4a0e89a330d7b1cc4241d713ce5ce9f4c7711a7f81226149d92adda",
+  "limitations": [
+    "model confidence not measured error probability",
+    "not a full translation engine",
+    "three synthetic lines not general OCR assurance",
+    "PDF fixtures are raster only"
+  ]
+}

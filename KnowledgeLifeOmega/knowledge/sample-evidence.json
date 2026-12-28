@@ -1,0 +1,17 @@
+{
+  "source": "original synthetic sample, no publication excerpts",
+  "utf8_roundtrip_languages": [
+    "en",
+    "fr",
+    "zh-Hant"
+  ],
+  "encoding_sha256": "8741f12435b63f5473bdbbcb41c44b8db388a698508f13b8426fa00c2ea0b5b5",
+  "english_ocr": {
+    "text": "Open knowledge still requires resources.",
+    "decoded": "Open knowledge still requires resources.",
+    "exact": true,
+    "image_sha256": "d858084755f8f1a61c3aa148cabd27e489d5c431c660b29431f33244faaf5dbe"
+  },
+  "other_ocr_languages": "NOT_EXECUTED: local model list eng,osd only",
+  "tts": "NOT_EXECUTED: no authorized local natural-speech engine or model found"
+}

@@ -1,0 +1,9 @@
+'KnowledgeLifeSafety.eligible_requires_survival' depends on axioms: [propext]
+'KnowledgeLifeSafety.unknown_safety_blocks' depends on axioms: [propext]
+'KnowledgeLifeSafety.unconsented_blocks' depends on axioms: [propext]
+'KnowledgeLifeSafety.biomarker_only_not_eligible' does not depend on any axioms
+'KnowledgeLifeSafety.read_not_adapt' does not depend on any axioms
+'KnowledgeLifeSafety.unclear_rights_blocks' depends on axioms: [propext]
+'KnowledgeLifeSafety.roundtrip_injective' does not depend on any axioms
+'KnowledgeLifeSafety.equal_bytes_distinct_tokens' does not depend on any axioms
+'KnowledgeLifeSafety.interval_score_bound' depends on axioms: [propext, Quot.sound]

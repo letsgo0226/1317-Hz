@@ -1,0 +1,203 @@
+{
+  "catalog": [
+    {
+      "asset_permissions": "unverified",
+      "asset_policy": "ASSET_REVIEW_REQUIRED",
+      "author": "Sean McAleer",
+      "evidence": "publisher metadata DOI, License, Copyright, Published On, Read Online; checked 2026-12-28",
+      "id": "10.11647/OBP.0229",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "link_policy": "ALLOW_PUBLISHER_LINK",
+      "publisher": "Open Book Publishers",
+      "publisher_free_read": true,
+      "title": "Plato's 'Republic': An Introduction",
+      "url": "https://www.openbookpublishers.com/books/10.11647/obp.0229",
+      "verified_metadata": true,
+      "year": 2020
+    },
+    {
+      "asset_permissions": "unverified",
+      "asset_policy": "ASSET_REVIEW_REQUIRED",
+      "author": "Gabriella Stanchina",
+      "evidence": "publisher metadata DOI, License, Copyright, Published On, Read Online; checked 2026-12-28",
+      "id": "10.11647/OBP.0442",
+      "license": "CC-BY-NC-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "link_policy": "ALLOW_PUBLISHER_LINK",
+      "publisher": "Open Book Publishers",
+      "publisher_free_read": true,
+      "title": "The Art of Becoming Infinite: Mou Zongsan’s Vertical Rethinking of Self and Subjectivity",
+      "url": "https://www.openbookpublishers.com/books/10.11647/obp.0442",
+      "verified_metadata": true,
+      "year": 2025
+    },
+    {
+      "asset_permissions": "unverified",
+      "asset_policy": "ASSET_REVIEW_REQUIRED",
+      "author": "Ingrid Robeyns (editor)",
+      "evidence": "publisher metadata DOI, License, Copyright, Published On, Read Online; declares ERC grant 726153; checked 2026-12-28",
+      "id": "10.11647/OBP.0338",
+      "license": "CC-BY-NC-ND-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "link_policy": "ALLOW_PUBLISHER_LINK",
+      "publisher": "Open Book Publishers",
+      "publisher_free_read": true,
+      "title": "Having Too Much: Philosophical Essays on Limitarianism",
+      "url": "https://www.openbookpublishers.com/books/10.11647/obp.0338",
+      "verified_metadata": true,
+      "year": 2023
+    }
+  ],
+  "fully_funded": {
+    "actual_payment": false,
+    "opening_confirmed": 70,
+    "outcomes": [
+      {
+        "allocation": {
+          "g": 70
+        },
+        "confirmed_available_before": 70,
+        "cost": 70,
+        "funded": true,
+        "governance_pass": true,
+        "id": "a",
+        "mandatory_author_price": 0,
+        "paid_simulated_units": 70,
+        "reader_price": 0,
+        "unmet_cost": 0
+      }
+    ],
+    "remaining": 0,
+    "scope": "SYNTHETIC_ONLY",
+    "spent": 70,
+    "unconfirmed_excluded": 0
+  },
+  "funding_shortfall": {
+    "actual_payment": false,
+    "opening_confirmed": 69,
+    "outcomes": [
+      {
+        "allocation": {},
+        "confirmed_available_before": 69,
+        "cost": 70,
+        "funded": false,
+        "governance_pass": true,
+        "id": "a",
+        "mandatory_author_price": null,
+        "paid_simulated_units": 0,
+        "reader_price": null,
+        "unmet_cost": 1
+      }
+    ],
+    "remaining": 69,
+    "scope": "SYNTHETIC_ONLY",
+    "spent": 0,
+    "unconfirmed_excluded": 0
+  },
+  "mixed": {
+    "actual_payment": false,
+    "opening_confirmed": 180,
+    "outcomes": [
+      {
+        "allocation": {
+          "l": 70
+        },
+        "confirmed_available_before": 120,
+        "cost": 70,
+        "funded": true,
+        "governance_pass": true,
+        "id": "a",
+        "mandatory_author_price": 0,
+        "paid_simulated_units": 70,
+        "reader_price": 0,
+        "unmet_cost": 0
+      },
+      {
+        "allocation": {
+          "g": 60,
+          "l": 10
+        },
+        "confirmed_available_before": 110,
+        "cost": 70,
+        "funded": true,
+        "governance_pass": true,
+        "id": "b",
+        "mandatory_author_price": 0,
+        "paid_simulated_units": 70,
+        "reader_price": 0,
+        "unmet_cost": 0
+      }
+    ],
+    "remaining": 40,
+    "scope": "SYNTHETIC_ONLY",
+    "spent": 140,
+    "unconfirmed_excluded": 500
+  },
+  "reader_growth": {
+    "actual_payment": false,
+    "opening_confirmed": 70,
+    "outcomes": [
+      {
+        "allocation": {},
+        "confirmed_available_before": 70,
+        "cost": 71,
+        "funded": false,
+        "governance_pass": true,
+        "id": "a",
+        "mandatory_author_price": null,
+        "paid_simulated_units": 0,
+        "reader_price": null,
+        "unmet_cost": 1
+      }
+    ],
+    "remaining": 70,
+    "scope": "SYNTHETIC_ONLY",
+    "spent": 0,
+    "unconfirmed_excluded": 0
+  },
+  "rights_unclear": {
+    "actual_payment": false,
+    "opening_confirmed": 100,
+    "outcomes": [
+      {
+        "allocation": {},
+        "confirmed_available_before": 100,
+        "cost": 70,
+        "funded": false,
+        "governance_pass": false,
+        "id": "a",
+        "mandatory_author_price": null,
+        "paid_simulated_units": 0,
+        "reader_price": null,
+        "unmet_cost": 0
+      }
+    ],
+    "remaining": 100,
+    "scope": "SYNTHETIC_ONLY",
+    "spent": 0,
+    "unconfirmed_excluded": 0
+  },
+  "zero_cash": {
+    "actual_payment": false,
+    "opening_confirmed": 0,
+    "outcomes": [
+      {
+        "allocation": {},
+        "confirmed_available_before": 0,
+        "cost": 70,
+        "funded": false,
+        "governance_pass": true,
+        "id": "a",
+        "mandatory_author_price": null,
+        "paid_simulated_units": 0,
+        "reader_price": null,
+        "unmet_cost": 70
+      }
+    ],
+    "remaining": 0,
+    "scope": "SYNTHETIC_ONLY",
+    "spent": 0,
+    "unconfirmed_excluded": 0
+  }
+}

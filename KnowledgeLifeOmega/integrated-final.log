@@ -1,0 +1,122 @@
+test_attribution_sa (test_knowledge.TestKnowledge.test_attribution_sa) ... ok
+test_duplicate_funding (test_knowledge.TestKnowledge.test_duplicate_funding) ... ok
+test_funding (test_knowledge.TestKnowledge.test_funding) ... ok
+test_nc_nd (test_knowledge.TestKnowledge.test_nc_nd) ... ok
+test_negative_inputs (test_knowledge.TestKnowledge.test_negative_inputs) ... ok
+test_price_gap_exhaustive (test_knowledge.TestKnowledge.test_price_gap_exhaustive) ... ok
+test_reserve_exhaustive (test_knowledge.TestKnowledge.test_reserve_exhaustive) ... ok
+test_restricted_aid (test_knowledge.TestKnowledge.test_restricted_aid) ... ok
+test_unknown_fail_closed (test_knowledge.TestKnowledge.test_unknown_fail_closed) ... ok
+test_verified_metadata (test_knowledge.TestKnowledge.test_verified_metadata) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.020s
+
+OK
+test_all_corners (test_model.Tests.test_all_corners) ... ok
+test_evidence_schema (test_model.Tests.test_evidence_schema) ... ok
+test_hard_safety_gate (test_model.Tests.test_hard_safety_gate) ... ok
+test_robust_pareto (test_model.Tests.test_robust_pareto) ... ok
+test_unsigned_risk_uncertainty (test_model.Tests.test_unsigned_risk_uncertainty) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.042s
+
+OK
+test_actual_g (test_model.ModelTests.test_actual_g) ... ok
+test_codec_limits (test_model.ModelTests.test_codec_limits) ... ok
+test_exponential (test_model.ModelTests.test_exponential) ... ok
+test_fail_closed (test_model.ModelTests.test_fail_closed) ... ok
+test_g_unicode_roundtrip (test_model.ModelTests.test_g_unicode_roundtrip) ... ok
+test_monotonic_and_near_critical (test_model.ModelTests.test_monotonic_and_near_critical) ... ok
+test_regularization_bridge (test_model.ModelTests.test_regularization_bridge) ... ok
+test_reparameterization_nonprediction (test_model.ModelTests.test_reparameterization_nonprediction) ... ok
+test_report (test_model.ModelTests.test_report) ... ok
+test_synthetic_models (test_model.ModelTests.test_synthetic_models) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.853s
+
+OK
+ACCESS_ARTIFACT_RECONCILIATION_PASS; TTS decode not listener certification
+{'source_url': 'https://www.gutenberg.org/ebooks/1643', 'source_sha256': 'b8cd2549571ca710684b781462ab0a0d141da485b982c55d63a399a35b12cbfb', 'recovered_sha256': 'b8cd2549571ca710684b781462ab0a0d141da485b982c55d63a399a35b12cbfb', 'bytes': 145456, 'chunks': 72, 'actual_G_decode_calls': 72, 'limitations': 'UTF-8 sentinel encoding, byte recovery, not translation or comprehension, not identity of persons; no public redistribution.'}
+'KnowledgeFunding.sufficient_subsidy_zero_price' depends on axioms: [propext, Quot.sound]
+'KnowledgeFunding.zero_price_iff_sufficient_subsidy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnowledgeFunding.zero_price_nonzero_cost' does not depend on any axioms
+'KnowledgeFunding.price_antitone_subsidy' depends on axioms: [propext, Quot.sound]
+'KnowledgeFunding.eventual_coverage_eventual_zero' depends on axioms: [propext, Quot.sound]
+'KnowledgeFunding.reserve_recurrence' depends on axioms: [propext, Quot.sound]
+'KnowledgeFunding.reserve_prefix_iff' depends on axioms: [propext, Quot.sound]
+'KnowledgeFunding.nonnegative_flow_sufficient' depends on axioms: [propext, Quot.sound]
+'KnowledgeFunding.zero_fund_positive_cost_shortfall' depends on axioms: [propext, Quot.sound]
+'KnowledgeLifeSafety.eligible_requires_survival' depends on axioms: [propext]
+'KnowledgeLifeSafety.unknown_safety_blocks' depends on axioms: [propext]
+'KnowledgeLifeSafety.unconsented_blocks' depends on axioms: [propext]
+'KnowledgeLifeSafety.biomarker_only_not_eligible' does not depend on any axioms
+'KnowledgeLifeSafety.read_not_adapt' does not depend on any axioms
+'KnowledgeLifeSafety.unclear_rights_blocks' depends on axioms: [propext]
+'KnowledgeLifeSafety.roundtrip_injective' does not depend on any axioms
+'KnowledgeLifeSafety.equal_bytes_distinct_tokens' does not depend on any axioms
+'KnowledgeLifeSafety.interval_score_bound' depends on axioms: [propext, Quot.sound]
+'GKnowledgeLife.f_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.f_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.f_le_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.f_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.f_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.f_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.f_atTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.f_atBot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.f_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.f_surjective_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.survival_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.hazard_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.cumulative_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.cumulative_divergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.cumulative_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.cumulative_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.uipec_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.uipec_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.c_inverse_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.q_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.q2_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.Price.price_zero_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.Price.no_universal_price_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.eventual_positive_hazard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.eventual_hazard_extinction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.power_survival_divergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.power_survival_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.r1_atTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.r1_atBot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.r2_atTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.r2_atBot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.haz1_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.r1_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.r1_integral_diverges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.r2_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.r2_integral_halfline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.r2_integral_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.cumulative_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.power_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.power_at_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.power_divergence_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.power_divergence_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.power_divergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.power_finite_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.haz1_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.haz2_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.haz2_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.haz1_survival' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.haz2_cumulative_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.haz2_survival_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.Series.q_harmonic_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.Series.q_divergent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.Series.q2_square_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.Series.q2_convergent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.Equivalence.positive_survival_iff_finite_cumulative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FORMAL_AUDIT_PASS {"Funding.lean": 9, "Safety.lean": 9, "Core.lean": 21, "PriceLimit.lean": 2, "Risks.lean": 27, "Series.lean": 4, "SurvivalEquivalence.lean": 1} 73
+BOUNDED_OFFLINE_ACCEPTANCE_PASS; clinical, global deployment, OCR generality and public CI independent
+real 85.81
+user 85.96
+sys 6.77

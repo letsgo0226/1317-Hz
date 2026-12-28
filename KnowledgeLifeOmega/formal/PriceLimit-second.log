@@ -1,0 +1,2 @@
+'GKnowledgeLife.Price.price_zero_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.Price.no_universal_price_limit' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,225 @@
+{
+  "classification": "SIMULATED",
+  "medical_decision": "INSUFFICIENT EVIDENCE / NO ESTABLISHED OPTIMUM",
+  "core": {
+    "sha256": "94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a",
+    "bytes": 1317,
+    "quine_calls": 4,
+    "note": "finite executions from immutable reference; abstract iteration theorem separate"
+  },
+  "power_law": [
+    {
+      "a": 1,
+      "p": 0.5,
+      "limit": {
+        "hazard_integral": "infinity",
+        "log_survival": "-infinity",
+        "survival_limit": 0.0,
+        "positive_mathematically": false
+      },
+      "finite": [
+        {
+          "t": 0,
+          "hazard": 1.0,
+          "cumulative": 0.0,
+          "S": 1.0
+        },
+        {
+          "t": 1,
+          "hazard": 0.7071067811865476,
+          "cumulative": 0.8284271247461901,
+          "S": 0.43673567711547207
+        },
+        {
+          "t": 10,
+          "hazard": 0.30151134457776363,
+          "cumulative": 4.6332495807108,
+          "S": 0.009723111673611546
+        },
+        {
+          "t": 100,
+          "hazard": 0.0995037190209989,
+          "cumulative": 18.099751242241783,
+          "S": 1.3784084020338598e-08
+        },
+        {
+          "t": 10000,
+          "hazard": 0.009999500037496872,
+          "cumulative": 198.00999975001258,
+          "S": 1.0123944295743921e-86
+        }
+      ]
+    },
+    {
+      "a": 1,
+      "p": 1.0,
+      "limit": {
+        "hazard_integral": "infinity",
+        "log_survival": "-infinity",
+        "survival_limit": 0.0,
+        "positive_mathematically": false
+      },
+      "finite": [
+        {
+          "t": 0,
+          "hazard": 1.0,
+          "cumulative": 0.0,
+          "S": 1.0
+        },
+        {
+          "t": 1,
+          "hazard": 0.5,
+          "cumulative": 0.6931471805599453,
+          "S": 0.5
+        },
+        {
+          "t": 10,
+          "hazard": 0.0909090909090909,
+          "cumulative": 2.3978952727983707,
+          "S": 0.0909090909090909
+        },
+        {
+          "t": 100,
+          "hazard": 0.0099009900990099,
+          "cumulative": 4.61512051684126,
+          "S": 0.0099009900990099
+        },
+        {
+          "t": 10000,
+          "hazard": 9.999000099989992e-05,
+          "cumulative": 9.210440366976517,
+          "S": 9.999000099989992e-05
+        }
+      ]
+    },
+    {
+      "a": 1,
+      "p": 1.5,
+      "limit": {
+        "hazard_integral": 2.0,
+        "log_survival": -2.0,
+        "survival_limit": 0.1353352832366127,
+        "positive_mathematically": true
+      },
+      "finite": [
+        {
+          "t": 0,
+          "hazard": 1.0,
+          "cumulative": 0.0,
+          "S": 1.0
+        },
+        {
+          "t": 1,
+          "hazard": 0.3535533905932738,
+          "cumulative": 0.585786437626905,
+          "S": 0.556667905035692
+        },
+        {
+          "t": 10,
+          "hazard": 0.02741012223434214,
+          "cumulative": 1.3969773108444727,
+          "S": 0.24734347758125416
+        },
+        {
+          "t": 100,
+          "hazard": 0.0009851853368415726,
+          "cumulative": 1.8009925619580023,
+          "S": 0.16513490023102134
+        },
+        {
+          "t": 10000,
+          "hazard": 9.998500187478114e-07,
+          "cumulative": 1.9800009999250063,
+          "S": 0.13806909925207883
+        }
+      ]
+    },
+    {
+      "a": 1,
+      "p": 2.0,
+      "limit": {
+        "hazard_integral": 1.0,
+        "log_survival": -1.0,
+        "survival_limit": 0.36787944117144233,
+        "positive_mathematically": true
+      },
+      "finite": [
+        {
+          "t": 0,
+          "hazard": 1.0,
+          "cumulative": 0.0,
+          "S": 1.0
+        },
+        {
+          "t": 1,
+          "hazard": 0.25,
+          "cumulative": 0.5,
+          "S": 0.6065306597126334
+        },
+        {
+          "t": 10,
+          "hazard": 0.008264462809917354,
+          "cumulative": 0.9090909090909091,
+          "S": 0.402890321529133
+        },
+        {
+          "t": 100,
+          "hazard": 9.802960494069204e-05,
+          "cumulative": 0.9900990099009901,
+          "S": 0.37153990307187307
+        },
+        {
+          "t": 10000,
+          "hazard": 9.998000299959987e-09,
+          "cumulative": 0.9999000099990001,
+          "S": 0.3679162272762236
+        }
+      ]
+    }
+  ],
+  "regularization": [
+    {
+      "T": 10,
+      "R1_at_T": 0.09090909090909091,
+      "R2_at_T": 0.009900990099009901,
+      "R1_integral": 2.3978952727983707,
+      "R2_integral": 1.4711276743037347,
+      "q1_sum": 2.6051463729524977,
+      "q2_sum": 1.5698561648893372
+    },
+    {
+      "T": 100,
+      "R1_at_T": 0.009900990099009901,
+      "R2_at_T": 9.999000099990002e-05,
+      "R1_integral": 4.61512051684126,
+      "R2_integral": 1.5607966601082315,
+      "q1_sum": 5.698289265992587,
+      "q2_sum": 1.745995869427466
+    },
+    {
+      "T": 1000,
+      "R1_at_T": 0.000999000999000999,
+      "R2_at_T": 9.99999000001e-07,
+      "R1_integral": 6.90875477931522,
+      "R2_integral": 1.5697963271282298,
+      "q1_sum": 8.995253235031505,
+      "q2_sum": 1.764624088134475
+    },
+    {
+      "T": 10000,
+      "R1_at_T": 9.999000099990002e-05,
+      "R2_at_T": 9.9999999e-09,
+      "R1_integral": 9.210440366976517,
+      "R2_integral": 1.5706963267952299,
+      "q1_sum": 12.314661517459434,
+      "q2_sum": 1.7664962888458602
+    }
+  ],
+  "limitations": [
+    "mathematical idealizations, not a human hazard fit",
+    "positive limit is positive mass at infinity in extended lifetime model; if finite lifetime a.s. survival limit is zero",
+    "no observed biomarker or exposure establishes causal survival benefit",
+    "exp representation alone tautological; independent restrictions and out-of-sample predictions required",
+    "floating approximations, not Lean proof or medical recommendations"
+  ]
+}

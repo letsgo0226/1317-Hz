@@ -1,0 +1,15 @@
+test_actual_g (test_model.ModelTests.test_actual_g) ... ok
+test_codec_limits (test_model.ModelTests.test_codec_limits) ... ok
+test_exponential (test_model.ModelTests.test_exponential) ... ok
+test_fail_closed (test_model.ModelTests.test_fail_closed) ... ok
+test_g_unicode_roundtrip (test_model.ModelTests.test_g_unicode_roundtrip) ... ok
+test_monotonic_and_near_critical (test_model.ModelTests.test_monotonic_and_near_critical) ... ok
+test_regularization_bridge (test_model.ModelTests.test_regularization_bridge) ... ok
+test_reparameterization_nonprediction (test_model.ModelTests.test_reparameterization_nonprediction) ... ok
+test_report (test_model.ModelTests.test_report) ... ok
+test_synthetic_models (test_model.ModelTests.test_synthetic_models) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.782s
+
+OK
