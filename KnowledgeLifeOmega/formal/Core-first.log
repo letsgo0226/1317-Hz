@@ -1,0 +1,63 @@
+../Core.lean:15:2: error: linarith failed to find a contradiction
+s : ℝ
+⊢ False
+failed
+../Core.lean:18:49: error: unsolved goals
+a b : ℝ
+⊢ Real.exp (-b) * Real.exp (-a) = Real.exp (-a) * Real.exp (-b)
+../Core.lean:19:11: error: This simp argument is unused:
+  neg_add
+
+Hint: Omit it from the simp argument list.
+  simp [F, n̵e̵g̵_̵a̵d̵d̵,̵ ̵Real.exp_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+../Core.lean:21:25: error: This simp argument is unused:
+  one_div
+
+Hint: Omit it from the simp argument list.
+  simp [F, Real.exp_neg,̵ ̵o̵n̵e̵_̵d̵i̵v̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+../Core.lean:35:42: error: unexpected token 'λ'; expected '}'
+../Core.lean:38:37: error: unexpected token 'λ'; expected '}'
+../Core.lean:59:50: error: unused variable `hY`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+../Core.lean:84:2: error: Tactic `rfl` failed: The left-hand side
+  (1 + |↑n * Real.log g|)⁻¹
+is not definitionally equal to the right-hand side
+  1 / (1 + |↑n * Real.log g|)
+
+g : ℝ
+n : ℕ
+⊢ (1 + |↑n * Real.log g|)⁻¹ = 1 / (1 + |↑n * Real.log g|)
+../Core.lean:89:2: error: Tactic `rfl` failed: The left-hand side
+  (1 + (↑n * Real.log g) ^ 2)⁻¹
+is not definitionally equal to the right-hand side
+  1 / (1 + (↑n * Real.log g) ^ 2)
+
+g : ℝ
+n : ℕ
+⊢ (1 + (↑n * Real.log g) ^ 2)⁻¹ = 1 / (1 + (↑n * Real.log g) ^ 2)
+'GKnowledgeLife.f_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.f_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.f_le_one_iff' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GKnowledgeLife.f_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.f_add' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GKnowledgeLife.f_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.f_atTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.f_atBot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.f_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.f_surjective_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+../Core.lean:101:14: error(lean.unknownIdentifier): Unknown constant `survival_derivative`
+../Core.lean:102:14: error(lean.unknownIdentifier): Unknown constant `hazard_inverse`
+'GKnowledgeLife.cumulative_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.cumulative_divergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.cumulative_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.cumulative_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.uipec_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.uipec_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.c_inverse_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.q_formula' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GKnowledgeLife.q2_formula' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

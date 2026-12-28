@@ -1,0 +1,64 @@
+../Risks.lean:49:2: error: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+../Risks.lean:93:43: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (x : ℝ) in ?m.60..?m.61, ?f (x + ?d)
+in the target expression
+  a * ∫ (x : ℝ) in 0..t, (x + 1) ^ (-p) = a * (((t + 1) ^ (1 - p) - 1) / (1 - p))
+
+a p t : ℝ
+hp : p ≠ 1
+ht : 0 ≤ t
+⊢ a * ∫ (x : ℝ) in 0..t, (x + 1) ^ (-p) = a * (((t + 1) ^ (1 - p) - 1) / (1 - p))
+../Risks.lean:103:43: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (x : ℝ) in ?m.33..?m.34, ?f (x + ?d)
+in the target expression
+  a * ∫ (x : ℝ) in 0..t, (x + 1) ^ (-1) = a * Real.log (1 + t)
+
+a t : ℝ
+ht : 0 ≤ t
+⊢ a * ∫ (x : ℝ) in 0..t, (x + 1) ^ (-1) = a * Real.log (1 + t)
+../Risks.lean:164:61: error: This simp argument is unused:
+  Real.rpow_natCast
+
+Hint: Omit it from the simp argument list.
+  simp [̵h̵a̵z̵2̵,̵p̵o̵w̵e̵r̵H̵a̵z̵a̵r̵d̵,̵a̵d̵d̵_̵c̵o̵m̵m̵ ̵(̵1̵:̵ℝ̵)̵,̵R̵e̵a̵l̵.̵r̵p̵o̵w̵_̵n̵e̵g̵ ̵h̵x̵'̵,̵ ̵R̵e̵a̵l̵.̵r̵p̵o̵w̵_̵n̵a̵t̵C̵a̵s̵t̵]̵[̲h̲a̲z̲2̲,̲ ̲p̲o̲w̲e̲r̲H̲a̲z̲a̲r̲d̲,̲ ̲a̲d̲d̲_̲c̲o̲m̲m̲ ̲(̲1̲ ̲:̲ ̲ℝ̲)̲,̲ ̲R̲e̲a̲l̲.̲r̲p̲o̲w̲_̲n̲e̲g̲ ̲h̲x̲'̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+../Risks.lean:175:2: error: Tactic `rfl` failed: The left-hand side
+  (1 + t)⁻¹
+is not definitionally equal to the right-hand side
+  1 / (1 + t)
+
+t : ℝ
+ht : 0 ≤ t
+⊢ (1 + t)⁻¹ = 1 / (1 + t)
+../Risks.lean:199:47: error: typeclass instance problem is stuck, it is often due to metavariables
+  IsLocallyFiniteMeasure ?m.99
+'GKnowledgeLife.Risk.eventual_positive_hazard' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.eventual_hazard_extinction' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.power_survival_divergence' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.power_survival_finite' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.r1_atTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.r1_atBot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.r2_atTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.r2_atBot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.haz1_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.r1_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.r1_integral_diverges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.r2_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.r2_integral_halfline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.r2_integral_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.cumulative_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.power_integral' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.power_at_one' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.power_divergence_lt_one' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.power_divergence_one' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.power_divergence' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.power_finite_limit' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.haz1_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.haz2_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.haz2_integral' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.haz1_survival' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.haz2_cumulative_limit' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.haz2_survival_limit' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

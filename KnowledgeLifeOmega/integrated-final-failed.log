@@ -1,0 +1,7 @@
+  File "./verify_all.py", line 21
+    def if not args.skip_media: verify_access()
+        ^^
+SyntaxError: invalid syntax
+real 0.04
+user 0.01
+sys 0.03

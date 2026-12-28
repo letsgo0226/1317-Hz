@@ -1,0 +1,6 @@
+[0;93m2026-12-28 23:21:44.769379598 [W:onnxruntime:Default, telemetry_1ds.cc:613 operator()] Failed to persist telemetry device ID; using an in-memory identifier[m
+WARNING:piper_tts.phoneme_ids:Missing phoneme from id map: ̃
+WARNING:piper_tts.phoneme_ids:Missing phoneme from id map: ̃
+WARNING:piper_tts.phoneme_ids:Missing phoneme from id map: ̃
+WARNING:piper_tts.phoneme_ids:Missing phoneme from id map: ̃
+WARNING:piper_tts.phoneme_ids:Missing phoneme from id map: ̃

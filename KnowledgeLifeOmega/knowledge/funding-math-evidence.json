@@ -1,0 +1,56 @@
+{
+  "gap_examples": [
+    {
+      "cost": 70,
+      "support": 70,
+      "gap": 0
+    },
+    {
+      "cost": 70,
+      "support": 69,
+      "gap": 1
+    },
+    {
+      "cost": 70,
+      "support": 100,
+      "gap": 0
+    },
+    {
+      "cost": 70,
+      "support": 0,
+      "gap": 70
+    }
+  ],
+  "reserve_examples": [
+    {
+      "scope": "SYNTHETIC_ONLY",
+      "balance_path": [
+        0,
+        -3,
+        2
+      ],
+      "minimum_opening_reserve": 3,
+      "solvent_all_prefixes": false
+    },
+    {
+      "scope": "SYNTHETIC_ONLY",
+      "balance_path": [
+        3,
+        0,
+        5
+      ],
+      "minimum_opening_reserve": 3,
+      "solvent_all_prefixes": true
+    },
+    {
+      "scope": "SYNTHETIC_ONLY",
+      "balance_path": [
+        1,
+        8,
+        -2
+      ],
+      "minimum_opening_reserve": 3,
+      "solvent_all_prefixes": false
+    }
+  ]
+}

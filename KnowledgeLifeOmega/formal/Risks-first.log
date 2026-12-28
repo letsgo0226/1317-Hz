@@ -1,0 +1,142 @@
+../Risks.lean:39:3: error: unexpected token 'λ'; expected identifier
+../Risks.lean:40:3: error: unexpected token 'λ'; expected identifier
+../Risks.lean:41:16: error: unexpected token 'λ'; expected '_' or identifier
+../Risks.lean:43:7: error: unexpected token 'λ'; expected identifier
+../Risks.lean:44:19: error: unexpected token '='; expected '↦', '=>'
+../Risks.lean:53:11: error: unexpected character; expected decimal number
+../Risks.lean:73:2: error: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+../Risks.lean:79:12: error: This simp argument is unused:
+  integral_one_div_one_add_sq
+
+Hint: Omit it from the simp argument list.
+  simp [R2,̵ ̵i̵n̵t̵e̵g̵r̵a̵l̵_̵o̵n̵e̵_̵d̵i̵v̵_̵o̵n̵e̵_̵a̵d̵d̵_̵s̵q̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+../Risks.lean:83:31: error: unexpected token 'λ'; expected '_' or identifier
+../Risks.lean:90:4: error: Function expected at
+  cumulative
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  (powerHazard a p)
+../Risks.lean:92:9: error: Tactic `unfold` failed: Local variable `cumulative` has no definition
+../Risks.lean:101:4: error: Function expected at
+  cumulative
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  (powerHazard a 1)
+../Risks.lean:102:9: error: Tactic `unfold` failed: Local variable `cumulative` has no definition
+../Risks.lean:109:13: error: Function expected at
+  cumulative
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  (powerHazard a p)
+../Risks.lean:119:13: error: Function expected at
+  cumulative
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  (powerHazard a 1)
+../Risks.lean:126:13: error: Function expected at
+  cumulative
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  (powerHazard a p)
+../Risks.lean:132:13: error: Function expected at
+  cumulative
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  (powerHazard a p)
+Try this:
+  ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../Risks.lean:136:44: error: unsolved goals
+x✝ : Sort u_1
+cumulative : x✝
+a p : ℝ
+hp : 1 < p
+hp' : 0 < p - 1
+hpw : Tendsto ((fun x => x ^ (-(p - 1))) ∘ fun x => id x + 1) atTop (𝓝 0)
+h :
+  Tendsto (fun k => a * ((((fun x => x ^ (-(p - 1))) ∘ fun x => id x + 1) k - 1) / (1 - p))) atTop
+    (𝓝 (a * ((0 - 1) / (1 - p))))
+⊢ -(a * p * (1 - p)⁻¹) + a * (1 - p)⁻¹ = a
+../Risks.lean:146:7: error: unexpected token 'λ'; expected identifier
+../Risks.lean:146:41: error: unexpected token ':='; expected '↦', '=>'
+../Risks.lean:150:7: error: unexpected token 'λ'; expected identifier
+../Risks.lean:150:41: error: unexpected token ':='; expected '↦', '=>'
+../Risks.lean:156:7: error: unexpected token 'λ'; expected identifier
+../Risks.lean:157:19: error: unexpected token '='; expected '↦', '=>'
+../Risks.lean:171:7: error: unexpected token 'λ'; expected identifier
+../Risks.lean:172:22: error: unexpected token ')'; expected '↦', '=>'
+../Risks.lean:177:7: error: unexpected token 'λ'; expected identifier
+../Risks.lean:177:52: error: unexpected token ')'; expected '↦', '=>'
+../Risks.lean:187:7: error: unexpected token 'λ'; expected identifier
+../Risks.lean:188:40: error: unexpected token ')'; expected '↦', '=>'
+../Risks.lean:192:34: error: unexpected token 'λ'; expected '_' or identifier
+../Risks.lean:211:36: error: unexpected token 'λ'; expected '_' or identifier
+../Risks.lean:217:25: error: Function expected at
+  cumulative
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  (powerHazard a p)
+../Risks.lean:218:61: error(lean.unknownIdentifier): Unknown identifier `power_divergence`
+../Risks.lean:221:25: error: Function expected at
+  cumulative
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  (powerHazard a p)
+../Risks.lean:224:79: error(lean.unknownIdentifier): Unknown identifier `power_finite_limit`
+../Risks.lean:226:14: error(lean.unknownIdentifier): Unknown constant `eventual_positive_hazard`
+../Risks.lean:227:14: error(lean.unknownIdentifier): Unknown constant `eventual_hazard_extinction`
+../Risks.lean:228:14: error(lean.unknownIdentifier): Unknown constant `power_survival_divergence`
+../Risks.lean:229:14: error(lean.unknownIdentifier): Unknown constant `power_survival_finite`
+'GKnowledgeLife.Risk.r1_atTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.r1_atBot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.r2_atTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.r2_atBot' depends on axioms: [propext, Classical.choice, Quot.sound]
+../Risks.lean:234:7: error(lean.unknownIdentifier): Unknown constant `axioms`
+../Risks.lean:234:14: error: unexpected token 'λ'; expected command
+'GKnowledgeLife.Risk.r1_integral' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.r1_integral_diverges' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.r2_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.r2_integral_halfline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.r2_integral_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+../Risks.lean:240:14: error(lean.unknownIdentifier): Unknown constant `cumulative_derivative`
+'GKnowledgeLife.Risk.power_integral' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GKnowledgeLife.Risk.power_at_one' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+../Risks.lean:243:14: error(lean.unknownIdentifier): Unknown constant `power_divergence_lt_one`
+../Risks.lean:244:14: error(lean.unknownIdentifier): Unknown constant `power_divergence_one`
+../Risks.lean:245:14: error(lean.unknownIdentifier): Unknown constant `power_divergence`
+../Risks.lean:246:14: error(lean.unknownIdentifier): Unknown constant `power_finite_limit`
+../Risks.lean:247:7: error(lean.unknownIdentifier): Unknown constant `axioms`
+../Risks.lean:247:14: error: unexpected token 'λ'; expected command
+../Risks.lean:248:7: error(lean.unknownIdentifier): Unknown constant `axioms`
+../Risks.lean:248:14: error: unexpected token 'λ'; expected command
+../Risks.lean:249:7: error(lean.unknownIdentifier): Unknown constant `axioms`
+../Risks.lean:249:14: error: unexpected token 'λ'; expected command
+../Risks.lean:250:7: error(lean.unknownIdentifier): Unknown constant `axioms`
+../Risks.lean:250:14: error: unexpected token 'λ'; expected command
+../Risks.lean:251:7: error(lean.unknownIdentifier): Unknown constant `axioms`
+../Risks.lean:251:14: error: unexpected token 'λ'; expected command
+../Risks.lean:252:7: error(lean.unknownIdentifier): Unknown constant `axioms`
+../Risks.lean:252:14: error: unexpected token 'λ'; expected command

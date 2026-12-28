@@ -1,0 +1,4 @@
+6f52a751e2349abe7a76735eb09dc1875298c77ea2342ffd2fef79ff81b87f22  models/en_US-ljspeech-medium.onnx
+141d612cc0a95ed7efc1ca936b845c2364967f2e9217c5dbfcf69fc4d6c65860  models/en_US-ljspeech-medium.onnx.json
+a7b7dcaf87229b32af8275cb1a719371234ea677bc0313d2289d5c50ab0ac53d  models/fr_FR-siwis-low.onnx
+9722527d748c284f6dd7639c4b4e661853d4f7d4514079571f67d6a97a652b69  models/fr_FR-siwis-low.onnx.json

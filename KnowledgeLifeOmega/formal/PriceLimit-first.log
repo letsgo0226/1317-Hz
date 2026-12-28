@@ -1,0 +1,8 @@
+../PriceLimit.lean:17:4: error: Type mismatch: After simplification, term
+  tendsto_const_nhds
+ has type
+  True
+but is expected to have type
+  Tendsto (netPrice (fun x => 1) fun x => 0) atTop (𝓝 1)
+'GKnowledgeLife.Price.price_zero_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKnowledgeLife.Price.no_universal_price_limit' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

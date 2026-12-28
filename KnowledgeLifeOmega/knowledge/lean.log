@@ -1,0 +1,9 @@
+'KnowledgeFunding.sufficient_subsidy_zero_price' depends on axioms: [propext, Quot.sound]
+'KnowledgeFunding.zero_price_iff_sufficient_subsidy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnowledgeFunding.zero_price_nonzero_cost' does not depend on any axioms
+'KnowledgeFunding.price_antitone_subsidy' depends on axioms: [propext, Quot.sound]
+'KnowledgeFunding.eventual_coverage_eventual_zero' depends on axioms: [propext, Quot.sound]
+'KnowledgeFunding.reserve_recurrence' depends on axioms: [propext, Quot.sound]
+'KnowledgeFunding.reserve_prefix_iff' depends on axioms: [propext, Quot.sound]
+'KnowledgeFunding.nonnegative_flow_sufficient' depends on axioms: [propext, Quot.sound]
+'KnowledgeFunding.zero_fund_positive_cost_shortfall' depends on axioms: [propext, Quot.sound]
