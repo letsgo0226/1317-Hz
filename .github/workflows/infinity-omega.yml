@@ -1,0 +1,27 @@
+name: Infinity Omega
+on:
+  push:
+    branches: [g-infinity-omega]
+  pull_request:
+    branches: [main]
+    paths: ['InfinityOmega/**', '.github/workflows/infinity-omega.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify original G
+        run: |
+          test "$(wc -c < 1317-Hz.sh)" -eq 1317
+          echo "94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a  1317-Hz.sh" | sha256sum -c -
+      - name: Install Lean and verify
+        working-directory: InfinityOmega
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake update
+          lake exe cache get
+          lake env lean InfinityOmega.lean

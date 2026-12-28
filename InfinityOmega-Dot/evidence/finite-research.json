@@ -1,0 +1,161 @@
+{
+  "bounded_quine": {
+    "status": "COMPUTATIONALLY_TESTED",
+    "result": {
+      "hashes": [
+        "94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a",
+        "94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a",
+        "94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a",
+        "94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a",
+        "94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a",
+        "94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a",
+        "94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a",
+        "94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a"
+      ],
+      "runtime_bound": 8,
+      "note": "same immutable G content repeatedly executed; no infinity or independent machine power"
+    },
+    "reason": null,
+    "calls_this_run": 8,
+    "total_calls": 8,
+    "elapsed_s": 0.20331884099999797,
+    "parent_cpu_s": 0.005886729,
+    "child_cpu_s": 0.199176,
+    "new_cash_spend_observed": 0,
+    "all_in_resource_cost": "UNKNOWN; electricity, labor, depreciation unmeasured"
+  },
+  "separate_states": [
+    {
+      "status": "COMPUTATIONALLY_TESTED",
+      "result": {
+        "state": [
+          0,
+          0,
+          [
+            [
+              0,
+              1
+            ]
+          ],
+          true
+        ],
+        "decision": "HALTED",
+        "note": "budget exhaustion is not undecidability/nontermination proof"
+      },
+      "reason": null,
+      "calls_this_run": 1,
+      "total_calls": 9,
+      "elapsed_s": 0.022709312999978692,
+      "parent_cpu_s": 0.0012655360000000046,
+      "child_cpu_s": 0.02161899999999998,
+      "new_cash_spend_observed": 0,
+      "all_in_resource_cost": "UNKNOWN; electricity, labor, depreciation unmeasured"
+    },
+    {
+      "status": "COMPUTATIONALLY_TESTED",
+      "result": {
+        "state": [
+          0,
+          0,
+          [
+            [
+              0,
+              2
+            ]
+          ],
+          true
+        ],
+        "decision": "HALTED",
+        "note": "budget exhaustion is not undecidability/nontermination proof"
+      },
+      "reason": null,
+      "calls_this_run": 1,
+      "total_calls": 10,
+      "elapsed_s": 0.034235105000021804,
+      "parent_cpu_s": 0.000649443999999999,
+      "child_cpu_s": 0.03375300000000002,
+      "new_cash_spend_observed": 0,
+      "all_in_resource_cost": "UNKNOWN; electricity, labor, depreciation unmeasured"
+    }
+  ],
+  "unsupported": {
+    "status": "UNKNOWN",
+    "detail": "unsupported task; no certified universal solution"
+  },
+  "sample_production": {
+    "status": "COMPUTATIONALLY_TESTED",
+    "result": {
+      "input_bytes": 54,
+      "output_bytes": 52,
+      "input_sha256": "62ef6d76be79b83cb5d8cbd5fe050c190bd3dac2e8d878aa19165e70a46b7efd",
+      "recovered_sha256": "62ef6d76be79b83cb5d8cbd5fe050c190bd3dac2e8d878aa19165e70a46b7efd",
+      "csv": "\"id\",\"title\",\"body\"\r\n\"1\",\"示例\",\"a,b\n中文🙂\"\r\n",
+      "envelope": "0x15b7b22626f6479223a22612c625c6ee4b8ade69687f09f9982222c226964223a2231222c227469746c65223a22e7a4bae4be8b227d5d",
+      "quality": "exact structured supported text roundtrip",
+      "market_demand": "UNKNOWN",
+      "financial_settlement": "NONE",
+      "net_profit": "UNKNOWN"
+    },
+    "reason": null,
+    "calls_this_run": 1,
+    "total_calls": 11,
+    "elapsed_s": 0.0295164079999779,
+    "parent_cpu_s": 0.01054231,
+    "child_cpu_s": 0.019202999999999963,
+    "new_cash_spend_observed": 0,
+    "all_in_resource_cost": "UNKNOWN; electricity, labor, depreciation unmeasured"
+  },
+  "regularization": {
+    "x": 3,
+    "R1": "1/4",
+    "R2": "1/10",
+    "H_source_bits": 1.0,
+    "H_R1_bits": -0.0,
+    "H_R2_bits": -0.0,
+    "sign_recovers": true
+  },
+  "finite_growth": {
+    "samples": [
+      {
+        "n": -64,
+        "C": "1/18446744073709551616",
+        "q": 0.022045165468621966
+      },
+      {
+        "n": -16,
+        "C": "1/65536",
+        "q": 0.08271055805923422
+      },
+      {
+        "n": -1,
+        "C": "1/2",
+        "q": 0.5906161091496412
+      },
+      {
+        "n": 0,
+        "C": "1",
+        "q": 1.0
+      },
+      {
+        "n": 1,
+        "C": "2",
+        "q": 0.5906161091496412
+      },
+      {
+        "n": 16,
+        "C": "65536",
+        "q": 0.08271055805923422
+      },
+      {
+        "n": 64,
+        "C": "18446744073709551616",
+        "q": 0.022045165468621966
+      }
+    ],
+    "theoretical_limit": "q ->0 only at |n|→∞; no finite n reaches 0"
+  },
+  "claims": "FINITE_SYNTHETIC_ONLY; no proof of universal solver, actual infinity, physical or financial realization",
+  "stop": {
+    "status": "STOPPED"
+  }
+}

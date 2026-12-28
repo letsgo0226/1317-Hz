@@ -1,0 +1,75 @@
+name: Infinity Omega Dot bounded integrated verification
+on:
+  push:
+    branches: [g-infinity-omega]
+    paths: ['InfinityOmega-Dot/**','.github/workflows/infinity-omega-dot.yml']
+permissions:
+  contents: read
+jobs:
+  offline-std:
+    if: ${{ github.event.repository.private == false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: '3.12.10'
+      - name: Verify original G
+        run: |
+          test "$(wc -c < 1317-Hz.sh)" = 1317
+          echo '94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a  1317-Hz.sh' | sha256sum -c -
+      - name: Install pinned Lean 4.38.0-rc2
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 2 --max-time 300 -o lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.38.0-rc2/lean-4.38.0-rc2-linux.tar.zst
+          echo 'b812fbdacc61221f732a61f451e5a67a334e271a634272d4fca2f537a2e4f84a  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.38.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Finite prototype and axiom audits
+        run: |
+          set -euo pipefail
+          cd InfinityOmega-Dot
+          python3 --version
+          lean --version
+          sh run.sh | tee "$RUNNER_TEMP/infinity-std.log"
+          grep -q '^INFINITY_STD_AUDIT_PASSED$' "$RUNNER_TEMP/infinity-std.log"
+          grep -q '^INFINITY_PYTHON_AUDIT_PASSED$' "$RUNNER_TEMP/infinity-std.log"
+  mathlib-limits:
+    if: ${{ github.event.repository.private == false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: '3.12.10'
+      - name: Install pinned Lean 4.24.0
+        run: |
+          set -euo pipefail
+          echo '94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a  1317-Hz.sh' | sha256sum -c -
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 2 --max-time 300 -o lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.tar.zst
+          echo 'b14f5e5159219dd1a1956c3b806813319f5e94ccd5bdfd56f54520609a5bb5ec  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.24.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Pinned Mathlib target dependencies
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --branch v4.24.0 https://github.com/leanprover-community/mathlib4.git "$RUNNER_TEMP/mathlib"
+          cd "$RUNNER_TEMP/mathlib"
+          test "$(git rev-parse HEAD)" = f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+          lake exe cache get Mathlib/Analysis/SpecificLimits/Basic.lean Mathlib/Analysis/SpecialFunctions/Pow/Real.lean Mathlib/Analysis/SpecialFunctions/Log/Basic.lean
+      - name: Bidirectional limits and reversible enriched observation
+        run: |
+          set -euo pipefail
+          cd InfinityOmega-Dot
+          MATHLIB_DIR="$RUNNER_TEMP/mathlib" sh mathlib/verify.sh | tee "$RUNNER_TEMP/infinity-mathlib.log"
+          python3 -B verify.py mathlib-log "$RUNNER_TEMP/infinity-mathlib.log"

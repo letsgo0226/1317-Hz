@@ -1,0 +1,23 @@
+{
+  "status": "COMPUTATIONALLY_TESTED",
+  "result": {
+    "input_bytes": 54,
+    "output_bytes": 52,
+    "input_sha256": "bf860a20dc5f9b5932718cb231a27ed6c509e7863f635772a93bd7306599b2b8",
+    "recovered_sha256": "bf860a20dc5f9b5932718cb231a27ed6c509e7863f635772a93bd7306599b2b8",
+    "csv": "\"id\",\"title\",\"body\"\r\n\"1\",\"測試\",\"a,b\n中文🙂\"\r\n",
+    "envelope": "0x15b7b22626f6479223a22612c625c6ee4b8ade69687f09f9982222c226964223a2231222c227469746c65223a22e6b8ace8a9a6227d5d",
+    "quality": "exact structured supported text roundtrip",
+    "market_demand": "UNKNOWN",
+    "financial_settlement": "NONE",
+    "net_profit": "UNKNOWN"
+  },
+  "reason": null,
+  "calls_this_run": 1,
+  "total_calls": 1,
+  "elapsed_s": 0.04987076200006868,
+  "parent_cpu_s": 0.012419262,
+  "child_cpu_s": 0.038469,
+  "new_cash_spend_observed": 0,
+  "all_in_resource_cost": "UNKNOWN; electricity, labor, depreciation unmeasured"
+}
