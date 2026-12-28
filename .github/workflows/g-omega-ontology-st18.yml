@@ -36,5 +36,5 @@ jobs:
           lean --version
           lean -DwarningAsError=true formal/ST18/FutureIncome.lean | tee "$RUNNER_TEMP/audit"
           ! grep -q 'sorryAx' "$RUNNER_TEMP/audit" || exit 1
-          test "$(grep -c "^'ST18\." "$RUNNER_TEMP/audit")" = 11
+          test "$(grep -c "^'ST18\." "$RUNNER_TEMP/audit")" = 16
           echo ST18_AUDIT_PASSED
