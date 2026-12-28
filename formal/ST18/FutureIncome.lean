@@ -112,9 +112,32 @@ theorem full_return_no_growth (b : Money) (w : Bool) (t : Nat)
   have e := h w (t+3)
   have f := h w (t+4)
   have g := h w (t+5)
+  have up : b w t < b w (t+6) :=
+    Int.lt_trans a (Int.lt_trans c (Int.lt_trans d (Int.lt_trans e (Int.lt_trans f g))))
   omega
 
+-- 轉盤前進一格，款項反向一格。整數帳本只描述過帳，不保證有足夠本金。
+abbrev Six := Int × Int × Int × Int × Int × Int
+def pay (t : Nat) (m : Int) (v : Six) : Six :=
+  let (a,b,c,d,e,f) := v
+  match wheel t with
+  | 0 => (a+m,b-m,c,d,e,f)
+  | 1 => (a,b+m,c-m,d,e,f)
+  | 2 => (a,b,c+m,d-m,e,f)
+  | 3 => (a,b,c,d+m,e-m,f)
+  | 4 => (a,b,c,d,e+m,f-m)
+  | _ => (a-m,b,c,d,e,f+m)
+
+def lap (m : Int) (v : Six) :=
+  pay 5 m (pay 4 m (pay 3 m (pay 2 m (pay 1 m (pay 0 m v)))))
+
+theorem equal_transfers (m : Int) (v : Six) : lap m v = v := by
+  rcases v with ⟨a,b,c,d,e,f⟩
+  change (a+m-m,b-m+m,c-m+m,d-m+m,e-m+m,f-m+m) = (a,b,c,d,e,f)
+  simp
+
 end ST18
+#print axioms ST18.equal_transfers
 #print axioms ST18.wheel_period
 #print axioms ST18.full_return_no_growth
 #print axioms ST18.blind
