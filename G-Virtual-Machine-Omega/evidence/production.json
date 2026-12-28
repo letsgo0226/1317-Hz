@@ -1,0 +1,20 @@
+{
+  "level": "COMPUTATIONALLY_TESTED",
+  "records": 2,
+  "input_bytes": 98,
+  "output_bytes": 75,
+  "input_sha256": "ad88ea40c8b61dbde2e365753aa84ae462884133502770bb30432632c37e50bc",
+  "output_sha256": "e4eacece528ec1aaa11358e2e5594b102078042e3f5dd3d1a27cabdb26054c76",
+  "recovered_sha256": "ad88ea40c8b61dbde2e365753aa84ae462884133502770bb30432632c37e50bc",
+  "core_sha256": "94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a",
+  "parent_cpu_seconds": 0.002603589999999989,
+  "child_cpu_seconds": 0.032663999999999985,
+  "wall_seconds": 0.03427188699998851,
+  "new_cash_spend_observed": 0,
+  "resource_cost": "UNKNOWN including power, labor and maintenance",
+  "market_demand": "NOT_TESTED",
+  "revenue": "NOT_OBSERVED",
+  "settlement": "NONE",
+  "economic_net": "UNKNOWN",
+  "quality": "exact bytes of canonical supported text fields, not OCR or general file preservation"
+}

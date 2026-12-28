@@ -1,0 +1,348 @@
+{
+  "A": {
+    "balances": {
+      "U0": 100,
+      "U1": 100,
+      "U2": 100,
+      "U3": 100,
+      "U4": 100,
+      "U5": 100
+    },
+    "description": "equal circular transfer; every slot returns",
+    "real_settlement": false,
+    "scope": "SYNTHETIC_ONLY",
+    "total": 600,
+    "transactions": 6
+  },
+  "B": {
+    "balances": {
+      "U0": 120,
+      "U1": 0,
+      "U2": 0,
+      "U3": 0,
+      "U4": 0,
+      "U5": 0
+    },
+    "description": "fixed U0 recipient, rotating payers; depletion blocks continuation",
+    "real_settlement": false,
+    "scope": "SYNTHETIC_ONLY",
+    "total": 120,
+    "transactions": 5
+  },
+  "C": {
+    "accepted": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "balances": {
+      "U0": 260,
+      "U1": 16,
+      "U2": 12,
+      "U3": 8,
+      "U4": 4,
+      "U5": 0
+    },
+    "description": "increasing sequence with finite payer reserves",
+    "real_settlement": false,
+    "rejected": [
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30
+    ],
+    "scope": "SYNTHETIC_ONLY",
+    "total": 300,
+    "transactions": 20
+  },
+  "D": {
+    "description": "finite approximations with distinct explicit reserve per prefix, not an infinite funded stream",
+    "prefixes": [
+      {
+        "balances": {
+          "U0": 1,
+          "U1": 0,
+          "U2": 1,
+          "U3": 1,
+          "U4": 1,
+          "U5": 1
+        },
+        "explicit_funded_opening_total": 5,
+        "n": 1,
+        "real_settlement": false,
+        "recipient": 1,
+        "scope": "SYNTHETIC_ONLY",
+        "total": 5,
+        "transactions": 1
+      },
+      {
+        "balances": {
+          "U0": 3,
+          "U1": 2,
+          "U2": 1,
+          "U3": 3,
+          "U4": 3,
+          "U5": 3
+        },
+        "explicit_funded_opening_total": 15,
+        "n": 2,
+        "real_settlement": false,
+        "recipient": 3,
+        "scope": "SYNTHETIC_ONLY",
+        "total": 15,
+        "transactions": 2
+      },
+      {
+        "balances": {
+          "U0": 10,
+          "U1": 9,
+          "U2": 8,
+          "U3": 7,
+          "U4": 6,
+          "U5": 10
+        },
+        "explicit_funded_opening_total": 50,
+        "n": 4,
+        "real_settlement": false,
+        "recipient": 10,
+        "scope": "SYNTHETIC_ONLY",
+        "total": 50,
+        "transactions": 4
+      },
+      {
+        "balances": {
+          "U0": 36,
+          "U1": 29,
+          "U2": 27,
+          "U3": 25,
+          "U4": 32,
+          "U5": 31
+        },
+        "explicit_funded_opening_total": 180,
+        "n": 8,
+        "real_settlement": false,
+        "recipient": 36,
+        "scope": "SYNTHETIC_ONLY",
+        "total": 180,
+        "transactions": 8
+      },
+      {
+        "balances": {
+          "U0": 136,
+          "U1": 102,
+          "U2": 115,
+          "U3": 112,
+          "U4": 109,
+          "U5": 106
+        },
+        "explicit_funded_opening_total": 680,
+        "n": 16,
+        "real_settlement": false,
+        "recipient": 136,
+        "scope": "SYNTHETIC_ONLY",
+        "total": 680,
+        "transactions": 16
+      },
+      {
+        "balances": {
+          "U0": 528,
+          "U1": 416,
+          "U2": 409,
+          "U3": 435,
+          "U4": 429,
+          "U5": 423
+        },
+        "explicit_funded_opening_total": 2640,
+        "n": 32,
+        "real_settlement": false,
+        "recipient": 528,
+        "scope": "SYNTHETIC_ONLY",
+        "total": 2640,
+        "transactions": 32
+      }
+    ],
+    "real_settlement": false,
+    "scope": "SYNTHETIC_ONLY"
+  },
+  "E": {
+    "balances": {
+      "U0": 72,
+      "U1": 0,
+      "U2": 0,
+      "U3": 0,
+      "U4": 0,
+      "U5": 0
+    },
+    "description": "periodic fixed positive shifts terminate when finite reserve exhausted",
+    "real_settlement": false,
+    "scope": "SYNTHETIC_ONLY",
+    "successful": 20,
+    "total": 72,
+    "transactions": 20
+  },
+  "F": {
+    "assumed_service_payment": 15,
+    "balances": {
+      "U0": 15,
+      "U1": 0,
+      "U2": 0,
+      "U3": 0,
+      "U4": 0,
+      "U5": 0,
+      "external_fixture_payer": 45
+    },
+    "description": "assumed production payment from explicit fixture payer, not actual revenue",
+    "real_settlement": false,
+    "scope": "SYNTHETIC_ONLY",
+    "total": 60,
+    "transactions": 1
+  },
+  "G": {
+    "balances": {
+      "U0": 0,
+      "U1": 0,
+      "U2": 0,
+      "U3": 0,
+      "U4": 0,
+      "U5": 0
+    },
+    "description": "zero initial funds and no externally funded counterparties",
+    "real_settlement": false,
+    "scope": "SYNTHETIC_ONLY",
+    "total": 0,
+    "transactions": 0
+  },
+  "H": {
+    "balances": {
+      "U0": 0,
+      "U1": 0,
+      "U2": 0,
+      "U3": 0,
+      "U4": 0,
+      "U5": 0
+    },
+    "branches": [
+      "0cc30068b3aa1f061c26783aab10ca13340356bb8b3d789f1d716429715bd6ec",
+      "ee95c0c654296b7077f0c938ab4e415a2c3628e4420a375e85f09c6a9335aa6c"
+    ],
+    "description": "two equiprobable possible future records (Shannon entropy 1 bit); no finance event",
+    "entropy_bits": 1,
+    "merged_total": 0,
+    "real_settlement": false,
+    "scope": "SYNTHETIC_ONLY",
+    "total": 0,
+    "transactions": 0
+  },
+  "I": {
+    "description": "seeded divergent future branches; reject merge, never sum assets",
+    "merge": "REJECTED_DIVERGENT",
+    "one_total": 54,
+    "other_total": 54,
+    "real_settlement": false,
+    "scope": "SYNTHETIC_ONLY",
+    "seed": 1317,
+    "sum_not_authorized": 108
+  },
+  "J": {
+    "cases": [
+      {
+        "balances": {
+          "U0": 14,
+          "U1": 0,
+          "U2": 0,
+          "U3": 0,
+          "U4": 0,
+          "U5": 0,
+          "fixture_customer": 0,
+          "fixture_supplier": 2
+        },
+        "conditional_net": 4,
+        "cost": 2,
+        "real_settlement": false,
+        "receipt": 6,
+        "scope": "SYNTHETIC_ONLY",
+        "total": 16,
+        "transactions": 2
+      },
+      {
+        "balances": {
+          "U0": 8,
+          "U1": 0,
+          "U2": 0,
+          "U3": 0,
+          "U4": 0,
+          "U5": 0,
+          "fixture_customer": 3,
+          "fixture_supplier": 5
+        },
+        "conditional_net": -2,
+        "cost": 5,
+        "real_settlement": false,
+        "receipt": 3,
+        "scope": "SYNTHETIC_ONLY",
+        "total": 16,
+        "transactions": 2
+      },
+      {
+        "balances": {
+          "U0": 10,
+          "U1": 0,
+          "U2": 0,
+          "U3": 0,
+          "U4": 0,
+          "U5": 0,
+          "fixture_customer": 2,
+          "fixture_supplier": 4
+        },
+        "conditional_net": 0,
+        "cost": 4,
+        "real_settlement": false,
+        "receipt": 4,
+        "scope": "SYNTHETIC_ONLY",
+        "total": 16,
+        "transactions": 2
+      }
+    ],
+    "description": "positive/negative/zero net and finite reserve exhaustion",
+    "exhaustion": {
+      "accepted": 15,
+      "balances": {
+        "U0": 15,
+        "U1": 0,
+        "U2": 0,
+        "U3": 0,
+        "U4": 0,
+        "U5": 0
+      },
+      "real_settlement": false,
+      "scope": "SYNTHETIC_ONLY",
+      "total": 15,
+      "transactions": 15
+    },
+    "real_settlement": false,
+    "scope": "SYNTHETIC_ONLY"
+  }
+}

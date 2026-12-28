@@ -1,0 +1,94 @@
+name: G-Virtual-Machine-Omega offline verification
+on:
+  push:
+    branches: [g-virtual-machine-omega]
+    paths:
+      - 'G-Virtual-Machine-Omega/**'
+      - '.github/workflows/g-virtual-machine-omega.yml'
+permissions:
+  contents: read
+jobs:
+  python-and-std:
+    if: ${{ github.event.repository.private == false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: '3.12.10'
+      - name: Verify immutable core
+        run: |
+          test "$(wc -c < 1317-Hz.sh)" = 1317
+          echo '94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a  1317-Hz.sh' | sha256sum -c -
+      - name: Install pinned public Lean Std
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 2 --max-time 300 -o lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.38.0-rc2/lean-4.38.0-rc2-linux.tar.zst
+          echo 'b812fbdacc61221f732a61f451e5a67a334e271a634272d4fca2f537a2e4f84a  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.38.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Linux full offline acceptance
+        run: |
+          set -euo pipefail
+          cd G-Virtual-Machine-Omega
+          python3 --version; lean --version
+          python3 -B verify.py | tee "$RUNNER_TEMP/gvm.log"
+          grep -q '^GVM_STD_AUDIT_PASSED$' "$RUNNER_TEMP/gvm.log"
+          grep -q '^GVM_PYTHON_AUDIT_PASSED$' "$RUNNER_TEMP/gvm.log"
+  macos-python:
+    if: ${{ github.event.repository.private == false }}
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: '3.12.10'
+      - name: macOS full offline Python acceptance
+        run: |
+          set -euo pipefail
+          cd G-Virtual-Machine-Omega
+          python3 --version; uname -sm
+          python3 -B verify.py --python-only | tee "$RUNNER_TEMP/gvm-mac.log"
+          grep -q '^GVM_PYTHON_AUDIT_PASSED$' "$RUNNER_TEMP/gvm-mac.log"
+  mathlib-analysis:
+    if: ${{ github.event.repository.private == false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: '3.12.10'
+      - name: Install pinned Lean 4.24.0
+        run: |
+          set -euo pipefail
+          echo '94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a  1317-Hz.sh' | sha256sum -c -
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 2 --max-time 300 -o lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.tar.zst
+          echo 'b14f5e5159219dd1a1956c3b806813319f5e94ccd5bdfd56f54520609a5bb5ec  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.24.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Pinned Mathlib with manifest dependencies
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --branch v4.24.0 https://github.com/leanprover-community/mathlib4.git "$RUNNER_TEMP/mathlib"
+          cd "$RUNNER_TEMP/mathlib"
+          test "$(git rev-parse HEAD)" = f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+          lake exe cache get Mathlib.Analysis.SpecialFunctions.Log.Basic Mathlib.Tactic
+      - name: Actual Mathlib proofs and dependency audit
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/mathlib"
+          lake env lean -DwarningAsError=true "$GITHUB_WORKSPACE/G-Virtual-Machine-Omega/formal/MathlibBridge.lean" | tee "$RUNNER_TEMP/mathlib.log"
+          python3 -B "$GITHUB_WORKSPACE/G-Virtual-Machine-Omega/verify.py" mathlib-log "$RUNNER_TEMP/mathlib.log"

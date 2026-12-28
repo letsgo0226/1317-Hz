@@ -1,0 +1,13 @@
+{
+  "account_id": "DEMO",
+  "as_of_time": "2026-01-02T00:00:00Z",
+  "balances": [
+    {
+      "currency": "USD",
+      "available_balance": {
+        "currency_code": "USD",
+        "value": "2.90"
+      }
+    }
+  ]
+}
