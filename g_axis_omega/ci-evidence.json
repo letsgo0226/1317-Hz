@@ -1,0 +1,114 @@
+{
+  "version": "1.0.0",
+  "verified_release": "b599ba23b2b45861361e9063c58d913c29057141",
+  "date_taipei": "2026-12-31",
+  "CI": {
+    "run_id": 52901789485,
+    "ubuntu_job": 163778067467,
+    "alpine_job": 163778067040,
+    "conclusion": "both success",
+    "python_tests_each": 14,
+    "lean_named_theorems": 23,
+    "requested": 11,
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "sorryAx": false,
+    "physical_ish": false
+  },
+  "actual_public_CI": {
+    "verified_canonical_upgrade": "PASS",
+    "startup": "ONLINE_READY",
+    "restart": "ONLINE_READY",
+    "axis": "W",
+    "probe": "example.org"
+  },
+  "inherited_online_actual_results": {
+    "run_id": 52901224141,
+    "code": "aabcba99b63ce89a0e8d065ec7a8090ab1545dab",
+    "canonical_startup_restart": "PASS",
+    "SEP": "PASS",
+    "GitHub_JSON": "PASS",
+    "four_ordinary_queries": "PASS",
+    "Wiki": "PASS",
+    "general_web": "FAIL_GENERAL_PROVIDER; Wikipedia fallback PASS"
+  },
+  "actual_local_root": {
+    "previous_v2_to_axis": "PASS, recognized same canonical launcher; actual runtime path axis_runtime.py",
+    "fresh_remote_legacy_install": "PASS; old DB SHA unchanged; actual canonical launch",
+    "axis_S_tensor_quine": "PASS",
+    "axis_L_native_check": "PASS",
+    "axis_M": "READY",
+    "axis_T_checkpoint_resume": "PASS",
+    "axis_W": "ONLINE_UNAVAILABLE DNS failure in restricted cloud (actual)",
+    "axis_N": "retrieval-only",
+    "legacy_lookup": "PASS"
+  },
+  "coordinate": {
+    "bits": 10536,
+    "shapes": [
+      [
+        10536
+      ],
+      [
+        24,
+        439
+      ],
+      [
+        8,
+        3,
+        439
+      ],
+      [
+        2,
+        2,
+        2,
+        3,
+        439
+      ]
+    ],
+    "coordinates": 42144,
+    "transfers": 168576,
+    "scope": "row-major bit reindexing; no information creation or intrinsic semantic association"
+  },
+  "typed_cross_axis": {
+    "candidate_count": 9,
+    "scope": "retagged finite descriptor data with authorization gate; not full semantic computation/external I/O"
+  },
+  "sizes": {
+    "installer_bytes": 1280,
+    "installer_sha256": "045100e332e2e2ddeb48ff9c9be420ae2f7e02cafa6d0d201ead57f56a87fed2",
+    "one_liner_bytes_excluding_lf": 384,
+    "installed_release_regular_bytes": 71074,
+    "immutable_core_bytes": 1317,
+    "prior_capsule_bytes": 1698,
+    "full_system_2KiB": "UNPROVEN"
+  },
+  "A01": "PASS",
+  "A02": "PASS",
+  "A03": "PASS",
+  "A04": "PASS_TYPED",
+  "A05": "PASS_ACTUAL_BOUNDED_STATUS",
+  "A06": "PASS_TYPED_CANDIDATE_ONLY",
+  "A07": "PASS",
+  "A08": "PASS",
+  "A09": "PASS",
+  "A10": "PASS_CI_ACTUAL",
+  "A11": "FAIL_GENERAL_PROVIDER_INHERITED_WIKI_FALLBACK",
+  "A12": "PASS_INHERITED_V2",
+  "A13": "PASS_INHERITED_MULTI_AND_V2",
+  "A14": "PASS_INHERITED_V2",
+  "A15": "PASS_LOCAL_RUNTIME",
+  "A16": "PASS_LOCAL_REMOTE_FIXTURE_AND_CI",
+  "A17": "PASS_ACTUAL_CI",
+  "A18": "PASS_BOUNDED_GATE",
+  "A19": "PASS_ACTUAL_DNS_FAILURE_LOCAL",
+  "A20": "PASS_LOCAL_TESTS",
+  "A21": "PASS",
+  "A22": "UNVERIFIED_PHYSICAL_ISH",
+  "AFCC": "UNPROVEN",
+  "GASC": "UNPROVEN",
+  "GMBC": "UNPROVEN",
+  "main_unchanged": "253a98ef5abb7a19984da96403da1b05eff7261b"
+}
