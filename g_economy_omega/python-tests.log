@@ -1,0 +1,10 @@
+test_accounting_bounded (test_economy.Tests.test_accounting_bounded) ... ok
+test_exact (test_economy.Tests.test_exact) ... ok
+test_malformed (test_economy.Tests.test_malformed) ... ok
+test_pareto (test_economy.Tests.test_pareto) ... ok
+test_zero_and_negative (test_economy.Tests.test_zero_and_negative) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.083s
+
+OK
