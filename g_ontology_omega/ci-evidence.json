@@ -1,0 +1,128 @@
+{
+  "version": "1.0.0",
+  "date_taipei": "2026-12-31",
+  "verified_release": "7ed48ca34728bbdde77afab2128593683bf433e2",
+  "new_code_files_remote_exact": 50,
+  "CI": {
+    "run_id": 52902252018,
+    "ubuntu_job": 163779567063,
+    "alpine_i386_job": 163779566725,
+    "both": "success",
+    "python_tests_each": 26,
+    "lean_named_theorems": 30,
+    "new_ontology_audits": 7,
+    "prior_axis_audits_replayed": 23,
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "sorryAx": false,
+    "actual_canonical_upgrade": "PASS",
+    "startup": "ONLINE_READY",
+    "restart": "ONLINE_READY",
+    "actual_probe": "example.org HTTPS",
+    "physical_iSH": false
+  },
+  "actual_root_remote_install": {
+    "status": "PASS",
+    "source": "fixed published commit using tested one-liner; exact historical G launcher fixture (offline)",
+    "recognized_legacy": true,
+    "canonical_status": "launcher equals runtime release; ontology_runtime.py",
+    "old_DB_SHA256_unchanged": true,
+    "native_verify": "PASS; exact source reconstruction; four tensor shapes; twelve native identity examples; representative finite conjugacy",
+    "axis_and_checkpoint": "PASS; /axis W; checkpoint and resume; read-only legacy fixture returned",
+    "actual_cloud_direct_probe": "ONLINE_UNAVAILABLE DNS resolution failed (correct report)"
+  },
+  "actual_root_local_axis_upgrade": "PASS previous actual AXIS candidate to new ontology candidate",
+  "coordinate": {
+    "shapes": [
+      [
+        10536
+      ],
+      [
+        24,
+        439
+      ],
+      [
+        8,
+        3,
+        439
+      ],
+      [
+        2,
+        2,
+        2,
+        3,
+        439
+      ]
+    ],
+    "composition_checks": 674304,
+    "finite_conjugacy_state_transitions": 288,
+    "native_bounded_identity_examples": 12,
+    "scope": "finite transported identity scan, input map, rank, termination; not all computations or metaphysical existence"
+  },
+  "prior_online_actual_evidence": {
+    "run_id": 52901224141,
+    "canonical_startup_restart": "PASS",
+    "SEP": "PASS",
+    "GitHub_JSON": "PASS",
+    "ordinary_public_questions_zh_en_de_ja": "PASS",
+    "spanish": "PASS",
+    "general_web_search": "FAIL direct provider unavailable, Wikipedia fallback PASS"
+  },
+  "prior_axis_actual_evidence": {
+    "run_id": 52901789485,
+    "canonical_startup_restart": "PASS"
+  },
+  "acceptance": {
+    "O01": "PASS",
+    "O02": "PASS bounded native examples",
+    "O03": "PASS",
+    "O04": "PASS",
+    "O05": "PASS finite shape bijections",
+    "O06": "PASS explicit finite transported model",
+    "O07": "PASS bounded native and prior segmented execution",
+    "O08": "PASS explicit provenance metadata; not absolute truth",
+    "O09": "PASS actual runtime axes",
+    "O10": "PASS finite candidate descriptors",
+    "O11": "PASS local/root synthetic memory",
+    "O12": "PASS bounded checkpoint",
+    "O13": "PASS current CI actual HTTPS",
+    "O14": "FAIL general provider, Wiki fallback PASS inherited",
+    "O15": "PASS predecessor actual public JSON",
+    "O16": "PASS predecessor 12 languages + Spanish",
+    "O17": "PASS predecessor four public queries",
+    "O18": "PASS actual remote legacy fixture and local axis upgrade",
+    "O19": "PASS current CI real restart",
+    "O20": "PASS finite authorization model",
+    "O21": "PASS actual restricted DNS report and inherited rate limit",
+    "O22": "PASS local fixtures",
+    "O23": "PASS sizes measured",
+    "O24": "UNVERIFIED_PHYSICAL_ISH"
+  },
+  "sizes": {
+    "immutable_core_bytes": 1317,
+    "semantic_interpreter_bytes": 1890,
+    "coordinate_transformer_bytes": 477,
+    "bootstrap_bytes": 1694,
+    "installer_bytes": 1425,
+    "installer_sha256": "04442fb5ea8a0f7d51715349c1d25ef61eac97b4b3b50e0a68506064f7475525",
+    "one_liner_bytes_excluding_LF": 388,
+    "installed_release_regular_file_bytes": 80386,
+    "actual_downloaded_file_payload_bytes": 81746,
+    "actual_downloaded_files": 30,
+    "prior_generated_program_bytes": 1112,
+    "prior_capsule_bytes": 1698,
+    "external_OS_Python_SQLite_network": "not counted in installed release, supplied separately",
+    "complete_system_2KiB": "UNPROVEN"
+  },
+  "hypotheses": {
+    "GOCC": "UNPROVEN",
+    "AFCC": "UNPROVEN",
+    "GASC": "UNPROVEN",
+    "GMBC": "UNPROVEN"
+  },
+  "device": "UNVERIFIED; no real iPhone files inspected",
+  "main": "253a98ef5abb7a19984da96403da1b05eff7261b",
+  "draft_pr": 5
+}
