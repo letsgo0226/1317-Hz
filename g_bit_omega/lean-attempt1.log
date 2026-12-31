@@ -1,0 +1,17 @@
+g_bit_omega/g_bit_omega.lean:39:17: error: unsolved goals
+case cons
+b : Byte
+bs : List Byte
+ih : (encode bs).length = 8 * bs.length
+⊢ 1 + (1 + (1 + (1 + (1 + (1 + (1 + (1 + 8 * bs.length))))))) = 8 + 8 * bs.length
+'GBit.BitByteRoundTrip' depends on axioms: [propext]
+'GBit.BitLengthCorrectness' depends on axioms: [sorryAx]
+'GBit.LeadingZeroPreservation' depends on axioms: [propext]
+'GBit.SymbolEncodingInjectivity' depends on axioms: [propext]
+'GBit.TransitionDeterminism' does not depend on any axioms
+'GBit.SegmentedExecutionEquivalence' depends on axioms: [propext, Quot.sound]
+'GBit.scan_output' depends on axioms: [propext]
+'GBit.OutputDecodingCorrectness' depends on axioms: [propext]
+'GBit.CoreImmutability' does not depend on any axioms
+'GBit.TranslationReproducibility' depends on axioms: [propext]
+'GBit.AuthorizationInvariant' depends on axioms: [propext]

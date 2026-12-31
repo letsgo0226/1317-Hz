@@ -1,0 +1,128 @@
+{
+  "metrics_scope": "One local offline run; peak Python tracemalloc bytes, excluding child processes and RSS. Null denotes unallocated shared implementation/rules size. F is local verification analogue only, not online loading test. SourceBytes counts immutable G, generated output may be a reconstructed source or launcher or existing adapter depending on strategy.",
+  "strategies": [
+    {
+      "Strategy": "A",
+      "Name": "DirectBitwiseTranslation",
+      "SourceBytes": 1317,
+      "TranslatorBytes": 460,
+      "TransitionTableBytes": 0,
+      "RuntimeAdapterBytes": 0,
+      "GeneratedProgramBytes": 1317,
+      "ExternalDownloadBytes": 0,
+      "ExternalModelBytes": 0,
+      "ExecutionTime": 0.0023025149998829875,
+      "PeakMemory": 2196,
+      "VerifiedCapabilities": "Exact original source recovery"
+    },
+    {
+      "Strategy": "B",
+      "Name": "FiniteStateTransduction",
+      "SourceBytes": 1317,
+      "TranslatorBytes": null,
+      "TransitionTableBytes": null,
+      "RuntimeAdapterBytes": 0,
+      "GeneratedProgramBytes": 1317,
+      "ExternalDownloadBytes": 0,
+      "ExternalModelBytes": 0,
+      "ExecutionTime": 0.006356288000006316,
+      "PeakMemory": 97893,
+      "VerifiedCapabilities": "Two-symbol finite identity scan"
+    },
+    {
+      "Strategy": "C",
+      "Name": "GrammarBasedGeneration",
+      "SourceBytes": 1317,
+      "TranslatorBytes": 2205,
+      "TransitionTableBytes": 0,
+      "RuntimeAdapterBytes": 0,
+      "GeneratedProgramBytes": 1112,
+      "ExternalDownloadBytes": 0,
+      "ExternalModelBytes": 0,
+      "ExecutionTime": 0.0006704390000322746,
+      "PeakMemory": 83978,
+      "VerifiedCapabilities": "Explicit external grammar/template emits valid launcher"
+    },
+    {
+      "Strategy": "D",
+      "Name": "NativeTuringMachineGeneration",
+      "SourceBytes": 1317,
+      "TranslatorBytes": 2665,
+      "TransitionTableBytes": 157920,
+      "RuntimeAdapterBytes": 7643,
+      "GeneratedProgramBytes": 1112,
+      "ExternalDownloadBytes": 0,
+      "ExternalModelBytes": 0,
+      "ExecutionTime": 0.5830310779999763,
+      "PeakMemory": 1596604,
+      "VerifiedCapabilities": "G.run emits generated launcher from blank tape using explicit per-bit rules; no discovery of program"
+    },
+    {
+      "Strategy": "E",
+      "Name": "SelfReferentialGeneration",
+      "SourceBytes": 1317,
+      "TranslatorBytes": 0,
+      "TransitionTableBytes": 0,
+      "RuntimeAdapterBytes": 0,
+      "GeneratedProgramBytes": 1317,
+      "ExternalDownloadBytes": 0,
+      "ExternalModelBytes": 0,
+      "ExecutionTime": 0.02398127499986913,
+      "PeakMemory": 56331,
+      "VerifiedCapabilities": "Actual G quine"
+    },
+    {
+      "Strategy": "F",
+      "Name": "VerifiedOnlineLoading",
+      "SourceBytes": 1317,
+      "TranslatorBytes": null,
+      "TransitionTableBytes": 0,
+      "RuntimeAdapterBytes": 0,
+      "GeneratedProgramBytes": 9107,
+      "ExternalDownloadBytes": 0,
+      "ExternalModelBytes": 0,
+      "ExecutionTime": 0.000762284000074942,
+      "PeakMemory": 25630,
+      "VerifiedCapabilities": "Offline hash verification of pinned online retrieval interface; network download not exercised"
+    },
+    {
+      "Strategy": "G",
+      "Name": "HybridGeneration",
+      "SourceBytes": 1317,
+      "TranslatorBytes": 2665,
+      "TransitionTableBytes": 157920,
+      "RuntimeAdapterBytes": 7643,
+      "GeneratedProgramBytes": 1112,
+      "ExternalDownloadBytes": 0,
+      "ExternalModelBytes": 0,
+      "ExecutionTime": 0.5958440660001543,
+      "PeakMemory": 1484724,
+      "VerifiedCapabilities": "Native blank-tape emission + explicit grammar + locally verified retrieval dependencies"
+    }
+  ],
+  "measured_candidate_local_description_bytes": 11826,
+  "native_emission_calls": 9,
+  "native_emission_serialized_rule_bytes": 157920,
+  "full_online_system_2048": "UNVERIFIED",
+  "target_bytes": 2048,
+  "GBUGC": "UNPROVEN",
+  "AFCC": "UNPROVEN",
+  "inherited_online_measurements": {
+    "source_commit": "6e2c4644680c9f750efc6b0dcacec16c4901e035",
+    "direct": {
+      "download_bytes": 32355,
+      "seconds": 27.195729,
+      "peak_child_RSS_KiB": 12160,
+      "installed_regular_bytes_before_SQLite": 28446
+    },
+    "hybrid": {
+      "download_bytes": 42643,
+      "seconds": 60.280438,
+      "peak_child_RSS_KiB": 14336,
+      "installed_regular_bytes": 38583
+    },
+    "capsule_bytes": 1698,
+    "loader_bytes": 381,
+    "one_liner_bytes_excluding_LF": 387
+  }
+}

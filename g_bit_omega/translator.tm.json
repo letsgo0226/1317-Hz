@@ -1,0 +1,1 @@
+{"initial_state":0,"initial_head":0,"alphabet":{"blank":0,"bit0":1,"bit1":2},"transitions":[[0,1,0,1,1],[0,2,0,2,1]],"semantics":"identity scan over contiguous initialized bit symbols; halt on blank"}

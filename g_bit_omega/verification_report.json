@@ -1,0 +1,59 @@
+{
+  "version": "1.0.0",
+  "base_commit": "18f1660a0265a441dc88f86d9edb1aff762c7a0f",
+  "G_bytes": 1317,
+  "G_SHA256": "94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a",
+  "G_bits": 10536,
+  "bit_order": "MSB_FIRST",
+  "native_scans": [
+    {
+      "q": 0,
+      "head": 10536,
+      "halted": true,
+      "calls": 3,
+      "window": 4096,
+      "global_sparse_cells": 10536
+    },
+    {
+      "q": 0,
+      "head": 10536,
+      "halted": true,
+      "calls": 6,
+      "window": 2048,
+      "global_sparse_cells": 10536
+    },
+    {
+      "q": 0,
+      "head": 10536,
+      "halted": true,
+      "calls": 11,
+      "window": 1024,
+      "global_sparse_cells": 10536
+    },
+    {
+      "q": 0,
+      "head": 10536,
+      "halted": true,
+      "calls": 21,
+      "window": 511,
+      "global_sparse_cells": 10536
+    }
+  ],
+  "native_blank_emission_calls": 9,
+  "generated_program_bytes": 1112,
+  "serialized_per_block_rule_bytes": 157920,
+  "python_tests_passed": 10,
+  "lean_theorems_passed": 11,
+  "lean_requested_passed": 10,
+  "lean_version": "4.19.0",
+  "lean_axioms": [
+    "propext",
+    "Quot.sound"
+  ],
+  "local_tests": "PASS",
+  "CI": "PENDING",
+  "actual_iSH": "UNVERIFIED",
+  "independent_AI": "UNPROVEN",
+  "real_finance_or_medical": "NOT_PERFORMED",
+  "native_call_budget": 256
+}

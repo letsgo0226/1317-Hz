@@ -1,0 +1,11 @@
+'GBit.BitByteRoundTrip' depends on axioms: [propext]
+'GBit.BitLengthCorrectness' depends on axioms: [propext, Quot.sound]
+'GBit.LeadingZeroPreservation' depends on axioms: [propext]
+'GBit.SymbolEncodingInjectivity' depends on axioms: [propext]
+'GBit.TransitionDeterminism' does not depend on any axioms
+'GBit.SegmentedExecutionEquivalence' depends on axioms: [propext, Quot.sound]
+'GBit.scan_output' depends on axioms: [propext]
+'GBit.OutputDecodingCorrectness' depends on axioms: [propext]
+'GBit.CoreImmutability' does not depend on any axioms
+'GBit.TranslationReproducibility' depends on axioms: [propext]
+'GBit.AuthorizationInvariant' depends on axioms: [propext]

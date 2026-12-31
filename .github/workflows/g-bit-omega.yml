@@ -1,0 +1,41 @@
+name: G-BIT-Omega verified bounded bit generation
+on:
+  push:
+    branches: [g-pure-omega]
+    paths:
+      - 'g_bit_omega/*.py'
+      - 'g_bit_omega/*.lean'
+      - 'g_bit_omega/G.bits'
+      - 'g_bit_omega/translator.tm.json'
+      - 'g_bit_omega/SHA256SUMS'
+      - 'g_bit_omega/lean-toolchain'
+      - '.github/workflows/g-bit-omega.yml'
+permissions:
+  contents: read
+jobs:
+  ubuntu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: |
+          (cd g_bit_omega && sha256sum -c SHA256SUMS)
+          python3 -B -m unittest discover -s g_bit_omega -p 'test_translator.py' -v
+          python3 -B g_bit_omega/translator.py > /tmp/generated.py
+          cmp /tmp/generated.py g_bit_omega/generated_chat.py
+      - run: |
+          set -euo pipefail
+          curl -fsSL --retry 2 https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst -o /tmp/lean.tar.zst
+          echo '6fe3ce97a58f44e2b3567d455b994eacec5bfe9ae7774f2a573444480ba813fe  /tmp/lean.tar.zst' | sha256sum -c -
+          tar --use-compress-program=unzstd -xf /tmp/lean.tar.zst -C /tmp
+          /tmp/lean-4.19.0-linux/bin/lean -DwarningAsError=true g_bit_omega/g_bit_omega.lean | tee /tmp/axioms.log
+          test "$(grep -c 'axioms' /tmp/axioms.log)" -eq 11
+          ! grep -q 'sorryAx' /tmp/axioms.log
+  alpine-32bit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: |
+          docker pull --platform linux/386 alpine@sha256:0f2d5c38dd7a4f4f733e688e3a6733cb5ab1ac6e3cb4603a5dd564e5bfb80eed
+          docker run --rm --platform linux/386 -v "$PWD:/src:ro" alpine@sha256:0f2d5c38dd7a4f4f733e688e3a6733cb5ab1ac6e3cb4603a5dd564e5bfb80eed sh -ec 'apk add --no-cache python3 ca-certificates; python3 --version; uname -m; cd /src; python3 -B -m unittest discover -s g_bit_omega -p test_translator.py -v'
