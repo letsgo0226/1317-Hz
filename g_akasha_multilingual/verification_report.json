@@ -1,0 +1,19 @@
+{
+ "version":"1.0.0","date_taipei":"2026-12-31",
+ "fixed_installer_release":"4bb6fff9476c1ee7c7a6631d8da3d506015f4442",
+ "fixed_installer_sha256":"f2ac497f8fea695c69b83d06cb1873c4bc9d5b37487d63e3db41c2bb5216a572",
+ "probe_backoff_release":"1862e98f52a4eb4e2e1c5e18e2ad7a46a2cf074f",
+ "core":{"bytes":1317,"sha256":"94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a","quine":"PASS","codec":"PASS","omega":"True"},
+ "local_tests":{"new":12,"prior":24,"result":"PASS"},
+ "CI":[{"run_id":52900112392,"ubuntu_job":163772564501,"alpine_job":163772564106,"jobs":"success","tests_each":36,"live":{"zh":"PASS","en":"PASS","de":"PASS","fr":"PASS","ja":"PASS","ko":"PASS","el":"PASS","ar":"PASS","ru":"PASS","la":"PASS","hi":"HTTP 429","he":"HTTP 429","xref_de_zh":"HTTP 429"}},
+ {"run_id":52900246121,"ubuntu_job":163773009078,"alpine_job":163773008708,"jobs":"success","tests_each":36,"backoff_seconds":60,"between_requests_seconds":3,"only_remaining_probes":true,"live":{"hi":"PASS","he":"PASS","xref_de_zh":"PASS"}}],
+ "verified_editions":["zh","en","de","fr","ja","ko","el","ar","ru","la","hi","he"],
+ "xref_verified":"de Immanuel Kant → zh https://zh.wikipedia.org/wiki/%E4%BC%8A%E6%9B%BC%E5%8A%AA%E5%B0%94%C2%B7%E5%BA%B7%E5%BE%B7 (interlanguage article link, not full translation)",
+ "fresh_online_linux_install":"PASS; existing unrelated synthetic ~/G preserved; new ~/G-multi launch, /lang de, /offline, Unicode NFC/casefold memory retrieval, /omega True and exit",
+ "private_data_migration":"No automatic migration of unknown old DB; uses the existing compatible .g-akasha/memory.sqlite3; preserves old launcher and DB. User may export or migrate unknown old DB separately.",
+ "general_web_search":"DuckDuckGo HTML attempted; prior Wikipedia fallback verified, general provider not independently confirmed.",
+ "language_identification":"Script heuristic or explicit edition; not universal language understanding.",
+ "actual_iSH":"UNVERIFIED",
+ "main_unchanged":"253a98ef5abb7a19984da96403da1b05eff7261b",
+ "docs":["https://www.mediawiki.org/wiki/API:Search","https://www.mediawiki.org/wiki/API:Langlinks","https://meta.wikimedia.org/wiki/List_of_Wikipedias"]
+}
