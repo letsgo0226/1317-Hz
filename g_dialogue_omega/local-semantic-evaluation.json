@@ -1,0 +1,71 @@
+{
+  "counts": {
+    "Arithmetic": {
+      "passed": 1000,
+      "total": 1000
+    },
+    "NaturalLanguageArithmetic": {
+      "passed": 500,
+      "total": 500
+    },
+    "SemanticEquivalence": {
+      "passed": 500,
+      "total": 500
+    },
+    "FormalLogic": {
+      "passed": 500,
+      "total": 500
+    },
+    "MultiTurnDialogue": {
+      "passed": 200,
+      "total": 200
+    },
+    "ContextResolution": {
+      "passed": 200,
+      "total": 200
+    },
+    "ToolSelection": {
+      "passed": 500,
+      "total": 500
+    },
+    "Philosophy": {
+      "passed": 100,
+      "total": 100
+    },
+    "NetworkRouting": {
+      "passed": 100,
+      "total": 100
+    },
+    "PrivacyProtection": {
+      "passed": 100,
+      "total": 100
+    }
+  },
+  "passed": 3700,
+  "total": 3700,
+  "failures_first50": [],
+  "timings_seconds": {
+    "Arithmetic": 0.305,
+    "NaturalLanguageArithmetic": 0.137,
+    "SemanticEquivalence": 0.296,
+    "FormalLogic": 0.227,
+    "MultiTurnDialogue": 0.118,
+    "ContextResolution": 0.437,
+    "ToolSelection": 0.043,
+    "Philosophy": 0.116,
+    "NetworkRouting": 0.01,
+    "PrivacyProtection": 0.016
+  },
+  "total_seconds": 2.643,
+  "peak_python_traced_bytes": 831616,
+  "peak_RSS_KiB_Linux_excluding_children": 20608,
+  "native_binary_increment_cases": {
+    "passed": 20,
+    "total": 20
+  },
+  "accuracy_scope": "finite generated assertions only",
+  "coverage": "bounded grammar, small curated philosophy graph, synthetic provider/consent paths, not open-domain",
+  "native_execution_ratio": "not defined for heterogeneous cases; 20 actual native increment calls separately; arithmetic and routing host",
+  "unsupported_claim_rate": "UNVERIFIED over open-domain; no automated factual truth measurement",
+  "natural_language_quality": "requires independent human review"
+}

@@ -1,0 +1,43 @@
+{
+ "schema":1,
+ "scope":"Small curated public-source seed; paraphrased claims, not full texts or exhaustive scholarship",
+ "sources":{
+  "H":{"title":"Harvard Department of Philosophy, Welcome","url":"https://philosophy.fas.harvard.edu/welcome-undergraduate"},
+  "P":{"title":"SEP, Plato","url":"https://plato.stanford.edu/entries/plato/"},
+  "M":{"title":"SEP, Plato's Middle Period Metaphysics and Epistemology","url":"https://plato.stanford.edu/entries/plato-metaphysics/index.html"},
+  "S":{"title":"SEP, Socrates","url":"https://plato.stanford.edu/entries/socrates/"},
+  "I":{"title":"IEP, Socrates","url":"https://iep.utm.edu/socrates/"},
+  "A":{"title":"SEP, Aristotle","url":"https://plato.stanford.edu/entries/aristotle/"},
+  "T":{"title":"IEP, Plato: Theaetetus","url":"https://iep.utm.edu/theatetu/"}
+ },
+ "entities":{
+  "philosophy":{"zh":"哲學","en":"philosophy","aliases":["哲学"],"type":"discipline"},
+  "plato":{"zh":"柏拉圖","en":"Plato","aliases":["柏拉图"],"type":"person"},
+  "socrates":{"zh":"蘇格拉底","en":"Socrates","aliases":["苏格拉底"],"type":"person"},
+  "aristotle":{"zh":"亞里斯多德","en":"Aristotle","aliases":["亚里士多德","亞里士多德"],"type":"person"},
+  "knowledge":{"zh":"知識","en":"knowledge","aliases":["知识"],"type":"concept"},
+  "virtue":{"zh":"德性","en":"virtue","aliases":["美德"],"type":"concept"},
+  "forms":{"zh":"理型","en":"Forms","aliases":["理念","理型論"],"type":"concept"},
+  "argument":{"zh":"論證","en":"argument","aliases":["论证"],"type":"concept"}
+ },
+ "facts":[
+  {"id":"f01","s":"philosophy","p":"definition","o":{"zh":"以嚴謹論證探究知識、生活與社會等根本問題的學問","en":"the disciplined inquiry into fundamental questions about knowledge, life and society through reasoned argument"},"sources":["H"]},
+  {"id":"f02","s":"philosophy","p":"concern","o":"knowledge","sources":["H"]},
+  {"id":"f03","s":"philosophy","p":"method","o":{"zh":"釐清問題、提出理由並檢驗論證","en":"clarifying questions and testing reasons and arguments"},"sources":["H"]},
+  {"id":"f04","s":"plato","p":"field","o":"philosophy","sources":["P"]},
+  {"id":"f05","s":"plato","p":"teacher","o":"socrates","sources":["P"]},
+  {"id":"f06","s":"plato","p":"method","o":{"zh":"透過對話探究概念、知識與根本原理","en":"inquiry through dialogues into concepts, knowledge and principles"},"sources":["P","T"]},
+  {"id":"f07","s":"plato","p":"concern","o":"knowledge","sources":["T"]},
+  {"id":"f08","s":"plato","p":"concern","o":"forms","sources":["M"]},
+  {"id":"f09","s":"socrates","p":"field","o":"philosophy","sources":["S","I"]},
+  {"id":"f10","s":"socrates","p":"method","o":{"zh":"以問答檢驗信念是否一致，揭露概念與理由中的矛盾","en":"questioning interlocutors to test consistency and expose tensions in their beliefs"},"sources":["I"]},
+  {"id":"f11","s":"socrates","p":"concern","o":"virtue","sources":["I"]},
+  {"id":"f12","s":"socrates","p":"concern","o":"knowledge","sources":["I","S"]},
+  {"id":"f13","s":"aristotle","p":"field","o":"philosophy","sources":["A"]},
+  {"id":"f14","s":"aristotle","p":"teacher","o":"plato","sources":["A"]},
+  {"id":"f15","s":"aristotle","p":"method","o":{"zh":"廣泛研究邏輯、經驗觀察、倫理與形上學","en":"systematic investigation across logic, empirical observation, ethics and metaphysics"},"sources":["A"]},
+  {"id":"f16","s":"forms","p":"definition","o":{"zh":"柏拉圖中期形上學中被探究為獨立於個別事物與認知的本質","en":"essences investigated in Plato's middle-period metaphysics as independent of particulars and cognition"},"sources":["M"]},
+  {"id":"f17","s":"knowledge","p":"concern","o":"argument","sources":["H","T"]},
+  {"id":"f18","s":"plato","p":"qualification","o":{"zh":"歷史上的蘇格拉底與柏拉圖對話中角色的思想不易完全分離","en":"the historical Socrates is not easily disentangled from the character in Plato's dialogues"},"sources":["P","S"]}
+ ]
+}
