@@ -1,0 +1,9 @@
+{"test": "startup_https", "status": "FAILED", "mode": "ONLINE_UNAVAILABLE", "reason": "DNS resolution failed", "provider": null, "probe_time": "2026-12-31T04:22:42.942088+00:00"}
+{"test": "SEP", "status": "NOT_RUN", "reason": "DNS resolution failed"}
+{"test": "GitHub_JSON", "status": "NOT_RUN", "reason": "DNS resolution failed"}
+{"test": "Wiki", "status": "NOT_RUN", "reason": "DNS resolution failed"}
+{"test": "general_search", "status": "NOT_RUN", "reason": "DNS resolution failed"}
+{"test": "general_english", "status": "NOT_RUN", "reason": "DNS resolution failed"}
+{"test": "general_zh", "status": "NOT_RUN", "reason": "DNS resolution failed"}
+{"test": "general_de", "status": "NOT_RUN", "reason": "DNS resolution failed"}
+{"test": "general_ja", "status": "NOT_RUN", "reason": "DNS resolution failed"}

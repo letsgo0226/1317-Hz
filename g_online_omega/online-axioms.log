@@ -1,0 +1,4 @@
+'GOnline.ready_iff_observed_probe' does not depend on any axioms
+'GOnline.offline_blocks_ready' does not depend on any axioms
+'GOnline.private_requires_confirmation' depends on axioms: [propext]
+'GOnline.failed_migration_preserves' depends on axioms: [propext]
