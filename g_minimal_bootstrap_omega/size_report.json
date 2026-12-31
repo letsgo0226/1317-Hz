@@ -1,0 +1,158 @@
+{
+  "version": "1.0.0",
+  "date_taipei": "2026-12-31",
+  "verified_release": "18f1660a0265a441dc88f86d9edb1aff762c7a0f",
+  "immutable_core": {
+    "bytes": 1317,
+    "sha256": "94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a"
+  },
+  "capsule": {
+    "previous_bytes": 1805,
+    "current_bytes": 1698,
+    "loader_bytes": 381,
+    "previous_loader_bytes": 488,
+    "bytes_saved": 107,
+    "remaining_under_2048": 350,
+    "sha256": "068b48b00f3ca55bf708051a6142ccf89d73dd2cbbb273c6f382e1026a9f2947",
+    "not_global_minimum": true,
+    "full_online_ai_included": false
+  },
+  "one_liner": {
+    "previous_bytes_excluding_lf": 469,
+    "current_bytes_excluding_lf": 387,
+    "bytes_saved": 82,
+    "installer_sha256": "5104eabf2edd2beeb9c0bc18d5578fa5e919823efdca15fc4e84d21ad43ab14f"
+  },
+  "A_native": {
+    "seed_bytes": 1317,
+    "transition_table_bytes": 251,
+    "host_benchmark_adapter_bytes": 3919,
+    "seed_plus_table_plus_measured_adapter_bytes": 5487,
+    "external_download_bytes": 0,
+    "external_model_bytes": 0,
+    "installer_bytes": 0,
+    "native_check": {
+      "seconds": [
+        0.219703,
+        0.19999,
+        0.19276
+      ],
+      "median_seconds": 0.19999,
+      "host_child_peak_rss_kib_cumulative": 14336,
+      "runs": 3
+    },
+    "capsule_check": {
+      "seconds": [
+        0.181335,
+        0.178769,
+        0.194251
+      ],
+      "median_seconds": 0.181335,
+      "host_child_peak_rss_kib_cumulative": 14336,
+      "runs": 3
+    },
+    "capabilities": [
+      "bounded native transcode",
+      "descriptor marker output",
+      "self reconstruction"
+    ],
+    "runtime_dependencies": [
+      "POSIX shell",
+      "Python3",
+      "head",
+      "wc",
+      "cmp",
+      "sha256sum",
+      "mktemp",
+      "rm"
+    ],
+    "rss_scope": "Linux RUSAGE_CHILDREN cumulative maximum (not isolated phone usage)"
+  },
+  "B_verified_online_loading": {
+    "returncode": 0,
+    "seconds": 27.19572930100003,
+    "peak_child_rss_kib": 12160,
+    "installed_regular_file_bytes": 28446,
+    "downloaded_payload_bytes": 32355,
+    "downloaded_files": 10,
+    "payload_file_lengths": [
+      4239,
+      622,
+      85,
+      9107,
+      10372,
+      107,
+      3756,
+      1975,
+      775,
+      1317
+    ],
+    "installer_bytes": 4239,
+    "seed_bytes_downloaded": 1317,
+    "external_model_bytes": 0,
+    "capabilities": [
+      "retrieval CLI",
+      "SQLite",
+      "public HTTPS",
+      "offline switch"
+    ],
+    "runtime_dependencies": [
+      "POSIX shell",
+      "Python3 standard library incl sqlite3/ssl",
+      "wget",
+      "CA certificates",
+      "network"
+    ]
+  },
+  "C_hybrid": {
+    "returncode": 0,
+    "seconds": 60.28043764799986,
+    "peak_child_rss_kib": 14336,
+    "installed_regular_file_bytes": 38583,
+    "downloaded_payload_bytes": 42643,
+    "downloaded_files": 15,
+    "payload_file_lengths": [
+      3471,
+      320,
+      3919,
+      251,
+      1698,
+      1946,
+      4239,
+      622,
+      85,
+      9107,
+      10372,
+      107,
+      3756,
+      1975,
+      775
+    ],
+    "installer_bytes": 3471,
+    "prior_akasha_installer_bytes": 4239,
+    "capsule_bytes": 1698,
+    "seed_bytes_downloaded_separately": 0,
+    "external_model_bytes": 0,
+    "capabilities": [
+      "A native capsule and transcode",
+      "B retrieval CLI and SQLite",
+      "preserves prior private data and old bootstrap checkpoint if present"
+    ],
+    "runtime_dependencies": [
+      "POSIX shell",
+      "Python3 standard library incl sqlite3/ssl",
+      "wget",
+      "CA certificates",
+      "network"
+    ]
+  },
+  "measurement_notes": [
+    "One actual fresh Linux HOME per online strategy; wall time includes downloads, checks, installation (A timed operations not equivalent to installing B/C).",
+    "Downloaded bytes are successful HTTP response body Content-Length totals, not headers, TLS, OS packages or network traffic; host already had Python/CA.",
+    "Installed bytes count ordinary files under fresh HOME once (before interactive SQLite creation); symlink targets not double-counted; no OS dependency or model weights included.",
+    "Peak child RSS not total memory or iPhone requirement; network timings vary; no claim of optimality.",
+    "Capsule excludes separately supplied transcode table and measured host adapter; complete online assistant >2048."
+  ],
+  "AFCC": "UNPROVEN",
+  "GBUGC": "UNPROVEN"
+}

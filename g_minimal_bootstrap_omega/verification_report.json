@@ -1,0 +1,14 @@
+{
+ "version":"1.0.0","date_taipei":"2026-12-31","verified_release":"18f1660a0265a441dc88f86d9edb1aff762c7a0f",
+ "core_length":1317,"core_sha256":"94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a",
+ "quine":"PASS","codec":"PASS","reconstructed_execution":"PASS",
+ "new_python_tests":10,"prior_akasha_regression":24,"native_transcode_binary_inputs_length_0_to_4":31,"native_max_tape":128,
+ "lean":{"version":"4.19.0","six_named_theorems":6,"axioms":["propext","Quot.sound"],"sorryAx":false,"scope":"abstract finite bit symbol/list model, not end-to-end interpreter refinement"},
+ "ci":{"run_id":52896723653,"ubuntu_job":163761554188,"ubuntu":"success","alpine_32bit_job":163761554677,"alpine_32bit":"success","tests_each":34},
+ "online_fresh_linux":{"B":"PASS","C":"PASS","C_cli_launch_and_memory":"PASS"},
+ "memory_preservation":"PASS (synthetic existing SQLite; existing prior bootstrap current untouched)","tampered_payload_denial":"PASS",
+ "network_safety":"24 inherited Akasha regression tests rerun in both CI environments; prior actual HTTPS web/wiki/API validation unchanged; general provider still unverified",
+ "checkpoint":"Existing full-bootstrap checkpoint remains untouched; current minimal verification report retained and rechecked on repeat installations, not a new arbitrary workflow checkpoint engine.",
+ "physical_ish":"UNVERIFIED","AFCC":"UNPROVEN","GBUGC":"UNPROVEN","independent_review":"PENDING",
+ "main":"253a98ef5abb7a19984da96403da1b05eff7261b","draft_pr":5
+}
