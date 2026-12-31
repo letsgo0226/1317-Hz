@@ -1,0 +1,35 @@
+name: G-PURE-Omega bounded verification
+on:
+  push:
+    branches: [g-pure-omega]
+    paths: ['g_pure_omega/**', '.github/workflows/g-pure-omega.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline:
+    if: github.ref == 'refs/heads/g-pure-omega'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Immutable core and artifact integrity
+        run: |
+          test "$(wc -c < 1317-Hz.sh)" -eq 1317
+          echo "94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a  1317-Hz.sh" | sha256sum -c -
+          sha256sum -c g_pure_omega/PUBLIC-SHA256SUMS
+      - name: Native gate, transition tables, segmented simulation and regressions
+        run: |
+          cd g_pure_omega
+          python3 -m unittest discover -v
+      - name: Lean 4.19.0 exact archive verification
+        run: |
+          curl -fsSL --retry 2 https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst -o /tmp/lean.tar.zst
+          echo "6fe3ce97a58f44e2b3567d455b994eacec5bfe9ae7774f2a573444480ba813fe  /tmp/lean.tar.zst" | sha256sum -c -
+          tar --use-compress-program=unzstd -xf /tmp/lean.tar.zst -C /tmp
+      - name: Compile and audit abstract Lean models
+        run: |
+          set -euo pipefail
+          /tmp/lean-4.19.0-linux/bin/lean -DwarningAsError=true g_pure_omega/g_pure_omega.lean | tee /tmp/gpure-axioms.log
+          test "$(grep -c 'axioms' /tmp/gpure-axioms.log)" -eq 28
+          ! grep -q 'sorryAx' /tmp/gpure-axioms.log
