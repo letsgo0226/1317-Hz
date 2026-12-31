@@ -1,0 +1,15 @@
+{
+  "id":"G-BOOTSTRAP-OMEGA",
+  "version":"1.0.0",
+  "branch":"g-pure-omega",
+  "baseline_commit":"429aa569c3b3a43d4e85219b62c1f46e9129e14d",
+  "core_size":1317,
+  "capsule_size":1805,
+  "capsule_target":2048,
+  "prior_akasha_commit":"18814098d96e9889893d6a67dd753a77bda8d2bb",
+  "integrates":["G_PURE_OMEGA","G_INFINITY_OMEGA","G_AKASHA_OMEGA","G_AKASHA_CHAT_OMEGA","G_AKASHA_WEB_OMEGA","G_AKASHA_ONLINE_OMEGA","G_AKASHA_CHAT_ISH_OMEGA","G_OMNI_OMEGA","G_VERIFY_OMEGA"],
+  "physical_ish":"UNVERIFIED",
+  "AFCC":"UNPROVEN",
+  "external_effects":"EXPLICIT_READ_ONLY",
+  "no_automatic_installation_or_reproduction":true
+}
