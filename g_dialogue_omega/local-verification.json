@@ -1,1 +1,27 @@
-{"version":"4.2.0","core_bytes":1317,"core_sha256":"94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a","base_files_verified":31,"original_assist_v010_sha256":"d18093fa723b2823936166ed715f9a88f1a120c21fa99c761dcb23d62a00c371","original_assist_v010_selftest":"PASS","immutable_quine_codec":"PASS","unittests":36,"independent_previous_cases":126,"v42_finite_cases":3700,"v42_native_increment_cases":20,"v42_native_boundary":{"input_bits":4095,"output_bits":4096,"upper_bound_steps":4096,"status":"PASS"},"actual_local_offline_entrypoint":"PASS arithmetic six-turn and nine-turn philosophy examples","local_installer":"PASS synthetic legacy preserved, local SQLite backups, version rollback, unrelated launcher protection","real_cloud_network":"DNS FAILED; general network UNVERIFIED locally","actual_iSH_v42":"UNVERIFIED","self_hosting":"UNVERIFIED","llm":"NONE","external_actions":"NONE","scope":"bounded controlled test fixtures, not broad intelligence"}
+{
+  "version": "4.2.0",
+  "core_bytes": 1317,
+  "core_sha256": "94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a",
+  "base_files_verified": 31,
+  "original_assist_v010_sha256": "d18093fa723b2823936166ed715f9a88f1a120c21fa99c761dcb23d62a00c371",
+  "original_assist_v010_selftest": "PASS",
+  "immutable_quine_codec": "PASS",
+  "unittests": 38,
+  "independent_previous_cases": 126,
+  "v42_finite_cases": 3700,
+  "v42_native_increment_cases": 20,
+  "v42_native_boundary": {
+    "input_bits": 4095,
+    "output_bits": 4096,
+    "upper_bound_steps": 4096,
+    "status": "PASS"
+  },
+  "actual_local_offline_entrypoint": "PASS standalone automated six-turn arithmetic and nine-turn philosophy sequences",
+  "local_installer": "PASS synthetic legacy preserved, local SQLite backups, version rollback, unrelated launcher protection",
+  "real_cloud_network": "DNS FAILED; general network UNVERIFIED locally",
+  "actual_iSH_v42": "UNVERIFIED",
+  "self_hosting": "UNVERIFIED",
+  "llm": "NONE",
+  "external_actions": "NONE",
+  "scope": "bounded controlled test fixtures, not broad intelligence"
+}
