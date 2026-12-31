@@ -1,0 +1,2 @@
+# Standard library only: Python 3, sqlite3, ssl, html.parser.
+# Alpine packages: python3, ca-certificates.

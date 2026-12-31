@@ -1,0 +1,19 @@
+{
+  "id":"G-AKASHA-ONLINE-OMEGA",
+  "version":"1.0.0",
+  "branch":"g-pure-omega",
+  "baseline":"429aa569c3b3a43d4e85219b62c1f46e9129e14d",
+  "core_sha256":"94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a",
+  "integration":{
+    "G_PURE_OMEGA":"existing native G interface preserved",
+    "G_AKASHA_OMEGA":"bounded persistent memory prototype",
+    "G_AKASHA_CHAT_OMEGA":"source-attributed retrieval CLI",
+    "G_AKASHA_WEB_OMEGA":"bounded public HTTPS read-only retrieval",
+    "G_AKASHA_CHAT_ISH_OMEGA":"Alpine-compatible launcher and pinned installer; physical iSH pending"
+  },
+  "AFCC":"UNPROVEN",
+  "physical_ish":"UNVERIFIED",
+  "external_language_model":"optional explicit in-process adapter; no provider configured",
+  "external_action":"READ_ONLY",
+  "private_data":"LOCAL_ONLY"
+}
