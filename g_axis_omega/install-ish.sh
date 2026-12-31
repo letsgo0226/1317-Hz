@@ -1,0 +1,21 @@
+#!/bin/sh
+set -eu
+umask 077
+manifest=c7653ef1c86a797f07c813a1ea6956a28aa7c15f091d33e89b2dde0ad8c26675
+c="${1:-}"
+case "$c" in *[!0-9a-f]*|'') exit 2;; esac
+[ "${#c}" -eq 40 ] || exit 2
+if ! python3 -c 'import sqlite3,ssl' >/dev/null 2>&1; then apk add --no-cache python3 ca-certificates; fi
+python3 -c 'import ssl,sqlite3; assert ssl.create_default_context().get_ca_certs()'
+t=$(mktemp -d)
+trap 'rm -rf "$t"' EXIT
+url="https://raw.githubusercontent.com/letsgo0226/1317-Hz/$c/g_axis_omega"
+if [ "${2:-}" = --local ]; then [ "$#" -eq 3 ]; src="$3"; cp "$src/SHA256SUMS" "$t/SHA256SUMS"
+else [ "$#" -eq 1 ]; wget -T 30 -O "$t/SHA256SUMS" "$url/SHA256SUMS"; fi
+echo "$manifest  $t/SHA256SUMS"|sha256sum -c -
+for f in G 1317-Hz.sh G-chat.py G-web.py locale_tools.py multilingual_web.py multilingual.py online.py migrate.py update-ish.sh uninstall-ish.sh axis_runtime.py dialogue_engine.py tensor_codec.py coordinate_system.py axis_registry.py cross_axis_operators.py bootstrap.tm.json bootstrap.py network_interface.py memory_interface.py safety_gate.py; do
+ if [ "${2:-}" = --local ]; then cp "$src/$f" "$t/$f"; else wget -T 30 -O "$t/$f" "$url/$f"; fi
+done
+(cd "$t";sha256sum -c SHA256SUMS)
+python3 -I "$t/axis_runtime.py" --selftest
+python3 -I "$t/migrate.py" "$t" "$c" "$manifest"

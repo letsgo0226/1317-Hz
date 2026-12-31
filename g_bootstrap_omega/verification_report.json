@@ -1,0 +1,17 @@
+{
+  "version":"1.0.0",
+  "date_taipei":"2026-12-31",
+  "verified_release":"5186b4d7a4adfbf148a4a35386e630b17dace092",
+  "baseline_commit":"429aa569c3b3a43d4e85219b62c1f46e9129e14d",
+  "core":{"bytes":1317,"sha256":"94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a","quine":true,"self_decode_roundtrip":true,"reconstructed_execution":true},
+  "capsule":{"bytes":1805,"target":2048,"remaining_bytes":243,"sha256":"c3b153a42cf1a5923e80d3f8cf7134d66960ea23a9c2d66fbdc3c6f8403a5894","contains_immutable_core_bytes":1317,"loader_bytes":488,"needs_host_runtime":true,"contains_external_corpus_or_model":false,"optimal_size_proved":false},
+  "installer":{"sha256":"cae2ae7db304f5592437e5fae1dedd25cfb203e41d3161553376415e27cec8a9","payload_manifest_sha256":"23b4f424a326074da11fd0c8082c74bbc2b8da5510ab01e0ea1a9a5d8151c7db","online_fresh_linux_home":"PASS","existing_akasha_local_fixture":"PASS","memory_preservation":"PASS","tampered_payload_denied":"PASS","prior_akasha_release":"18814098d96e9889893d6a67dd753a77bda8d2bb","physical_iphone_ish":"UNVERIFIED"},
+  "tests":{"local_python":16,"native_descriptor_prefixes":8,"native_gate_flag_budget_cases":80,"revoked_flag_cases":16,"byte_codec_cases":513,"bounded_stages":7,"local_lean":8,"initial_lean_failure":"BootstrapInvariant projection simplification fixed; failed pre-fix run retained in local verification history, no accepted sorryAx"},
+  "lean":{"version":"4.19.0","named_theorems":8,"axioms":["propext","Quot.sound"],"sorryAx":false,"scope":"abstract list codec, finite state and typed checkpoint; native G/Python/OS correspondence separately tested only"},
+  "ci":{"run_id":52895828793,"ubuntu_job":163758642545,"ubuntu":"success","alpine_32bit_job":163758642874,"alpine_32bit":"success","alpine_image_digest":"sha256:0f2d5c38dd7a4f4f733e688e3a6733cb5ab1ac6e3cb4603a5dd564e5bfb80eed","tests_each":16,"physical_ish":false},
+  "branch":{"new_code_files":12,"byte_exact_remote_readback":12,"unchanged_main":"253a98ef5abb7a19984da96403da1b05eff7261b","draft_pr":5},
+  "prior_network":{"run_id":52894895921,"public_https_web_wiki_api":"PASS","search":"Wikipedia fallback only confirmed","general_web_provider":"UNVERIFIED","default":"online with explicit read-only query consent","llm_provider_configured":false},
+  "AFCC":"UNPROVEN",
+  "independent_review":"PENDING",
+  "limitations":["Finite verification, not autonomous self-expansion.","Native descriptor markers do not generate semantic dialogue or external network effects.","External OS, Python, SQLite, network and model dependencies not included in 1805 bytes.","No verified infinite information or universal compression.","Alpine i386 compatibility is not real iOS iSH testing."]
+}

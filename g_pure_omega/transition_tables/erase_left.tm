@@ -1,0 +1,1 @@
+{"accept":[1],"alphabet":["□","0","1"],"reject":[],"schema":"g-pure-tm-v1","start":0,"transitions":[[0,"0",0,"□","L"],[0,"1",0,"□","L"],[0,"□",1,"□","S"]]}

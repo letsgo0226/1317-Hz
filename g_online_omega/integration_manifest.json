@@ -1,0 +1,28 @@
+{
+ "common_origin":{"path":"1317-Hz.sh","baseline":"429aa569c3b3a43d4e85219b62c1f46e9129e14d","bytes":1317,"sha256":"94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a"},
+ "research_branch":"g-pure-omega","draft_pr":5,
+ "components":[
+ {"name":"G_PURE_OMEGA","commit":"065fa67228916f315ad95024983dcd74c4221be3","integration":"immutable native G and prior finite reference models; not universal semantics"},
+ {"name":"G_INFINITY_OMEGA","branch":"g-infinity-omega","commit":"3b630bc65c9febd7e79ee72a98c310ad7816c088","integration":"research reference only, no infinity claim"},
+ {"name":"G_AKASHA_OMEGA / CHAT / WEB / ONLINE / iSH","commit":"18814098d96e9889893d6a67dd753a77bda8d2bb","integration":"byte-exact pinned retrieval and network components, legacy data preserved"},
+ {"name":"G_BOOTSTRAP_OMEGA","commit":"5186b4d7a4adfbf148a4a35386e630b17dace092","integration":"prior self-reconstruction and abstract proofs, replayed audit"},
+ {"name":"G_MINIMAL_BOOTSTRAP_OMEGA","commit":"18f1660a0265a441dc88f86d9edb1aff762c7a0f","integration":"measurement boundary, prior 1698-byte capsule"},
+ {"name":"G_BIT_OMEGA","commit":"098769358f00d07f0bccdd65d13bfd5cb5553329","integration":"prior 10536-bit roundtrip, bounded native emitter and retrieval wrapper, tests and Lean replayed"},
+ {"name":"G_OMNI_OMEGA","branch":"g-omni-omega","commit":"fe0941e8caf67940d090e3486df33084888dde9e","integration":"safety policy reference only; no autonomous high-impact action"},
+ {"name":"G_VERIFY_OMEGA","integration":"local verification, pinned public CI, actual network acceptance with failures preserved"},
+ {"name":"G_AKASHA_MULTILINGUAL","commit":"4bb6fff9476c1ee7c7a6631d8da3d506015f4442","evidence_commit":"0faa5ea7f518b0f2348131b433035af35cb74788","integration":"byte-exact language modules; 12 live editions and interlanguage link tested"}
+ ],
+ "formal_target_mapping":{
+ "CodecRoundTrip":"GBootstrap.CodecRoundTrip",
+ "EncodingInjectivity":"GBootstrap.EncodingInjectivity",
+ "SelfReconstruction":"GBootstrap.SelfReconstruction",
+ "BitwiseRoundTrip":"GBit.BitByteRoundTrip",
+ "TransitionDeterminism":"GBit.TransitionDeterminism",
+ "SegmentedExecutionInvariant":"GBit.SegmentedExecutionEquivalence (specialized identity scan)",
+ "ImmutableCoreInvariant":"GBootstrap.CoreImmutability",
+ "AuthorizationInvariant":"GBit.AuthorizationInvariant and GOnline.private_requires_confirmation",
+ "CheckpointIntegrity":"GBootstrap.CheckpointIntegrity (typed checkpoint model)"
+ },
+ "proof_scope":"Named Lean model theorems; actual shell/Python/native behavior, HTTPS and migration separately tested; no full interpreter refinement or absolute safety proof.",
+ "main_unchanged":"253a98ef5abb7a19984da96403da1b05eff7261b"
+}

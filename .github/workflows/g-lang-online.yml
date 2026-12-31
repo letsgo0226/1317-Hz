@@ -1,0 +1,32 @@
+name: G-LANG-Omega canonical online verification
+on:
+  push:
+    branches: [g-pure-omega]
+    paths:
+      - 'g_lang_omega/online/**'
+      - 'g_lang_omega/install-ish.sh'
+      - 'g_lang_omega/live_lang.py'
+      - 'g_lang_omega/test_online_lang.py'
+      - '.github/workflows/g-lang-online.yml'
+permissions:
+  contents: read
+jobs:
+  ubuntu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: |
+          cd g_lang_omega
+          (cd online && sha256sum -c SHA256SUMS)
+          cmp lang_core.py online/lang_core.py
+          python3 -B -m unittest -v test_online_lang.py
+          REQUIRE_NETWORK=1 python3 -B live_lang.py
+  alpine-32bit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: |
+          docker pull --platform linux/386 alpine@sha256:0f2d5c38dd7a4f4f733e688e3a6733cb5ab1ac6e3cb4603a5dd564e5bfb80eed
+          docker run --rm --platform linux/386 -v "$PWD:/src:ro" alpine@sha256:0f2d5c38dd7a4f4f733e688e3a6733cb5ab1ac6e3cb4603a5dd564e5bfb80eed sh -ec 'apk add --no-cache python3 ca-certificates; python3 --version; uname -m; cd /src/g_lang_omega; python3 -B -m unittest -v test_online_lang.py; python3 -B live_lang.py'

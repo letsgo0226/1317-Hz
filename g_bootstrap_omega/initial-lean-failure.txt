@@ -1,0 +1,14 @@
+Initial local Lean 4.19.0 compile (before final source correction):
+g_bootstrap_omega/g_bootstrap_omega.lean:64:6: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 8
+  0 ≤ b ≤ 6
+where
+ b := ↑s.stage
+ c := ↑{ core := s.core, policy := s.policy, stage := s.stage + 1 }.stage
+'GBootstrap.BootstrapInvariant' depends on axioms: [sorryAx]
+
+This failed compile is not an accepted proof. The goal was explicitly changed to
+s.stage + 1 ≤ 7 to expose the structure projection to omega. All eight
+theorems then compiled locally and independently in CI 52895828793, with
+only propext and Quot.sound or no axioms. The original claim was unchanged.

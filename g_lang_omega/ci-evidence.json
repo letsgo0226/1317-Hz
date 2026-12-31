@@ -1,0 +1,66 @@
+{
+  "version": "1.0.0",
+  "source_commit": "f8afbd5e7ab10a45358c4e0a76b1ea0656bbb86b",
+  "verified_remote_source_files": 82,
+  "compiler_ci": {
+    "run": 52903514506,
+    "ubuntu_job": 163783713289,
+    "alpine_job": 163783712843,
+    "conclusion": "success",
+    "tests_each": 9,
+    "lean_theorems": 14
+  },
+  "online_ci": {
+    "run": 52903514445,
+    "ubuntu_job": 163783712871,
+    "alpine_job": 163783712416,
+    "conclusion": "success",
+    "tests_each": 2,
+    "actual_network": {
+      "startup": "PASS",
+      "restart": "PASS",
+      "public_api": "PASS",
+      "ordinary_question": "PASS",
+      "general_search": "FAIL; Wikipedia fallback only"
+    },
+    "migration": "PASS",
+    "rollback": "PASS",
+    "synthetic_legacy_database_preserved": true,
+    "ubuntu_log_extract": [
+      "2026-12-31T04:45:15.7612736Z Ran 2 tests in 0.154s",
+      "2026-12-31T04:45:17.1611182Z legacy migration, canonical prior upgrade, DB preserved PASS",
+      "2026-12-31T04:45:17.4620778Z {\"test\": \"startup\", \"mode\": \"ONLINE_READY\", \"reason\": \"HTTPS probe passed\", \"probe\": \"2026-12-31T04:45:17.278432+00:00\", \"version\": \"1.0.0\"}",
+      "2026-12-31T04:45:20.7244585Z {\"test\": \"restart\", \"mode\": \"ONLINE_READY\", \"reason\": \"HTTPS probe passed\", \"probe\": \"2026-12-31T04:45:20.581819+00:00\", \"version\": \"1.0.0\"}",
+      "2026-12-31T04:45:27.0698115Z {\"test\": \"public_api\", \"status\": \"PASS\", \"provider\": \"Public HTTPS / JSON\", \"LastRetrievalStatus\": \"2xx checked by transport; exact status not exposed\", \"mode\": \"ONLINE_READY\"}",
+      "2026-12-31T04:45:33.5137257Z {\"test\": \"ordinary_question\", \"status\": \"PASS\", \"provider\": \"Wikimedia en\", \"LastRetrievalStatus\": \"2xx checked by transport; exact status not exposed\", \"mode\": \"ONLINE_READY\"}",
+      "2026-12-31T04:45:42.8386062Z {\"test\": \"general_search\", \"status\": \"FAIL\", \"provider\": \"Wikipedia full-text fallback (not general web search)\", \"LastRetrievalStatus\": \"2xx checked by transport; exact status not exposed\", \"mode\": \"ONLINE_READY\"}",
+      "2026-12-31T04:45:46.3831243Z rollback and memory preservation PASS"
+    ]
+  },
+  "acceptance_overrides": {
+    "L20": "PASS; actual HTTPS in both CI environments",
+    "L21": "FAIL; general provider not verified, fallback Wikipedia",
+    "L22": "PASS; ordinary question actual Wikimedia retrieval and attributed answer, not LLM",
+    "L25": "PASS; canonical startup/restart ONLINE_READY in both CI environments",
+    "L17": "UNVERIFIED; self-hosting unavailable",
+    "L30": "UNVERIFIED; physical iPhone iSH"
+  },
+  "one_liner_bytes": 384,
+  "installer_bytes": 1471,
+  "installer_sha256": "974054595c5e776b47e536cc4ff753cd84cabf415d6e411402719a0aefafec6e",
+  "payload_manifest_sha256": "dbcfe66721257eae9f16776d6de52085d0aab262319df20cf602b64a8c3c65a2",
+  "downloaded_payload_bytes": 111868,
+  "compiler_flat_bytes": 20255,
+  "immutable_g_bytes": 1317,
+  "limits": "Bounded typed Bool/Int[-4,4], host IR orchestration, 22 actual native examples, 729 model cases, 5 native direct table comparisons. 14 abstract theorem proofs not full compiler refinement. GUTC UNPROVEN. No arbitrary code, payments or deployment.",
+  "actual_remote_install": {
+    "status": "PASS",
+    "mode": "ONLINE_UNAVAILABLE; restricted cloud DNS, not fallback",
+    "actual_canonical_launcher": "match",
+    "run_result": 3,
+    "run_native_calls": 4,
+    "prove_result": 4,
+    "verified_core": true,
+    "installed_metrics": "all 51 279843\nno_cache 33 111933\nlauncher 274"
+  }
+}

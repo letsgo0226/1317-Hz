@@ -1,0 +1,40 @@
+name: G-AKASHA Multilingual bounded retrieval
+on:
+  push:
+    branches: [g-pure-omega]
+    paths:
+      - 'g_akasha_multilingual/*.py'
+      - 'g_akasha_multilingual/G-multi'
+      - 'g_akasha_multilingual/SHA256SUMS'
+      - 'g_akasha_multilingual/install-ish.sh'
+      - '.github/workflows/g-akasha-multilingual.yml'
+permissions:
+  contents: read
+jobs:
+  ubuntu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Immutable original
+        run: |
+          test "$(wc -c < 1317-Hz.sh)" -eq 1317
+          echo '94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a  1317-Hz.sh' | sha256sum -c -
+      - name: Unicode, offline safety, integration and prior regression
+        run: |
+          python3 -B g_akasha_multilingual/test_multilingual.py
+          python3 -B g_akasha_online/test_online.py
+      - name: Explicit public language probes (availability separately recorded)
+        run: |
+          # Prior run received 429 after ten public queries. Back off; retry only unverified probes.
+          sleep 60
+          python3 -B g_akasha_multilingual/live_probe.py --remaining
+  alpine-32bit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Pinned Alpine 3.14 i386 compatibility
+        run: |
+          docker pull --platform linux/386 alpine@sha256:0f2d5c38dd7a4f4f733e688e3a6733cb5ab1ac6e3cb4603a5dd564e5bfb80eed
+          docker run --rm --platform linux/386 -v "$PWD:/src:ro" alpine@sha256:0f2d5c38dd7a4f4f733e688e3a6733cb5ab1ac6e3cb4603a5dd564e5bfb80eed sh -ec 'apk add --no-cache python3 ca-certificates; python3 --version; cd /src; python3 -B g_akasha_multilingual/test_multilingual.py; python3 -B g_akasha_online/test_online.py'

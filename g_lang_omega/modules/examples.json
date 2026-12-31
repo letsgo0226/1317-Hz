@@ -1,0 +1,1 @@
+[{"name":"Boolean","source":"return False and (4+4==0)","expected":false},{"name":"integer","source":"return 2*2","expected":4},{"name":"loop","source":"x=1\nwhile x<3:\n x=x+1\nreturn x","expected":3},{"name":"function","source":"def f(x:int)->int:\n return x+1\nreturn f(2)","expected":3},{"name":"literal selection","source":"return [False,True][1]","expected":true}]

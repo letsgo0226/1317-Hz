@@ -1,0 +1,6 @@
+'GEconomy.ImmutableCoreInvariant' does not depend on any axioms
+'GEconomy.AuthorizationInvariant' depends on axioms: [propext]
+'GEconomy.AccessPolicyInvariant' does not depend on any axioms
+'GEconomy.DataProtectionInvariant' does not depend on any axioms
+'GEconomy.AccountingIdentity' depends on axioms: [propext, Quot.sound]
+'GEconomy.BudgetConstraint' does not depend on any axioms

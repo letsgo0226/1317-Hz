@@ -1,0 +1,14 @@
+program = { function | statement }, "return", expression, newline ;
+function = "def", name, "(", [ parameter, { ",", parameter } ], ")", "->", type, ":", newline, indent, "return", expression, newline, dedent ;
+parameter = name, ":", type ;
+type = "int" | "bool" ;
+statement = name, "=", expression, newline
+          | "if", expression, ":", newline, indent, statement, { statement }, dedent,
+              [ "else", ":", newline, indent, statement, { statement }, dedent ]
+          | "while", expression, ":", newline, indent, statement, { statement }, dedent ;
+expression = Python-like precedence over the following bounded grammar:
+  literal | name | "(" expression ")" | ("not" | "-"), expression
+  | expression, ("+" | "-" | "*" | "==" | "!=" | "<" | "<=" | ">" | ">=" | "and" | "or"), expression
+  | name, "(", [ expression, { ",", expression } ], ")"
+  | ("[" expression, { ",", expression }, "]" | "(" expression, ",", { expression, "," }, expression, ")"), "[", nonnegative_integer, "]" ;
+literal = "True" | "False" | integer_0_through_4 ;

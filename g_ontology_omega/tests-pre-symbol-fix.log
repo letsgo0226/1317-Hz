@@ -1,0 +1,31 @@
+test_native (test_computational_conjugacy.TestConjugacy.test_native) ... ok
+test_selected (test_computational_conjugacy.TestConjugacy.test_selected) ... ok
+test_exhaustive_coordinates (test_coordinate_system.Coordinates.test_exhaustive_coordinates) ... ok
+test_invalid (test_coordinate_system.Coordinates.test_invalid) ... ok
+test_all (test_coordinate_transformer.TestCoordinate.test_all) ... ok
+test_bad (test_coordinate_transformer.TestCoordinate.test_bad) ... ok
+test_all_nine (test_cross_axis.CrossAxis.test_all_nine) ... ok
+test_composition (test_cross_axis.CrossAxis.test_composition) ... ok
+test_denied_and_mismatch (test_cross_axis.CrossAxis.test_denied_and_mismatch) ... ok
+test_product_injection (test_cross_axis.CrossAxis.test_product_injection) ... ok
+test_bad (test_native_semantics.TestNative.test_bad) ... ok
+test_decode (test_native_semantics.TestNative.test_decode) ... ok
+test_halt (test_native_semantics.TestNative.test_halt) ... ok
+test_mark (test_native_semantics.TestNative.test_mark) ... ok
+test_seed (test_native_semantics.TestNative.test_seed) ... ok
+test_self (test_native_semantics.TestNative.test_self) ... ok
+test_checkpoint (test_online_runtime.Runtime.test_checkpoint) ... ok
+test_legacy_install_restart (test_online_runtime.Runtime.test_legacy_install_restart) ... ok
+test_native_rebased (test_online_runtime.Runtime.test_native_rebased) ... ok
+test_unknown_launcher_refused (test_online_runtime.Runtime.test_unknown_launcher_refused) ... ok
+test_upgrade_prior_canonical (test_online_runtime.Runtime.test_upgrade_prior_canonical) ... ok
+test_levels (test_ontology.TestOntology.test_levels) ... ok
+test_local_commands (test_ontology_runtime.TestRuntime.test_local_commands) ... ok
+test_all_bytes_leading_zero (test_tensor_codec.TensorTests.test_all_bytes_leading_zero) ... ok
+test_all_shapes (test_tensor_codec.TensorTests.test_all_shapes) ... ok
+test_invalid (test_tensor_codec.TensorTests.test_invalid) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 19.574s
+
+OK

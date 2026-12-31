@@ -1,0 +1,135 @@
+{
+  "version": "1.0.0",
+  "core_bytes": 1317,
+  "bit_count": 10536,
+  "shape_count": 4,
+  "coordinates_checked": 42144,
+  "coordinate_transfers_checked": 168576,
+  "python_tests": 14,
+  "Lean_theorems": 23,
+  "Lean_requested": 11,
+  "Lean_axioms": [
+    "propext",
+    "Quot.sound"
+  ],
+  "native_window4096_calls": 3,
+  "native_head": 10536,
+  "installer_bytes": 1280,
+  "installer_sha256": "045100e332e2e2ddeb48ff9c9be420ae2f7e02cafa6d0d201ead57f56a87fed2",
+  "manifest_sha256": "c7653ef1c86a797f07c813a1ea6956a28aa7c15f091d33e89b2dde0ad8c26675",
+  "CI": "PENDING",
+  "actual_iSH": "UNVERIFIED",
+  "prior_online_ci": "52901224141",
+  "acceptance": [
+    {
+      "id": "A01",
+      "name": "VerifyImmutableCore",
+      "status": "PASS_LOCAL"
+    },
+    {
+      "id": "A02",
+      "name": "VerifySelfReconstruction",
+      "status": "PASS_LOCAL"
+    },
+    {
+      "id": "A03",
+      "name": "TensorRoundTrip",
+      "status": "PASS_LOCAL"
+    },
+    {
+      "id": "A04",
+      "name": "CoordinateEncoding",
+      "status": "PASS_LOCAL"
+    },
+    {
+      "id": "A05",
+      "name": "AxisInitialization",
+      "status": "PASS_LOCAL"
+    },
+    {
+      "id": "A06",
+      "name": "CrossAxisOperators",
+      "status": "PASS_CANDIDATE_LOCAL"
+    },
+    {
+      "id": "A07",
+      "name": "NativeTMExecution",
+      "status": "PASS_LOCAL"
+    },
+    {
+      "id": "A08",
+      "name": "MemoryPersistence",
+      "status": "PASS_SYNTHETIC_LOCAL"
+    },
+    {
+      "id": "A09",
+      "name": "CheckpointContinuation",
+      "status": "PASS_LOCAL"
+    },
+    {
+      "id": "A10",
+      "name": "ActualHTTPS",
+      "status": "FAILED_LOCAL_DNS"
+    },
+    {
+      "id": "A11",
+      "name": "GeneralWebSearch",
+      "status": "PRIOR_GENERAL_PROVIDER_FAILED"
+    },
+    {
+      "id": "A12",
+      "name": "PublicAPI",
+      "status": "PRIOR_ONLINE_PASS_NEW_AXIS_NOT_RUN"
+    },
+    {
+      "id": "A13",
+      "name": "MultilingualRetrieval",
+      "status": "PRIOR_ONLINE_PASS_NEW_AXIS_NOT_RUN"
+    },
+    {
+      "id": "A14",
+      "name": "AutomaticOnlineDialogue",
+      "status": "PRIOR_ONLINE_PASS_NEW_AXIS_NOT_RUN"
+    },
+    {
+      "id": "A15",
+      "name": "OnlineOfflineSwitch",
+      "status": "PASS_SYNTHETIC_LOCAL"
+    },
+    {
+      "id": "A16",
+      "name": "Migration",
+      "status": "PASS_SYNTHETIC_LOCAL"
+    },
+    {
+      "id": "A17",
+      "name": "Restart",
+      "status": "PASS_OFFLINE_LOCAL"
+    },
+    {
+      "id": "A18",
+      "name": "Authorization",
+      "status": "PASS_BOUNDED_LOCAL"
+    },
+    {
+      "id": "A19",
+      "name": "NetworkFailure",
+      "status": "PASS_ACTUAL_LOCAL_DNS_FAILURE"
+    },
+    {
+      "id": "A20",
+      "name": "Rollback",
+      "status": "PASS_SYNTHETIC_LOCAL"
+    },
+    {
+      "id": "A21",
+      "name": "MeasureInstallerSize",
+      "status": "PASS_LOCAL_MEASURED"
+    },
+    {
+      "id": "A22",
+      "name": "ActualiSHCompatibility",
+      "status": "UNVERIFIED"
+    }
+  ]
+}

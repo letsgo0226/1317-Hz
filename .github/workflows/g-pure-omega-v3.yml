@@ -1,0 +1,44 @@
+name: G-PURE-Omega v3 bounded medical-safety verification
+on:
+  push:
+    branches: [g-pure-omega]
+    paths: ['g_electro_omega/**', 'g_medica_omega/synthetic_models/**', 'g_governance_omega/**', '.github/workflows/g-pure-omega-v3.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline:
+    if: github.ref == 'refs/heads/g-pure-omega'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Immutable core and both manifests
+        run: |
+          test "$(wc -c < 1317-Hz.sh)" -eq 1317
+          echo "94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a  1317-Hz.sh" | sha256sum -c -
+          sha256sum -c g_pure_omega/PUBLIC-SHA256SUMS
+          sha256sum -c g_electro_omega/PUBLIC-SHA256SUMS-v3
+      - name: Native and v2 regression
+        run: |
+          cd g_pure_omega
+          python3 -m unittest discover -v
+      - name: V3 knowledge governance, inert medical optimization and synthetic gate
+        run: |
+          (cd g_governance_omega && python3 -m unittest discover -v)
+          (cd g_medica_omega/synthetic_models && python3 -m unittest discover -v)
+          (cd g_electro_omega && python3 -m unittest discover -v)
+      - name: Pinned Lean archive
+        run: |
+          curl -fsSL --retry 2 https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst -o /tmp/lean.tar.zst
+          echo "6fe3ce97a58f44e2b3567d455b994eacec5bfe9ae7774f2a573444480ba813fe  /tmp/lean.tar.zst" | sha256sum -c -
+          tar --use-compress-program=unzstd -xf /tmp/lean.tar.zst -C /tmp
+      - name: Compile and audit prior and new abstract proofs
+        run: |
+          set -euo pipefail
+          /tmp/lean-4.19.0-linux/bin/lean -DwarningAsError=true g_pure_omega/g_pure_omega.lean | tee /tmp/gpure-v2-axioms.log
+          /tmp/lean-4.19.0-linux/bin/lean -DwarningAsError=true g_electro_omega/g_electro_omega.lean | tee /tmp/gpure-v3-axioms.log
+          test "$(grep -c 'axioms' /tmp/gpure-v2-axioms.log)" -eq 28
+          test "$(grep -c 'axioms' /tmp/gpure-v3-axioms.log)" -eq 9
+          ! grep -q 'sorryAx' /tmp/gpure-v2-axioms.log
+          ! grep -q 'sorryAx' /tmp/gpure-v3-axioms.log

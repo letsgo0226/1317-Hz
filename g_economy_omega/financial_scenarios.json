@@ -1,0 +1,295 @@
+{
+  "currency": "USD cents exact rational strings",
+  "evidence": "SYNTHETIC_ONLY",
+  "actual_market_validation": "UNKNOWN",
+  "scenarios": [
+    {
+      "scenario": "conservative",
+      "free_units": 1000,
+      "paid_units": 10,
+      "cost_fixed": {
+        "computing": 700,
+        "model": 0,
+        "storage": 200,
+        "network": 100,
+        "security": 300,
+        "maintenance": 3000,
+        "legal": 1000,
+        "research": 2000
+      },
+      "cost_free_unit": {
+        "computing": 1,
+        "model": 0,
+        "storage": 0,
+        "network": 1,
+        "security": 0,
+        "maintenance": 0,
+        "legal": 0,
+        "research": 0
+      },
+      "cost_paid_unit": {
+        "computing": 4,
+        "model": 0,
+        "storage": 1,
+        "network": 1,
+        "security": 1,
+        "maintenance": 5,
+        "legal": 0,
+        "research": 0
+      },
+      "assumptions": {
+        "price": 300,
+        "fee_rate": "11/250",
+        "fixed_fee": 30,
+        "refund_rate": "1/10",
+        "reserve_rate": "1/10",
+        "withdrawal": 100
+      },
+      "result": {
+        "evidence": "SYNTHETIC_ONLY",
+        "market_validation": "UNKNOWN",
+        "gross": "3000",
+        "refunds_expected": "300",
+        "fees_assumed": "432",
+        "reserve_assumed": "300",
+        "operating_cost": "9420",
+        "withdrawal_assumed": "100",
+        "net_after_reserve": "-7552",
+        "net_per_paid_unit": "924/5",
+        "break_even_paid_units": 51,
+        "unit_cost_all": "942/101",
+        "actual_settled_revenue": null
+      },
+      "demand_sensitivity": [
+        {
+          "paid": 0,
+          "net_after_reserve": "-9400"
+        },
+        {
+          "paid": 10,
+          "net_after_reserve": "-7552"
+        },
+        {
+          "paid": 50,
+          "net_after_reserve": "-160"
+        },
+        {
+          "paid": 100,
+          "net_after_reserve": "9080"
+        },
+        {
+          "paid": 300,
+          "net_after_reserve": "46040"
+        }
+      ]
+    },
+    {
+      "scenario": "base",
+      "free_units": 1000,
+      "paid_units": 100,
+      "cost_fixed": {
+        "computing": 700,
+        "model": 0,
+        "storage": 200,
+        "network": 100,
+        "security": 300,
+        "maintenance": 3000,
+        "legal": 1000,
+        "research": 2000
+      },
+      "cost_free_unit": {
+        "computing": 1,
+        "model": 0,
+        "storage": 0,
+        "network": 1,
+        "security": 0,
+        "maintenance": 0,
+        "legal": 0,
+        "research": 0
+      },
+      "cost_paid_unit": {
+        "computing": 4,
+        "model": 0,
+        "storage": 1,
+        "network": 1,
+        "security": 1,
+        "maintenance": 5,
+        "legal": 0,
+        "research": 0
+      },
+      "assumptions": {
+        "price": 300,
+        "fee_rate": "11/250",
+        "fixed_fee": 30,
+        "refund_rate": "3/100",
+        "reserve_rate": "1/20",
+        "withdrawal": 100
+      },
+      "result": {
+        "evidence": "SYNTHETIC_ONLY",
+        "market_validation": "UNKNOWN",
+        "gross": "30000",
+        "refunds_expected": "900",
+        "fees_assumed": "4320",
+        "reserve_assumed": "1500",
+        "operating_cost": "10500",
+        "withdrawal_assumed": "100",
+        "net_after_reserve": "12680",
+        "net_per_paid_unit": "1104/5",
+        "break_even_paid_units": 43,
+        "unit_cost_all": "105/11",
+        "actual_settled_revenue": null
+      },
+      "demand_sensitivity": [
+        {
+          "paid": 0,
+          "net_after_reserve": "-9400"
+        },
+        {
+          "paid": 10,
+          "net_after_reserve": "-7192"
+        },
+        {
+          "paid": 50,
+          "net_after_reserve": "1640"
+        },
+        {
+          "paid": 100,
+          "net_after_reserve": "12680"
+        },
+        {
+          "paid": 300,
+          "net_after_reserve": "56840"
+        }
+      ]
+    },
+    {
+      "scenario": "optimistic",
+      "free_units": 2000,
+      "paid_units": 300,
+      "cost_fixed": {
+        "computing": 1200,
+        "model": 0,
+        "storage": 300,
+        "network": 200,
+        "security": 500,
+        "maintenance": 4000,
+        "legal": 1000,
+        "research": 2000
+      },
+      "cost_free_unit": {
+        "computing": 1,
+        "model": 0,
+        "storage": 0,
+        "network": 1,
+        "security": 0,
+        "maintenance": 0,
+        "legal": 0,
+        "research": 0
+      },
+      "cost_paid_unit": {
+        "computing": 4,
+        "model": 0,
+        "storage": 1,
+        "network": 1,
+        "security": 1,
+        "maintenance": 5,
+        "legal": 0,
+        "research": 0
+      },
+      "assumptions": {
+        "price": 300,
+        "fee_rate": "11/250",
+        "fixed_fee": 30,
+        "refund_rate": "1/100",
+        "reserve_rate": "1/20",
+        "withdrawal": 100
+      },
+      "result": {
+        "evidence": "SYNTHETIC_ONLY",
+        "market_validation": "UNKNOWN",
+        "gross": "90000",
+        "refunds_expected": "900",
+        "fees_assumed": "12960",
+        "reserve_assumed": "4500",
+        "operating_cost": "16800",
+        "withdrawal_assumed": "100",
+        "net_after_reserve": "54740",
+        "net_per_paid_unit": "1134/5",
+        "break_even_paid_units": 59,
+        "unit_cost_all": "168/23",
+        "actual_settled_revenue": null
+      },
+      "demand_sensitivity": [
+        {
+          "paid": 0,
+          "net_after_reserve": "-13300"
+        },
+        {
+          "paid": 10,
+          "net_after_reserve": "-11032"
+        },
+        {
+          "paid": 50,
+          "net_after_reserve": "-1960"
+        },
+        {
+          "paid": 100,
+          "net_after_reserve": "9380"
+        },
+        {
+          "paid": 300,
+          "net_after_reserve": "54740"
+        }
+      ]
+    }
+  ],
+  "nonmonetary_objectives": [
+    "access",
+    "welfare",
+    "continuity",
+    "sustainability",
+    "quality"
+  ],
+  "synthetic_ordinal_options": {
+    "local_free": [
+      3,
+      3,
+      2,
+      1,
+      2
+    ],
+    "hybrid_paid_optional": [
+      3,
+      3,
+      3,
+      2,
+      2
+    ],
+    "paid_only": [
+      0,
+      1,
+      2,
+      3,
+      3
+    ],
+    "unfunded_cloud": [
+      3,
+      2,
+      0,
+      0,
+      1
+    ]
+  },
+  "unconstrained_pareto": [
+    "hybrid_paid_optional",
+    "paid_only"
+  ],
+  "governance_rejected": [
+    "paid_only"
+  ],
+  "admissible_pareto": [
+    "hybrid_paid_optional"
+  ],
+  "caveats": "No measured demand, revenue, actual cost, conversion or taxes. No funding or transactions."
+}

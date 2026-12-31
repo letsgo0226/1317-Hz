@@ -1,0 +1,32 @@
+name: G-DIALOGUE Omega v4.2 bounded verification
+on:
+  push:
+    branches: [g-pure-omega]
+    paths:
+      - 'g_dialogue_omega/**'
+      - '.github/workflows/g-dialogue-omega-v42.yml'
+  pull_request:
+    paths:
+      - 'g_dialogue_omega/**'
+      - '.github/workflows/g-dialogue-omega-v42.yml'
+permissions:
+  contents: read
+jobs:
+  ubuntu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Immutable core and v4.2 bounded tests
+        run: |
+          test "$(wc -c < 1317-Hz.sh)" -eq 1317
+          echo '94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a  1317-Hz.sh' | sha256sum -c -
+          NETWORK_TEST=1 sh g_dialogue_omega/run-tests.sh "$PWD/g_dialogue_omega" "$PWD/g_lang_omega/online"
+  alpine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Alpine 3.14 compatibility, not iPhone iSH
+        run: |
+          docker run --rm -v "$PWD:/repo:ro" alpine:3.14 sh -c 'apk add --no-cache python3 ca-certificates && sh /repo/g_dialogue_omega/run-tests.sh /repo/g_dialogue_omega /repo/g_lang_omega/online'

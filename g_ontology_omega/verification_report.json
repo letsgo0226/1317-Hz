@@ -1,0 +1,11 @@
+{
+  "version":"1.0.0","scope":"bounded ontology model; no metaphysical theorem",
+  "python":{"local_tests":26,"result":"PASS","shape_composition_checks":674304,"selected_state_transition_checks":288,"native_identity_scan_examples":12},
+  "lean":{"version":"4.19.0","named_theorems":30,"result":"PASS","reused":23,"new":7,"axioms":["propext","Quot.sound"],"custom_axioms":false,"sorryAx":false},
+  "original":{"bytes":1317,"sha256":"94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a"},
+  "predecessor":{"axis_commit":"b599ba23b2b45861361e9063c58d913c29057141","axis_ci":"https://github.com/letsgo0226/1317-Hz/actions/runs/52901789485","axis_ci_result":"Ubuntu + Alpine i386 PASS; actual HTTPS startup/restart ONLINE_READY","online_ci":"https://github.com/letsgo0226/1317-Hz/actions/runs/52901224141","online_general_search":"FAIL fallback only"},
+  "acceptance":{
+    "O01":"PASS exact source","O02":"PASS bounded native mode examples and rejected arguments","O03":"PASS native quine/self/decode/omega","O04":"PASS four tensor shapes","O05":"PASS finite coordinate bijection/composition","O06":"PASS explicit transported finite scan model only","O07":"PASS native bounded examples and inherited segmented identity scan","O08":"PASS metadata categories, not external epistemic truth","O09":"PASS inherited six-axis host registry","O10":"PASS typed candidate retags only","O11":"PASS synthetic local memory preservation","O12":"PASS checkpoint integrity/corruption test; no authenticity or rollback proof","O13":"PREDECESSOR_PASS current live CI pending","O14":"NOT_ESTABLISHED prior general-search fallback only","O15":"PREDECESSOR_PASS bounded public JSON API, no new live call","O16":"PREDECESSOR_PASS selected language retrieval only","O17":"PREDECESSOR_PASS bounded ordinary retrieval dialogue only","O18":"PASS fresh legacy and AXIS migration fixture","O19":"PASS canonical restart offline fixture","O20":"PASS inherited bounded host gate only","O21":"PASS fail-closed offline selected fixture; predecessor DNS failure honest","O22":"PASS prior canonical rollback and unrelated launcher refusal","O23":"PASS 1317 bytes; external package separate and larger","O24":"UNKNOWN physical iSH device not tested"},
+  "hypotheses":{"GOCC":"UNPROVED","AFCC":"UNPROVED","GASC":"UNPROVED","GMBC":"UNPROVED"},
+  "live_ontology_ci":"pending publication"
+}

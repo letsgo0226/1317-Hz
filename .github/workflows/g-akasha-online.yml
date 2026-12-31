@@ -1,0 +1,35 @@
+name: G-AKASHA-ONLINE iSH-compatible research
+on:
+  push:
+    branches: [g-pure-omega]
+    paths:
+      - 'g_akasha_online/**'
+      - '.github/workflows/g-akasha-online.yml'
+permissions:
+  contents: read
+jobs:
+  ubuntu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Verify immutable G and POSIX shell syntax
+        run: |
+          wc -c 1317-Hz.sh
+          echo '94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a  1317-Hz.sh' | sha256sum -c -
+          for f in g_akasha_online/*.sh; do sh -n "$f"; done
+          python3 --version
+      - name: Local regression
+        run: python3 g_akasha_online/test_online.py
+      - name: Public HTTPS probes (availability recorded separately)
+        run: python3 g_akasha_online/live_probe.py
+  alpine:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Alpine BusyBox and Python compatibility
+        run: |
+          docker pull alpine:3.22
+          docker image inspect alpine:3.22 --format='{{json .RepoDigests}}'
+          docker run --rm -v "$PWD:/src:ro" alpine:3.22 sh -ec 'apk add --no-cache python3 ca-certificates; python3 --version; for f in /src/g_akasha_online/*.sh; do sh -n "$f"; done; python3 -B /src/g_akasha_online/test_online.py; python3 /src/g_akasha_online/live_probe.py'

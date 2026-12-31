@@ -1,0 +1,205 @@
+{
+  "version": "1.0.0",
+  "prior_ontology_release": "7ed48ca34728bbdde77afab2128593683bf433e2",
+  "prior_evidence_commit": "e37b1f9c1c7f064d503554ec919375a4e43be5de",
+  "prior_ci": "52902252018",
+  "local_python_tests": 9,
+  "actual_native_reference_programs": 22,
+  "exhaustive_finite_table_model_cases": 729,
+  "direct_actual_native_table_cases": 5,
+  "lean_theorems": 14,
+  "lean_axioms": [
+    "propext",
+    "Quot.sound"
+  ],
+  "flat_bytes": 20255,
+  "flat_sha256": "42e4f17e10c5755f18884174523816ee4d264612ba58eb4dc507e295b73bc9d6",
+  "CI": "PENDING",
+  "actual_iSH": "UNVERIFIED",
+  "acceptance": [
+    {
+      "id": "L01",
+      "name": "ImmutableCore",
+      "status": "PASS",
+      "scope": "Actual G hash/size"
+    },
+    {
+      "id": "L02",
+      "name": "NativeOperationalSemantics",
+      "status": "PASS",
+      "scope": "Independent finite generated table model; five direct G cases; Lean stack semantics separately"
+    },
+    {
+      "id": "L03",
+      "name": "SelfReconstruction",
+      "status": "PASS",
+      "scope": "Actual quine/self/decode exact bytes"
+    },
+    {
+      "id": "L04",
+      "name": "Grammar",
+      "status": "PASS",
+      "scope": "Bounded Python-like AST subset; arbitrary source rejected"
+    },
+    {
+      "id": "L05",
+      "name": "Types",
+      "status": "PASS",
+      "scope": "Static Bool/Int checks; Lean subset type soundness"
+    },
+    {
+      "id": "L06",
+      "name": "BooleanArithmetic",
+      "status": "PASS",
+      "scope": "Actual Boolean examples and short circuit"
+    },
+    {
+      "id": "L07",
+      "name": "IntegerArithmetic",
+      "status": "PASS",
+      "scope": "Checked Int[-4,4], generated table math, no unbounded integer claim"
+    },
+    {
+      "id": "L08",
+      "name": "ControlFlow",
+      "status": "PASS",
+      "scope": "Actual branching and finite while; exhaustion rejected"
+    },
+    {
+      "id": "L09",
+      "name": "Functions",
+      "status": "PASS",
+      "scope": "Pure typed nonrecursive inline functions only; recursion unsupported"
+    },
+    {
+      "id": "L10",
+      "name": "NativeExecution",
+      "status": "PASS",
+      "scope": "Actual G.run instruction segments with generated tables"
+    },
+    {
+      "id": "L11",
+      "name": "ReferenceEquivalence",
+      "status": "PASS",
+      "scope": "22 real programs match independent AST reference; 729 table model operand cases"
+    },
+    {
+      "id": "L12",
+      "name": "ResourceAccounting",
+      "status": "PASS",
+      "scope": "IR/table/segment caps and reserved upper-bound accounting; native exact executed step count not exposed."
+    },
+    {
+      "id": "L13",
+      "name": "SegmentedExecution",
+      "status": "PASS",
+      "scope": "Explicit typed register tape and host IR PC per instruction; restricted continuation"
+    },
+    {
+      "id": "L14",
+      "name": "TensorRoundTrip",
+      "status": "PASS",
+      "scope": "Inherited AXIS/ONTOLOGY 4 shapes; new Lean rank2 abstract proof"
+    },
+    {
+      "id": "L15",
+      "name": "CrossAxis",
+      "status": "PASS",
+      "scope": "Inherited AXIS nine typed candidate transformations, not universal semantics"
+    },
+    {
+      "id": "L16",
+      "name": "Capability",
+      "status": "PASS",
+      "scope": "Actual fail closed authorized/revoked/budget checks; separate UI authorization"
+    },
+    {
+      "id": "L17",
+      "name": "CompilerBootstrap",
+      "status": "UNVERIFIED",
+      "scope": "Trusted Python bootstrap and executable compiler.g specimen tested; compiler self-hosting not implemented."
+    },
+    {
+      "id": "L18",
+      "name": "ReproducibleBuild",
+      "status": "PASS",
+      "scope": "Deterministic flat source rebuild and IR/table equality"
+    },
+    {
+      "id": "L19",
+      "name": "Provenance",
+      "status": "PASS",
+      "scope": "Deterministic source hash plus IR/table provenance helper; no external factual validation"
+    },
+    {
+      "id": "L20",
+      "name": "HTTPS",
+      "status": "BLOCKED",
+      "scope": "New local cloud DNS blocked; prior ONTOLOGY actual HTTPS PASS; LANG CI pending"
+    },
+    {
+      "id": "L21",
+      "name": "GeneralSearch",
+      "status": "FAIL",
+      "scope": "Prior direct provider FAIL, attributed Wikimedia fallback only; no new provider success claimed"
+    },
+    {
+      "id": "L22",
+      "name": "Dialogue",
+      "status": "UNVERIFIED",
+      "scope": "Local compiler dialogue works; this release actual online dialogue acceptance pending CI."
+    },
+    {
+      "id": "L23",
+      "name": "Memory",
+      "status": "PASS",
+      "scope": "Root synthetic canonical persistence + inherited prior local data mode"
+    },
+    {
+      "id": "L24",
+      "name": "Migration",
+      "status": "PASS",
+      "scope": "Root synthetic canonical migration; actual phone not inspected"
+    },
+    {
+      "id": "L25",
+      "name": "Restart",
+      "status": "PASS",
+      "scope": "Root synthetic canonical restart/rollback; actual online restart pending CI"
+    },
+    {
+      "id": "L26",
+      "name": "Privacy",
+      "status": "PASS",
+      "scope": "Source effects denied; inherited bounded UI privacy controls; no universal guarantee"
+    },
+    {
+      "id": "L27",
+      "name": "Rollback",
+      "status": "PASS",
+      "scope": "Root local canonical version rollback with old DB preserved"
+    },
+    {
+      "id": "L28",
+      "name": "Lean",
+      "status": "PASS",
+      "scope": "14 actual requested Lean theorem audits; abstract model, no sorryAx"
+    },
+    {
+      "id": "L29",
+      "name": "Sizes",
+      "status": "PASS",
+      "scope": "Compiler flat bytes and measured installer/payload; not an optimality proof."
+    },
+    {
+      "id": "L30",
+      "name": "ActualiSH",
+      "status": "UNVERIFIED",
+      "scope": "Actual device inaccessible; CI Alpine i386 compatibility separate"
+    }
+  ],
+  "installer_bytes": 1471,
+  "installer_sha256": "974054595c5e776b47e536cc4ff753cd84cabf415d6e411402719a0aefafec6e",
+  "payload_bytes_excluding_manifest": 109302,
+  "root_cli_tests": 2
+}

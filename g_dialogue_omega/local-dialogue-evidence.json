@@ -1,0 +1,786 @@
+{
+  "metrics": {
+    "cases": {
+      "logic": 60,
+      "context_graph": 30,
+      "math": 20,
+      "native_parser": 16
+    },
+    "total_independent_generated_cases": 126,
+    "generated_case_correctness": "126/126 finite specified cases",
+    "seven_turn_intent_and_required_checkpoints": "PASS",
+    "relevance": "fixture assertions only; no independent human/open-domain evaluation",
+    "coherence": "sequence and reference assertions only; human linguistic grading UNVERIFIED",
+    "context_retention": "7 specified turns and 30 generated graph cases PASS",
+    "citation_accuracy": "source identifier resolution and fixture URLs PASS; semantic citation review only seed source spot-check, general accuracy UNVERIFIED",
+    "unsupported_claim_rate": "not measured over open domain; machine-check schema/provenance, not truth",
+    "latency_ms_by_dialogue_turn": [
+      5.906,
+      1.715,
+      0.84,
+      5.587,
+      536.355,
+      749.673,
+      0.821
+    ],
+    "generated_suite_seconds": 1.297,
+    "peak_traced_python_bytes": 285374,
+    "process_peak_rss_kib_linux": 15984,
+    "memory_excludes_subprocesses": true,
+    "native_execution_calls_dialogue": 20,
+    "scope": "bounded independent generated fixtures; not general ChatGPT equivalence"
+  },
+  "transcript": [
+    {
+      "question": "What is philosophy?",
+      "response": "Source-supported knowledge:\nPhilosophy may be understood as the disciplined inquiry into fundamental questions about knowledge, life and society through reasoned argument. [1]\nSources:\n[1] Harvard Department of Philosophy, Welcome — https://philosophy.fas.harvard.edu/welcome-undergraduate",
+      "IR": {
+        "intent": "definition",
+        "language": "en",
+        "entities": [
+          "philosophy"
+        ],
+        "concepts": [],
+        "context_before": {
+          "focus": null,
+          "topic": null,
+          "pair": []
+        },
+        "negate_first": false
+      },
+      "plan": {
+        "intent": "definition",
+        "facts": [
+          {
+            "id": "f01",
+            "s": "philosophy",
+            "p": "definition",
+            "o": {
+              "zh": "以嚴謹論證探究知識、生活與社會等根本問題的學問",
+              "en": "the disciplined inquiry into fundamental questions about knowledge, life and society through reasoned argument"
+            },
+            "sources": [
+              "H"
+            ]
+          }
+        ],
+        "derived": [],
+        "hypothesis": null,
+        "unknown": null,
+        "entities": [
+          "philosophy"
+        ],
+        "sources": [
+          "H"
+        ]
+      },
+      "verification": {
+        "citation_ids_valid": true,
+        "semantic_truth": "NOT_AUTOMATICALLY_VERIFIED",
+        "execution": "HOST_SYMBOLIC + NATIVE_G_WHEN_REPORTED"
+      }
+    },
+    {
+      "question": "請以柏拉圖為例。",
+      "response": "有來源的知識：\n柏拉圖從事哲學。 [1]\n柏拉圖的研究方法可概括為透過對話探究概念、知識與根本原理。 [1] [2]\n柏拉圖探討知識。 [2]\n柏拉圖探討理型。 [3]\n歷史上的蘇格拉底與柏拉圖對話中角色的思想不易完全分離。 [1] [4]\n資料來源：\n[1] SEP, Plato — https://plato.stanford.edu/entries/plato/\n[2] IEP, Plato: Theaetetus — https://iep.utm.edu/theatetu/\n[3] SEP, Plato's Middle Period Metaphysics and Epistemology — https://plato.stanford.edu/entries/plato-metaphysics/index.html\n[4] SEP, Socrates — https://plato.stanford.edu/entries/socrates/",
+      "IR": {
+        "intent": "example",
+        "language": "zh",
+        "entities": [
+          "plato"
+        ],
+        "concepts": [],
+        "context_before": {
+          "focus": "philosophy",
+          "topic": "philosophy",
+          "pair": []
+        },
+        "negate_first": false
+      },
+      "plan": {
+        "intent": "example",
+        "facts": [
+          {
+            "id": "f04",
+            "s": "plato",
+            "p": "field",
+            "o": "philosophy",
+            "sources": [
+              "P"
+            ]
+          },
+          {
+            "id": "f06",
+            "s": "plato",
+            "p": "method",
+            "o": {
+              "zh": "透過對話探究概念、知識與根本原理",
+              "en": "inquiry through dialogues into concepts, knowledge and principles"
+            },
+            "sources": [
+              "P",
+              "T"
+            ]
+          },
+          {
+            "id": "f07",
+            "s": "plato",
+            "p": "concern",
+            "o": "knowledge",
+            "sources": [
+              "T"
+            ]
+          },
+          {
+            "id": "f08",
+            "s": "plato",
+            "p": "concern",
+            "o": "forms",
+            "sources": [
+              "M"
+            ]
+          },
+          {
+            "id": "f18",
+            "s": "plato",
+            "p": "qualification",
+            "o": {
+              "zh": "歷史上的蘇格拉底與柏拉圖對話中角色的思想不易完全分離",
+              "en": "the historical Socrates is not easily disentangled from the character in Plato's dialogues"
+            },
+            "sources": [
+              "P",
+              "S"
+            ]
+          }
+        ],
+        "derived": [],
+        "hypothesis": null,
+        "unknown": null,
+        "entities": [
+          "plato"
+        ],
+        "sources": [
+          "P",
+          "T",
+          "M",
+          "S"
+        ]
+      },
+      "verification": {
+        "citation_ids_valid": true,
+        "semantic_truth": "NOT_AUTOMATICALLY_VERIFIED",
+        "execution": "HOST_SYMBOLIC + NATIVE_G_WHEN_REPORTED"
+      }
+    },
+    {
+      "question": "他的老師是誰？",
+      "response": "有來源的知識：\n柏拉圖的老師是蘇格拉底。 [1]\n資料來源：\n[1] SEP, Plato — https://plato.stanford.edu/entries/plato/",
+      "IR": {
+        "intent": "teacher",
+        "language": "zh",
+        "entities": [
+          "plato"
+        ],
+        "concepts": [],
+        "context_before": {
+          "focus": "plato",
+          "topic": "philosophy",
+          "pair": []
+        },
+        "negate_first": false
+      },
+      "plan": {
+        "intent": "teacher",
+        "facts": [
+          {
+            "id": "f05",
+            "s": "plato",
+            "p": "teacher",
+            "o": "socrates",
+            "sources": [
+              "P"
+            ]
+          }
+        ],
+        "derived": [],
+        "hypothesis": null,
+        "unknown": null,
+        "entities": [
+          "plato"
+        ],
+        "sources": [
+          "P"
+        ]
+      },
+      "verification": {
+        "citation_ids_valid": true,
+        "semantic_truth": "NOT_AUTOMATICALLY_VERIFIED",
+        "execution": "HOST_SYMBOLIC + NATIVE_G_WHEN_REPORTED"
+      }
+    },
+    {
+      "question": "兩者的思想有何差異？",
+      "response": "有來源的知識：\n柏拉圖的研究方法可概括為透過對話探究概念、知識與根本原理。 [1] [2]\n柏拉圖探討知識。 [2]\n柏拉圖探討理型。 [3]\n歷史上的蘇格拉底與柏拉圖對話中角色的思想不易完全分離。 [1] [4]\n蘇格拉底的研究方法可概括為以問答檢驗信念是否一致，揭露概念與理由中的矛盾。 [5]\n蘇格拉底探討德性。 [5]\n蘇格拉底探討知識。 [5] [4]\n由上述知識推得：共同關注知識，不表示觀點完全相同。\n柏拉圖的本索引另收錄：理型；不代表另一方未研究此題。\n蘇格拉底的本索引另收錄：德性；不代表另一方未研究此題。\n資料來源：\n[1] SEP, Plato — https://plato.stanford.edu/entries/plato/\n[2] IEP, Plato: Theaetetus — https://iep.utm.edu/theatetu/\n[3] SEP, Plato's Middle Period Metaphysics and Epistemology — https://plato.stanford.edu/entries/plato-metaphysics/index.html\n[4] SEP, Socrates — https://plato.stanford.edu/entries/socrates/\n[5] IEP, Socrates — https://iep.utm.edu/socrates/",
+      "IR": {
+        "intent": "compare",
+        "language": "zh",
+        "entities": [
+          "plato",
+          "socrates"
+        ],
+        "concepts": [],
+        "context_before": {
+          "focus": "plato",
+          "topic": "philosophy",
+          "pair": [
+            "plato",
+            "socrates"
+          ]
+        },
+        "negate_first": false
+      },
+      "plan": {
+        "intent": "compare",
+        "facts": [
+          {
+            "id": "f06",
+            "s": "plato",
+            "p": "method",
+            "o": {
+              "zh": "透過對話探究概念、知識與根本原理",
+              "en": "inquiry through dialogues into concepts, knowledge and principles"
+            },
+            "sources": [
+              "P",
+              "T"
+            ]
+          },
+          {
+            "id": "f07",
+            "s": "plato",
+            "p": "concern",
+            "o": "knowledge",
+            "sources": [
+              "T"
+            ]
+          },
+          {
+            "id": "f08",
+            "s": "plato",
+            "p": "concern",
+            "o": "forms",
+            "sources": [
+              "M"
+            ]
+          },
+          {
+            "id": "f18",
+            "s": "plato",
+            "p": "qualification",
+            "o": {
+              "zh": "歷史上的蘇格拉底與柏拉圖對話中角色的思想不易完全分離",
+              "en": "the historical Socrates is not easily disentangled from the character in Plato's dialogues"
+            },
+            "sources": [
+              "P",
+              "S"
+            ]
+          },
+          {
+            "id": "f10",
+            "s": "socrates",
+            "p": "method",
+            "o": {
+              "zh": "以問答檢驗信念是否一致，揭露概念與理由中的矛盾",
+              "en": "questioning interlocutors to test consistency and expose tensions in their beliefs"
+            },
+            "sources": [
+              "I"
+            ]
+          },
+          {
+            "id": "f11",
+            "s": "socrates",
+            "p": "concern",
+            "o": "virtue",
+            "sources": [
+              "I"
+            ]
+          },
+          {
+            "id": "f12",
+            "s": "socrates",
+            "p": "concern",
+            "o": "knowledge",
+            "sources": [
+              "I",
+              "S"
+            ]
+          }
+        ],
+        "derived": [
+          {
+            "relation": "shared_concern",
+            "target": "knowledge",
+            "proof": [
+              "f07",
+              "f12"
+            ]
+          },
+          {
+            "relation": "distinct_indexed_concern",
+            "entity": "plato",
+            "target": "forms",
+            "proof": [
+              "f08"
+            ]
+          },
+          {
+            "relation": "distinct_indexed_concern",
+            "entity": "socrates",
+            "target": "virtue",
+            "proof": [
+              "f11"
+            ]
+          }
+        ],
+        "hypothesis": null,
+        "unknown": null,
+        "entities": [
+          "plato",
+          "socrates"
+        ],
+        "sources": [
+          "P",
+          "T",
+          "M",
+          "S",
+          "I"
+        ]
+      },
+      "verification": {
+        "citation_ids_valid": true,
+        "semantic_truth": "NOT_AUTOMATICALLY_VERIFIED",
+        "execution": "HOST_SYMBOLIC + NATIVE_G_WHEN_REPORTED"
+      }
+    },
+    {
+      "question": "請為此構造一則新的思想實驗。",
+      "response": "有來源的知識：\n柏拉圖的研究方法可概括為透過對話探究概念、知識與根本原理。 [1] [2]\n柏拉圖探討知識。 [2]\n柏拉圖探討理型。 [3]\n蘇格拉底的研究方法可概括為以問答檢驗信念是否一致，揭露概念與理由中的矛盾。 [4]\n蘇格拉底探討德性。 [4]\n蘇格拉底探討知識。 [4] [5]\n新構造的思想實驗（虛構、非歷史事實）：知識\n參考 柏拉圖、蘇格拉底 的議題，並非替其代言。 想像一座研究「知識」的概念實驗室。受試者用一條規則判別案例：甲只檢查已見案例，乙再提出一個從未見過卻可能符合規則表面的案例。兩人都不訴諸權威。通過有限案例，是否足以證明對「知識」的理解？\n前提一：若受試者的規則通過既定案例的檢驗，則受試者真正理解所問概念。\n前提二：受試者的規則通過既定案例的檢驗。\n結論：受試者真正理解所問概念。前提只是待檢驗假說。\n形式表示（命題邏輯）：{\"premises\": [\"not p or q\", \"p\"], \"conclusion\": \"q\"}\n在所列形式化前提下結論有效；不等於前提真實。\n資料來源：\n[1] SEP, Plato — https://plato.stanford.edu/entries/plato/\n[2] IEP, Plato: Theaetetus — https://iep.utm.edu/theatetu/\n[3] SEP, Plato's Middle Period Metaphysics and Epistemology — https://plato.stanford.edu/entries/plato-metaphysics/index.html\n[4] IEP, Socrates — https://iep.utm.edu/socrates/\n[5] SEP, Socrates — https://plato.stanford.edu/entries/socrates/",
+      "IR": {
+        "intent": "thought",
+        "language": "zh",
+        "entities": [],
+        "concepts": [],
+        "context_before": {
+          "focus": "plato",
+          "topic": "philosophy",
+          "pair": [
+            "plato",
+            "socrates"
+          ]
+        },
+        "negate_first": false
+      },
+      "plan": {
+        "intent": "thought",
+        "facts": [
+          {
+            "id": "f06",
+            "s": "plato",
+            "p": "method",
+            "o": {
+              "zh": "透過對話探究概念、知識與根本原理",
+              "en": "inquiry through dialogues into concepts, knowledge and principles"
+            },
+            "sources": [
+              "P",
+              "T"
+            ]
+          },
+          {
+            "id": "f07",
+            "s": "plato",
+            "p": "concern",
+            "o": "knowledge",
+            "sources": [
+              "T"
+            ]
+          },
+          {
+            "id": "f08",
+            "s": "plato",
+            "p": "concern",
+            "o": "forms",
+            "sources": [
+              "M"
+            ]
+          },
+          {
+            "id": "f10",
+            "s": "socrates",
+            "p": "method",
+            "o": {
+              "zh": "以問答檢驗信念是否一致，揭露概念與理由中的矛盾",
+              "en": "questioning interlocutors to test consistency and expose tensions in their beliefs"
+            },
+            "sources": [
+              "I"
+            ]
+          },
+          {
+            "id": "f11",
+            "s": "socrates",
+            "p": "concern",
+            "o": "virtue",
+            "sources": [
+              "I"
+            ]
+          },
+          {
+            "id": "f12",
+            "s": "socrates",
+            "p": "concern",
+            "o": "knowledge",
+            "sources": [
+              "I",
+              "S"
+            ]
+          }
+        ],
+        "derived": [],
+        "hypothesis": {
+          "premises": [
+            "not p or q",
+            "p"
+          ],
+          "conclusion": "q",
+          "variables": {
+            "p": {
+              "zh": "受試者的規則通過既定案例的檢驗",
+              "en": "the participant's rule passes the stipulated cases"
+            },
+            "q": {
+              "zh": "受試者真正理解所問概念",
+              "en": "the participant understands the concept"
+            }
+          },
+          "concept": "knowledge",
+          "contrast": [
+            "plato",
+            "socrates"
+          ],
+          "status": "HYPOTHETICAL_ARGUMENT"
+        },
+        "unknown": null,
+        "entities": [],
+        "evaluation": {
+          "valid": true,
+          "premises_satisfiable": true,
+          "models": 1,
+          "assignments": 4,
+          "countermodels": [],
+          "native_calls": 8,
+          "execution": "HOST_TRUTH_TABLE+NATIVE_G_GATE_DIFFERENTIAL"
+        },
+        "sources": [
+          "P",
+          "T",
+          "M",
+          "I",
+          "S"
+        ]
+      },
+      "verification": {
+        "citation_ids_valid": true,
+        "semantic_truth": "NOT_AUTOMATICALLY_VERIFIED",
+        "execution": "HOST_SYMBOLIC + NATIVE_G_WHEN_REPORTED"
+      }
+    },
+    {
+      "question": "如果否定第一項前提，論證是否仍然成立？",
+      "response": "新構造的思想實驗（虛構、非歷史事實）：知識\n參考 柏拉圖、蘇格拉底 的議題，並非替其代言。 想像一座研究「知識」的概念實驗室。受試者用一條規則判別案例：甲只檢查已見案例，乙再提出一個從未見過卻可能符合規則表面的案例。兩人都不訴諸權威。通過有限案例，是否足以證明對「知識」的理解？\n前提一：若受試者的規則通過既定案例的檢驗，則受試者真正理解所問概念。\n前提二：受試者的規則通過既定案例的檢驗。\n結論：受試者真正理解所問概念。前提只是待檢驗假說。\n形式表示（命題邏輯）：{\"premises\": [\"not p or q\", \"p\"], \"conclusion\": \"q\"}\n已將第一項前提替換為其否定，而非保留原論證。\n結論不必然成立。反模型：{\"p\": true, \"q\": false}",
+      "IR": {
+        "intent": "evaluate",
+        "language": "zh",
+        "entities": [
+          "argument"
+        ],
+        "concepts": [
+          "argument"
+        ],
+        "context_before": {
+          "focus": "plato",
+          "topic": "philosophy",
+          "pair": [
+            "plato",
+            "socrates"
+          ]
+        },
+        "negate_first": true
+      },
+      "plan": {
+        "intent": "evaluate",
+        "facts": [],
+        "derived": [],
+        "hypothesis": {
+          "premises": [
+            "not p or q",
+            "p"
+          ],
+          "conclusion": "q",
+          "variables": {
+            "p": {
+              "zh": "受試者的規則通過既定案例的檢驗",
+              "en": "the participant's rule passes the stipulated cases"
+            },
+            "q": {
+              "zh": "受試者真正理解所問概念",
+              "en": "the participant understands the concept"
+            }
+          },
+          "concept": "knowledge",
+          "contrast": [
+            "plato",
+            "socrates"
+          ],
+          "status": "HYPOTHETICAL_ARGUMENT"
+        },
+        "unknown": null,
+        "entities": [
+          "argument"
+        ],
+        "variation": "negated_first_premise",
+        "evaluation": {
+          "valid": false,
+          "premises_satisfiable": true,
+          "models": 1,
+          "assignments": 4,
+          "countermodels": [
+            {
+              "p": true,
+              "q": false
+            }
+          ],
+          "native_calls": 12,
+          "execution": "HOST_TRUTH_TABLE+NATIVE_G_GATE_DIFFERENTIAL"
+        },
+        "sources": []
+      },
+      "verification": {
+        "citation_ids_valid": true,
+        "semantic_truth": "NOT_AUTOMATICALLY_VERIFIED",
+        "execution": "HOST_SYMBOLIC + NATIVE_G_WHEN_REPORTED"
+      }
+    },
+    {
+      "question": "請以繁體中文重新整理，並註明資料來源。",
+      "response": "有來源的知識：\n哲學可理解為以嚴謹論證探究知識、生活與社會等根本問題的學問。 [1]\n柏拉圖從事哲學。 [2]\n柏拉圖的研究方法可概括為透過對話探究概念、知識與根本原理。 [2] [3]\n柏拉圖探討知識。 [3]\n柏拉圖探討理型。 [4]\n歷史上的蘇格拉底與柏拉圖對話中角色的思想不易完全分離。 [2] [5]\n柏拉圖的老師是蘇格拉底。 [2]\n蘇格拉底的研究方法可概括為以問答檢驗信念是否一致，揭露概念與理由中的矛盾。 [6]\n蘇格拉底探討德性。 [6]\n蘇格拉底探討知識。 [6] [5]\n由上述知識推得：共同關注知識，不表示觀點完全相同。\n柏拉圖的本索引另收錄：理型；不代表另一方未研究此題。\n蘇格拉底的本索引另收錄：德性；不代表另一方未研究此題。\n新構造的思想實驗（虛構、非歷史事實）：知識\n參考 柏拉圖、蘇格拉底 的議題，並非替其代言。 想像一座研究「知識」的概念實驗室。受試者用一條規則判別案例：甲只檢查已見案例，乙再提出一個從未見過卻可能符合規則表面的案例。兩人都不訴諸權威。通過有限案例，是否足以證明對「知識」的理解？\n前提一：若受試者的規則通過既定案例的檢驗，則受試者真正理解所問概念。\n前提二：受試者的規則通過既定案例的檢驗。\n結論：受試者真正理解所問概念。前提只是待檢驗假說。\n形式表示（命題邏輯）：{\"premises\": [\"not p or q\", \"p\"], \"conclusion\": \"q\"}\n已將第一項前提替換為其否定，而非保留原論證。\n結論不必然成立。反模型：{\"p\": true, \"q\": false}\n資料來源：\n[1] Harvard Department of Philosophy, Welcome — https://philosophy.fas.harvard.edu/welcome-undergraduate\n[2] SEP, Plato — https://plato.stanford.edu/entries/plato/\n[3] IEP, Plato: Theaetetus — https://iep.utm.edu/theatetu/\n[4] SEP, Plato's Middle Period Metaphysics and Epistemology — https://plato.stanford.edu/entries/plato-metaphysics/index.html\n[5] SEP, Socrates — https://plato.stanford.edu/entries/socrates/\n[6] IEP, Socrates — https://iep.utm.edu/socrates/",
+      "IR": {
+        "intent": "rewrite",
+        "language": "zh",
+        "entities": [],
+        "concepts": [],
+        "context_before": {
+          "focus": "plato",
+          "topic": "philosophy",
+          "pair": [
+            "plato",
+            "socrates"
+          ]
+        },
+        "negate_first": false
+      },
+      "plan": {
+        "intent": "rewrite",
+        "facts": [
+          {
+            "id": "f01",
+            "s": "philosophy",
+            "p": "definition",
+            "o": {
+              "zh": "以嚴謹論證探究知識、生活與社會等根本問題的學問",
+              "en": "the disciplined inquiry into fundamental questions about knowledge, life and society through reasoned argument"
+            },
+            "sources": [
+              "H"
+            ]
+          },
+          {
+            "id": "f04",
+            "s": "plato",
+            "p": "field",
+            "o": "philosophy",
+            "sources": [
+              "P"
+            ]
+          },
+          {
+            "id": "f06",
+            "s": "plato",
+            "p": "method",
+            "o": {
+              "zh": "透過對話探究概念、知識與根本原理",
+              "en": "inquiry through dialogues into concepts, knowledge and principles"
+            },
+            "sources": [
+              "P",
+              "T"
+            ]
+          },
+          {
+            "id": "f07",
+            "s": "plato",
+            "p": "concern",
+            "o": "knowledge",
+            "sources": [
+              "T"
+            ]
+          },
+          {
+            "id": "f08",
+            "s": "plato",
+            "p": "concern",
+            "o": "forms",
+            "sources": [
+              "M"
+            ]
+          },
+          {
+            "id": "f18",
+            "s": "plato",
+            "p": "qualification",
+            "o": {
+              "zh": "歷史上的蘇格拉底與柏拉圖對話中角色的思想不易完全分離",
+              "en": "the historical Socrates is not easily disentangled from the character in Plato's dialogues"
+            },
+            "sources": [
+              "P",
+              "S"
+            ]
+          },
+          {
+            "id": "f05",
+            "s": "plato",
+            "p": "teacher",
+            "o": "socrates",
+            "sources": [
+              "P"
+            ]
+          },
+          {
+            "id": "f10",
+            "s": "socrates",
+            "p": "method",
+            "o": {
+              "zh": "以問答檢驗信念是否一致，揭露概念與理由中的矛盾",
+              "en": "questioning interlocutors to test consistency and expose tensions in their beliefs"
+            },
+            "sources": [
+              "I"
+            ]
+          },
+          {
+            "id": "f11",
+            "s": "socrates",
+            "p": "concern",
+            "o": "virtue",
+            "sources": [
+              "I"
+            ]
+          },
+          {
+            "id": "f12",
+            "s": "socrates",
+            "p": "concern",
+            "o": "knowledge",
+            "sources": [
+              "I",
+              "S"
+            ]
+          }
+        ],
+        "derived": [
+          {
+            "relation": "shared_concern",
+            "target": "knowledge",
+            "proof": [
+              "f07",
+              "f12"
+            ]
+          },
+          {
+            "relation": "distinct_indexed_concern",
+            "entity": "plato",
+            "target": "forms",
+            "proof": [
+              "f08"
+            ]
+          },
+          {
+            "relation": "distinct_indexed_concern",
+            "entity": "socrates",
+            "target": "virtue",
+            "proof": [
+              "f11"
+            ]
+          }
+        ],
+        "hypothesis": {
+          "premises": [
+            "not p or q",
+            "p"
+          ],
+          "conclusion": "q",
+          "variables": {
+            "p": {
+              "zh": "受試者的規則通過既定案例的檢驗",
+              "en": "the participant's rule passes the stipulated cases"
+            },
+            "q": {
+              "zh": "受試者真正理解所問概念",
+              "en": "the participant understands the concept"
+            }
+          },
+          "concept": "knowledge",
+          "contrast": [
+            "plato",
+            "socrates"
+          ],
+          "status": "HYPOTHETICAL_ARGUMENT"
+        },
+        "unknown": null,
+        "entities": [],
+        "evaluation": {
+          "valid": false,
+          "premises_satisfiable": true,
+          "models": 1,
+          "assignments": 4,
+          "countermodels": [
+            {
+              "p": true,
+              "q": false
+            }
+          ],
+          "native_calls": 12,
+          "execution": "HOST_TRUTH_TABLE+NATIVE_G_GATE_DIFFERENTIAL"
+        },
+        "variation": "negated_first_premise",
+        "sources": [
+          "H",
+          "P",
+          "T",
+          "M",
+          "S",
+          "I"
+        ]
+      },
+      "verification": {
+        "citation_ids_valid": true,
+        "semantic_truth": "NOT_AUTOMATICALLY_VERIFIED",
+        "execution": "HOST_SYMBOLIC + NATIVE_G_WHEN_REPORTED"
+      }
+    }
+  ]
+}

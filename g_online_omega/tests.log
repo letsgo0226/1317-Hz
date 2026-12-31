@@ -1,0 +1,31 @@
+test_T01_status_https (__main__.Tests.test_T01_status_https) ... ok
+test_T02_offline_preference (__main__.Tests.test_T02_offline_preference) ... ok
+test_T03_online_probe_failure (__main__.Tests.test_T03_online_probe_failure) ... ok
+test_T04_known_public_queries (__main__.Tests.test_T04_known_public_queries) ... ok
+test_T05_private_unconfirmed (__main__.Tests.test_T05_private_unconfirmed) ... ok
+test_T06_local_memory_first (__main__.Tests.test_T06_local_memory_first) ... ok
+test_T07_language_and_xref (__main__.Tests.test_T07_language_and_xref) ... ok
+test_T08_confirmed_web_api (__main__.Tests.test_T08_confirmed_web_api) ... ok
+test_T09_auto_off (__main__.Tests.test_T09_auto_off) ... ok
+test_T10_rate_limit_stops_session (__main__.Tests.test_T10_rate_limit_stops_session) ... ok
+test_T11_ssrf (__main__.Tests.test_T11_ssrf) ... ok
+test_T12_core (__main__.Tests.test_T12_core) ... ok
+test_T13_fresh_install (__main__.Tests.test_T13_fresh_install) ... ok
+test_T14_known_offline_launcher_preservation (__main__.Tests.test_T14_known_offline_launcher_preservation) ... ok
+test_T15_unknown_launcher_refusal (__main__.Tests.test_T15_unknown_launcher_refusal) ... ok
+test_T16_legacy_db_lookup_readonly (__main__.Tests.test_T16_legacy_db_lookup_readonly) ... ok
+test_T17_offline_real_restart (__main__.Tests.test_T17_offline_real_restart) ... ok
+test_T18_tampered_manifest_refused (__main__.Tests.test_T18_tampered_manifest_refused) ... ok
+test_T19_rollback_after_activation (__main__.Tests.test_T19_rollback_after_activation) ... ok
+test_T20_same_release_reinstall (__main__.Tests.test_T20_same_release_reinstall) ... ok
+test_T21_symlink_launcher_refused (__main__.Tests.test_T21_symlink_launcher_refused) ... ok
+test_T22_probe_and_source_status (__main__.Tests.test_T22_probe_and_source_status) ... ok
+test_memory_governance (__main__.Tests.test_memory_governance) ... ok
+test_runtime_tamper_refusal (__main__.Tests.test_runtime_tamper_refusal) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 10.403s
+
+OK
+G-ONLINE-OMEGA 2.0.0 SELFTEST_OK
+INSTALL_PATHS {'~/G': 'RECOGNIZED_LEGACY', '~/.g-akasha': 'ABSENT', '~/.g-bootstrap': 'ABSENT', '~/1317-Hz': 'ABSENT', '~/.g-akasha-multi': 'ABSENT', '~/.g-online': 'ABSENT'}

@@ -1,0 +1,151 @@
+{
+  "version": "2.0.0",
+  "base_commit": "1862e98f52a4eb4e2e1c5e18e2ad7a46a2cf074f",
+  "local_python_tests": 24,
+  "prior_bit_replay_tests": 10,
+  "prior_bit_Lean_theorems": 11,
+  "prior_bit_CI": "52897333316",
+  "prior_multilingual_CI": [
+    "52900112392",
+    "52900246121"
+  ],
+  "installer_bytes": 1039,
+  "installer_sha256": "e259fee79e642dfce92d39ca2a163ab253c8f360fd9d55033441f97bb8958641",
+  "manifest_sha256": "6fd457e6d4131ead510b24fc872aa56170d52e652df8ab0d05cc8d6e0e62532d",
+  "CI": "PENDING",
+  "actual_iSH": "UNVERIFIED",
+  "acceptance": [
+    {
+      "id": "T01",
+      "name": "VerifyImmutableCore",
+      "status": "PASS_LOCAL",
+      "evidence": "1317 bytes SHA verified actual candidate selftest"
+    },
+    {
+      "id": "T02",
+      "name": "VerifySelfReconstruction",
+      "status": "PASS_LOCAL",
+      "evidence": "actual quine / codec / omega check"
+    },
+    {
+      "id": "T03",
+      "name": "VerifyBitwiseRoundTrip",
+      "status": "PASS_PRIOR_REPLAY",
+      "evidence": "10 prior BIT Python tests replay; prior CI 52897333316"
+    },
+    {
+      "id": "T04",
+      "name": "VerifyGeneratedProgram",
+      "status": "PASS_PRIOR_REPLAY",
+      "evidence": "prior 1112-byte native generated pinned retrieval wrapper; not independent AI"
+    },
+    {
+      "id": "T05",
+      "name": "VerifyFreshInstallation",
+      "status": "PASS_LOCAL",
+      "evidence": "synthetic home actual installed release and launcher"
+    },
+    {
+      "id": "T06",
+      "name": "VerifyLegacyOfflineMigration",
+      "status": "PASS_SYNTHETIC",
+      "evidence": "exact known historical launcher bytes; actual phone unknown; backup/data preserved"
+    },
+    {
+      "id": "T07",
+      "name": "VerifyCanonicalLauncher",
+      "status": "PASS_LOCAL",
+      "evidence": "actual canonical launcher, release hash check and selftest; root synthetic fixture independently checked"
+    },
+    {
+      "id": "T08",
+      "name": "VerifyActualHTTPSConnectivity",
+      "status": "FAILED_LOCAL",
+      "evidence": "actual DNS failure; CI pending"
+    },
+    {
+      "id": "T09",
+      "name": "VerifyPublicWebRetrieval",
+      "status": "NOT_RUN_LOCAL",
+      "evidence": "blocked DNS; CI pending"
+    },
+    {
+      "id": "T10",
+      "name": "VerifyGeneralWebSearch",
+      "status": "NOT_RUN_LOCAL",
+      "evidence": "fallback not successful general provider; CI pending"
+    },
+    {
+      "id": "T11",
+      "name": "VerifyPublicJSONAPI",
+      "status": "NOT_RUN_LOCAL",
+      "evidence": "blocked DNS; CI pending"
+    },
+    {
+      "id": "T12",
+      "name": "VerifyWikipediaRetrieval",
+      "status": "NOT_RUN_LOCAL",
+      "evidence": "blocked DNS; prior multi independently verified, new runtime CI pending"
+    },
+    {
+      "id": "T13",
+      "name": "VerifyAutomaticOnlineQuery",
+      "status": "PASS_SYNTHETIC",
+      "evidence": "four exact public questions passed mock provider; actual live pending"
+    },
+    {
+      "id": "T14",
+      "name": "VerifyOnlineOfflineSwitch",
+      "status": "PASS_LOCAL_SYNTHETIC",
+      "evidence": "persistent offline restart and synthetic probe failure/status"
+    },
+    {
+      "id": "T15",
+      "name": "VerifyRuntimeAfterRestart",
+      "status": "PASS_LOCAL_OFFLINE",
+      "evidence": "actual local canonical restart offline; online actual pending"
+    },
+    {
+      "id": "T16",
+      "name": "VerifyPersistentMemory",
+      "status": "PASS_LOCAL",
+      "evidence": "actual persisted fixture, lifecycle/export and read-only legacy fixture"
+    },
+    {
+      "id": "T17",
+      "name": "VerifyMultilingualInput",
+      "status": "PASS_SYNTHETIC_PRIOR",
+      "evidence": "explicit editions and aliases; 12 prior actual languages separate, current live pending"
+    },
+    {
+      "id": "T18",
+      "name": "VerifyPrivacyProtection",
+      "status": "PASS_BOUNDED_SYNTHETIC",
+      "evidence": "arbitrary text refusal, local-memory-first, SSRF/secret URL, 429 stop; no universal privacy claim"
+    },
+    {
+      "id": "T19",
+      "name": "VerifyNetworkFailureHandling",
+      "status": "PASS_LOCAL",
+      "evidence": "actual DNS failure status plus synthetic timeout/rate-limit; no automatic evasion"
+    },
+    {
+      "id": "T20",
+      "name": "VerifyRollback",
+      "status": "PASS_SYNTHETIC",
+      "evidence": "post-activation failure injected, old launcher restored"
+    },
+    {
+      "id": "T21",
+      "name": "MeasureActualInstallerSize",
+      "status": "PASS_LOCAL",
+      "evidence": "size measured for installer file; one-liner measured after publication"
+    },
+    {
+      "id": "T22",
+      "name": "VerifyActualiSHCompatibility",
+      "status": "UNVERIFIED",
+      "evidence": "actual physical iSH inaccessible; CI Alpine i386 compatibility only"
+    }
+  ]
+}

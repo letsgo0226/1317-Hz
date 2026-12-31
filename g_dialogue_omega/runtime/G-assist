@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+umask 077
+cd "$(dirname "$0")"
+sha256sum -c SHA256SUMS >/dev/null
+exec python3 -IB assistant.py "$@"

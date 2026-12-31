@@ -1,0 +1,15 @@
+test_all_bytes_and_random (test_translator.BitTests.test_all_bytes_and_random) ... ok
+test_blank_native_emitter (test_translator.BitTests.test_blank_native_emitter) ... ok
+test_core_exact (test_translator.BitTests.test_core_exact) ... ok
+test_generation_reproducible (test_translator.BitTests.test_generation_reproducible) ... ok
+test_invalid (test_translator.BitTests.test_invalid) ... ok
+test_native_call_budget (test_translator.BitTests.test_native_call_budget) ... ok
+test_native_segments (test_translator.BitTests.test_native_segments) ... ok
+test_pinned_loader_rejects_missing (test_translator.BitTests.test_pinned_loader_rejects_missing) ... ok
+test_pinned_loader_synthetic_offline (test_translator.BitTests.test_pinned_loader_synthetic_offline) ... ok
+test_sparse_preserved (test_translator.BitTests.test_sparse_preserved) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 4.994s
+
+OK

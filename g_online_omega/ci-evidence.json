@@ -1,0 +1,92 @@
+{
+  "version": "2.0.0",
+  "verified_release": "aabcba99b63ce89a0e8d065ec7a8090ab1545dab",
+  "date_taipei": "2026-12-31",
+  "code_files_remote_exact": 26,
+  "actual_network": {
+    "CI_run": 52901224141,
+    "ubuntu_job": 163776219883,
+    "overall": "failure because general web search returned Wikimedia fallback, not full general search; all other recorded live checks passed",
+    "alpine_job": 163776220417,
+    "alpine": "success",
+    "local_tests_each": 24,
+    "prior_bit_tests_each": 10,
+    "lean_named_theorems": 23,
+    "new_online_lean": 4,
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "sorryAx": false,
+    "canonical_migration": "PASS",
+    "canonical_startup": "ONLINE_READY",
+    "canonical_restart": "ONLINE_READY",
+    "network_probe": "actual HTTPS example.org pass",
+    "public_web": "https://plato.stanford.edu/ PASS",
+    "public_json": "https://api.github.com/repos/letsgo0226/1317-Hz PASS",
+    "wiki": "PASS",
+    "ordinary_questions": {
+      "en": "PASS",
+      "zh": "PASS",
+      "de": "PASS",
+      "ja": "PASS"
+    },
+    "spanish": "PASS",
+    "general_web_provider": "FAILED_GENERAL_PROVIDER; Wikipedia fallback succeeded with 5 records",
+    "HTTP_status_detail": "Transport validates 2xx on success; exact successful code is not exposed to caller, not assumed to be 200"
+  },
+  "independent_root_remote_install": {
+    "status": "PASS",
+    "legacy_fixture": "exact historical four-line G launcher, synthetic database",
+    "old_launcher_sha256": "606e776a877a9363d9086e561c373a5ff95a51ec81cf883906d3940d15fe04b6",
+    "backup_byte_exact": true,
+    "previous_db_byte_exact": true,
+    "legacy_read_only_lookup": "PASS",
+    "actual_cloud_direct_probe": "ONLINE_UNAVAILABLE (DNS resolution failed)",
+    "actual_launcher_matches_release": true
+  },
+  "acceptance": {
+    "T01": "PASS",
+    "T02": "PASS",
+    "T03": "PASS_PRIOR_BIT_NATIVE",
+    "T04": "PASS_PRIOR_BIT_RETRIEVAL_LAUNCHER",
+    "T05": "PASS_LOCAL_FRESH",
+    "T06": "PASS_SYNTHETIC_LEGACY_REMOTE_INSTALL",
+    "T07": "PASS_ACTUAL_CANONICAL",
+    "T08": "PASS_CI_ACTUAL",
+    "T09": "PASS_SEP",
+    "T10": "FAIL_GENERAL_PROVIDER; fallback pass",
+    "T11": "PASS_GITHUB_JSON",
+    "T12": "PASS",
+    "T13": "PASS_4_PUBLIC_QUESTIONS",
+    "T14": "PASS_LOCAL",
+    "T15": "PASS_ACTUAL_CI_RESTART",
+    "T16": "PASS_LOCAL_AND_ROOT_FIXTURE",
+    "T17": "PASS_9_LANGUAGE_INPUT_AND_PRIOR_12_ONLINE_PLUS_SPANISH",
+    "T18": "PASS_BOUNDED_POLICY_TEST",
+    "T19": "PASS_DNS_FAILURE_AND_SYNTHETIC_429",
+    "T20": "PASS_LOCAL_ACTIVATION_ROLLBACK",
+    "T21": "PASS",
+    "T22": "UNVERIFIED_PHYSICAL_ISH"
+  },
+  "size": {
+    "installer_bytes": 1039,
+    "installer_sha256": "e259fee79e642dfce92d39ca2a163ab253c8f360fd9d55033441f97bb8958641",
+    "one_liner_bytes_excluding_lf": 386,
+    "actual_installed_release_regular_file_bytes": 54772,
+    "immutable_G_bytes": 1317,
+    "prior_capsule_bytes": 1698,
+    "prior_generated_launcher_bytes": 1112,
+    "full_system_2KiB": "UNPROVEN",
+    "OS_runtime_external": true
+  },
+  "limitations": [
+    "Physical iPhone iSH not accessed or inspected; historical launcher script and screenshot match strongly, actual installer must classify local launcher.",
+    "No configured LLM/paid service; retrieval-only. HTTPS only, explicit privacy gate. Legacy databases read-only and not merged; /legacy off persistent. No arbitrary semantic language understanding.",
+    "General web search provider did not return results; Wikimedia fallback explicitly labeled, overall public network job failed that criterion, not all tasks failed.",
+    "Source content unverified, not automatically true. No external writes or payments."
+  ],
+  "main": "253a98ef5abb7a19984da96403da1b05eff7261b",
+  "AFCC": "UNPROVEN",
+  "GASC": "UNPROVEN"
+}

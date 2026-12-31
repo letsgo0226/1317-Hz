@@ -1,0 +1,22 @@
+{
+ "runtime_source_commit":"954980c85cb748ed24b0b5a7c96064f3691e9b15",
+ "installer_sha256":"9b65f16ccd01fd51b5c39b0682f9cf33ada766f98cde8168d7c220b3790473e4",
+ "runtime_manifest_sha256":"81d0fd9330535df66c82a5b2c570ed9ef6573e0e8ab899ebef051356f2aa1188",
+ "remote_file_readback":{"verified":33,"added_only":true},
+ "push_run":{"id":52992978082,"ubuntu":164079992866,"alpine":164079993259,"conclusion":"success"},
+ "pull_request_run":{"id":52992984861,"ubuntu":164080013881,"alpine":164080014285,"conclusion":"success"},
+ "both_ubuntu_actual_public_network":{
+  "https_probe":"PASS",
+  "direct_sep":"PASS actual Plato page",
+  "crossref":"PASS 3 metadata records",
+  "openalex":"PASS 3 metadata records (no key)",
+  "wikidata":"PASS 3 entity candidates",
+  "general_search":"FAIL: DuckDuckGo response was 2xx, parser extracted zero links; Wikimedia fallback returned 5 records",
+  "exact_success_http_code":"not exposed by inherited transport"
+ },
+ "bounded_tests_at_first_commit":{"unittests_each_job":36,"generated_v42":3700,"previous_generated":126,"native_increment":20,"boundary_4095_to_4096":"PASS"},
+ "alpine_3_14":"Docker test success; not physical iSH",
+ "subsequent_test_only_addition":"two explicit six-turn and nine-turn terminal tests passed locally; runtime bytes and installer unchanged",
+ "main":"unchanged; no merge",
+ "limitations":"General search still fallback, physical iSH v4.2 not independently verified, no self-hosted compiler."
+}
