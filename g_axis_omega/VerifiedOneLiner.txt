@@ -1,0 +1,1 @@
+PENDING PUBLIC RELEASE PIN — root supplies exact commit and SHA-256 after verified publication. Not yet a verified installation command.

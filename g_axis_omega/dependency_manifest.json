@@ -1,0 +1,20 @@
+{
+  "prior_release": "aabcba99b63ce89a0e8d065ec7a8090ab1545dab",
+  "prior_ci": "52901224141",
+  "prior_manifest_sha256": "6fd457e6d4131ead510b24fc872aa56170d52e652df8ab0d05cc8d6e0e62532d",
+  "copied_unchanged": {
+    "1317-Hz.sh": "94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a",
+    "G-chat.py": "c7736f79dbd23f5c4191b7504e91f7b4871286d6c822ecadf6da87c915ae1fc5",
+    "G-web.py": "e29d0c98075463f6e1bb391e1b2cf27b4384acf53943637ffe4bb6ba941031b9",
+    "locale_tools.py": "27e58531eea57afb49d705a15f9f1d197eb61a2c5045888c141f00b880d6c2c3",
+    "multilingual_web.py": "46b8904134d811052b3c576d4cce2f61c207cbcad26f278cd1ea4dfea2ab8d82",
+    "multilingual.py": "bae65b994377df941422637fe4a07ff14b2101983c40edf8e14f4d9956da6afc",
+    "online.py": "1a76365cf6b19adcd126950f21e1e1109b8738af63d77c31aedd4fd75c9c674e",
+    "migrate.py": "236e1b711cf74e0fc33c8220b90513e5a0c436f9cdc146155c665f0ddcc6c5de",
+    "uninstall-ish.sh": "84e539d748acf8ddb12505aa8598843cd0eb1591d2b8c181aed3ae8eb1ac8ed6"
+  },
+  "modified_forward_update": "AXIS public installer path only",
+  "runtime": "Python 3.9+ standard library, sh, SQLite, TLS certificates",
+  "Lean": "4.19.0 exact archive SHA 6fe3ce97a58f44e2b3567d455b994eacec5bfe9ae7774f2a573444480ba813fe",
+  "external_model_bytes": 0
+}

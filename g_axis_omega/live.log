@@ -1,0 +1,2 @@
+{"test": "canonical_upgrade", "status": "PASS"}
+{"test": "startup", "status": "FAILED", "mode": "ONLINE_UNAVAILABLE", "reason": "DNS resolution failed", "probe": "2026-12-31T04:28:56.373887+00:00", "actual_axis": "W", "runtime": "/tmp/tmpwelk3kcm/.g-online/releases/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/axis_runtime.py"}
