@@ -1,0 +1,14 @@
+test_actual_native_direct_tables (test_lang.Tests.test_actual_native_direct_tables) ... ok
+test_actual_native_reference_samples (test_lang.Tests.test_actual_native_reference_samples) ... ok
+test_bootstrap_specimen (test_lang.Tests.test_bootstrap_specimen) ... ok
+test_capability (test_lang.Tests.test_capability) ... ok
+test_core (test_lang.Tests.test_core) ... ok
+test_determinism_provenance_and_flat (test_lang.Tests.test_determinism_provenance_and_flat) ... ok
+test_exhaustive_generated_arithmetic_tables (test_lang.Tests.test_exhaustive_generated_arithmetic_tables) ... ok
+test_overflow_and_budget (test_lang.Tests.test_overflow_and_budget) ... ok
+test_rejections (test_lang.Tests.test_rejections) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 7.305s
+
+OK

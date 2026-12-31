@@ -1,0 +1,188 @@
+{
+  "G_LANG": {
+    "status": "PARTIALLY_COMPILED",
+    "scope": "typed finite Bool/Int[-4,4] native tables with bounded host orchestration"
+  },
+  "G_ONTOLOGY": {
+    "status": "INHERITED_VERIFIED",
+    "source": "7ed48ca34728bbdde77afab2128593683bf433e2",
+    "scope": "finite coordinate model; GOCC unproven"
+  },
+  "G_AXIS": {
+    "status": "INHERITED_VERIFIED",
+    "scope": "six axes; network and memory external"
+  },
+  "G_ONLINE": {
+    "status": "EXTERNAL_IO",
+    "scope": "read-only public HTTPS, local SQLite, retrieval-only; general search provider unverified"
+  },
+  "G_ECONOMY": {
+    "status": "RESEARCH_ONLY",
+    "source": "07b2a4454b1581dd98f6c4b787369a632de81d91",
+    "scope": "offline financial simulation, no payments or commercial deployment"
+  },
+  "GUTC": {
+    "status": "UNPROVEN"
+  },
+  "G_BIT": {
+    "status": "INHERITED_COMPONENT",
+    "source": "098769358f00d07f0bccdd65d13bfd5cb5553329",
+    "scope": "bit and finite native scan research; not newly compiled"
+  },
+  "G_BOOTSTRAP": {
+    "status": "INHERITED_COMPONENT",
+    "source": "5186b4d7a4adfbf148a4a35386e630b17dace092",
+    "scope": "native self reconstruction; not self-hosting compiler"
+  },
+  "G_AKASHA": {
+    "status": "INHERITED_COMPONENT",
+    "source": "18814098d96e9889893d6a67dd753a77bda8d2bb",
+    "scope": "local retrieval and persistent memory, external"
+  },
+  "G_AKASHA_CHAT": {
+    "status": "INHERITED_COMPONENT",
+    "source": "18814098d96e9889893d6a67dd753a77bda8d2bb",
+    "scope": "retrieval-only dialogue; external"
+  },
+  "G_INFINITY": {
+    "status": "RESEARCH_LINK",
+    "source": "3b630bc65c9febd7e79ee72a98c310ad7816c088",
+    "scope": "math research, not all compiled"
+  },
+  "G_PURE": {
+    "status": "RESEARCH_LINK",
+    "source": "065fa67228916f315ad95024983dcd74c4221be3",
+    "scope": "bounded native gate; no blanket recompilation"
+  },
+  "G_OMNI": {
+    "status": "SPECIFICATION_ONLY",
+    "source": null,
+    "scope": "registered candidate; no new executable integration established"
+  },
+  "G_VERIFY": {
+    "status": "SPECIFICATION_ONLY",
+    "source": null,
+    "scope": "registered candidate; no new executable integration established"
+  },
+  "G_PHILOSOPHIA": {
+    "status": "SPECIFICATION_ONLY",
+    "source": null,
+    "scope": "registered candidate; no new executable integration established"
+  },
+  "G_MEDICA": {
+    "status": "RESEARCH_ONLY",
+    "source": "065fa67228916f315ad95024983dcd74c4221be3",
+    "scope": "public literature, not clinical diagnosis"
+  },
+  "G_VITA": {
+    "status": "RESEARCH_ONLY",
+    "source": "065fa67228916f315ad95024983dcd74c4221be3",
+    "scope": "public literature, not actual longevity intervention"
+  },
+  "G_ELECTRO": {
+    "status": "RESEARCH_ONLY",
+    "source": "065fa67228916f315ad95024983dcd74c4221be3",
+    "scope": "offline abstract models only; no device control"
+  },
+  "G_GENE": {
+    "status": "SPECIFICATION_ONLY",
+    "source": null,
+    "scope": "registered candidate; no new executable integration established"
+  },
+  "G_REGEN": {
+    "status": "SPECIFICATION_ONLY",
+    "source": null,
+    "scope": "registered candidate; no new executable integration established"
+  },
+  "G_CLINICA": {
+    "status": "SPECIFICATION_ONLY",
+    "source": null,
+    "scope": "registered candidate; no new executable integration established"
+  },
+  "DARC_NET": {
+    "status": "SPECIFICATION_ONLY",
+    "source": null,
+    "scope": "registered candidate; no new executable integration established"
+  },
+  "UHFPC": {
+    "status": "SPECIFICATION_ONLY",
+    "source": null,
+    "scope": "registered candidate; no new executable integration established"
+  },
+  "UFO": {
+    "status": "SPECIFICATION_ONLY",
+    "source": null,
+    "scope": "registered candidate; no new executable integration established"
+  },
+  "UPA": {
+    "status": "SPECIFICATION_ONLY",
+    "source": null,
+    "scope": "registered candidate; no new executable integration established"
+  },
+  "UPEC": {
+    "status": "SPECIFICATION_ONLY",
+    "source": null,
+    "scope": "registered candidate; no new executable integration established"
+  },
+  "AOSC": {
+    "status": "SPECIFICATION_ONLY",
+    "source": null,
+    "scope": "registered candidate; no new executable integration established"
+  },
+  "bounded_language": {
+    "version": "1.0.0",
+    "modules": [
+      {
+        "id": "BooleanArithmetic",
+        "status": "SUPPORTED_BOUNDED",
+        "effects": [],
+        "description": "Bool, not, short-circuit and/or, equality"
+      },
+      {
+        "id": "IntegerArithmetic",
+        "status": "SUPPORTED_BOUNDED",
+        "effects": [],
+        "description": "Int -4..4, +,-,*, comparison, checked overflow"
+      },
+      {
+        "id": "ControlFlow",
+        "status": "SUPPORTED_BOUNDED",
+        "effects": [],
+        "description": "assignment, if/else, while, finite IR-segment budget"
+      },
+      {
+        "id": "FiniteDataStructures",
+        "status": "PARTIAL",
+        "effects": [],
+        "description": "homogeneous literal tuple/list fixed index only"
+      },
+      {
+        "id": "Functions",
+        "status": "SUPPORTED_BOUNDED",
+        "effects": [],
+        "description": "typed pure single-return nonrecursive inlining"
+      },
+      {
+        "id": "RecursiveComputations",
+        "status": "UNSUPPORTED",
+        "effects": [],
+        "description": "recursive cycles rejected"
+      },
+      {
+        "id": "GeneralSourceLanguages",
+        "status": "UNSUPPORTED",
+        "effects": [],
+        "description": "AST parser is syntax subset, not Python interoperability"
+      },
+      {
+        "id": "CanonicalOnlineRuntime",
+        "status": "INHERITED_SEPARATE",
+        "effects": [
+          "public_https",
+          "local_memory"
+        ],
+        "description": "prior G-ONLINE/ONTOLOGY user-authorized UI, not language VM"
+      }
+    ]
+  }
+}

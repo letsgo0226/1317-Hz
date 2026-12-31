@@ -1,0 +1,1 @@
+{"semantic_scope":"Finite native identity verification scan over supplied bit symbols; no extrapolation to factual or physical operations","initial_q":0,"initial_h":0,"alphabet":{"blank":0,"bit0":1,"bit1":2},"rules":[[0,1,0,1,1],[0,2,0,2,1]],"halt":"no matching rule"}
